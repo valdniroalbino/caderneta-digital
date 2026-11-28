@@ -10,7 +10,7 @@
 
 ## Reuniões diárias
 ### 24/11 (semana 1)
-
+    Sem reunião registada.
 ### 25/11 (semana 1)
 - **António** — Fiz: Definição das respomsabilidades no Scrum; Definição dos cinco eventos Scrum e suas durações · Vou fazer: Comparação entre Scrum e Kanban · Impedimentos: Nenhum
 - **Josemar** — Fiz: Tabela com os quatro valores, a decisão do grupo para cada um e o que continua a ter valor no lado direito, mais um parágrafo sobre «mais do que» não significar «em vez de».  · Vou fazer: Analisar práticas e organização do Kanban. · Impedimentos: Nenhum.
