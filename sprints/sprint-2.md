@@ -10,7 +10,8 @@
 
 ## Reuniões diárias
 ### 28/11 (semana 3)
-- **António** — Fiz: · Vou fazer: · Impedimentos:
+- **António** — Fiz: Interpretação do enunciado e identificação dos atores, perfis e permissões; Pesquisas sobre o guia do Scrum( Compromisso acordado pelo grupo ) · Vou fazer: Acompanhar a organização das issues; Pesquisa aprofundada sobre o Kanban  · Impedimentos: Questões pessoais.
+
 - **Josemar** —
 - Fiz: ·Leitura de aprofundamento sobre os conceitos sugeridos: Kanban e Sprints..Revisão sobre as actividades feitas da Sprint 1..Documento explicativo sobre o que se fez em cada actividade pertencente Sprint 1 de modo a facilitar a compreensão dos elementos do grupo. - Vou fazer: · Terminar as actividades relacionadas a primeira semana da Sprint 2 .Criar o documento explicativo sobre as actividades que forem desenvolvidas- Impedimentos: .Sem impedimentos ao momento...
 
