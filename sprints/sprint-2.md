@@ -11,7 +11,15 @@
 ## Reuniões diárias
 ### 28/11 (semana 3)
 - **António** — Fiz: · Vou fazer: · Impedimentos:
-- **Josemar** — Fiz: · Vou fazer: · Impedimentos:
+- **Josemar** —
+- Fiz: ·Leitura de aprofundamento sobre os conceitos sugeridos: Kanban e Sprints.
+       .Revisão sobre as actividades feitas da Sprint 1.
+       .Documento explicativo sobre o que se fez em cada actividade pertencente Sprint 1 de modo a facilitar a compreensão dos elementos do grupo.
+- Vou fazer: · Terminar as actividades relacionadas a primeira semana da Sprint 2
+             .Criar o documento explicativo sobre as actividades que forem desenvolvidas
+- Impedimentos: .Sem impedimentos ao momento...
+
+
 - **Valdniro** — Fiz:criei o repositório, a proteção da main e a estrutura do processo · Vou fazer: o quadro do GitHub Projects e as histórias de utilizador· Impedimentos: preciso dos atores e perfis do António para escrever as histórias
 
 ### 29/11 (semana 3)
