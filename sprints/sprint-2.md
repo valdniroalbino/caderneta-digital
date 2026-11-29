@@ -18,7 +18,7 @@
 - **Valdniro** — Fiz:criei o repositório, a proteção da main e a estrutura do processo · Vou fazer: o quadro do GitHub Projects e as histórias de utilizador· Impedimentos: preciso dos atores e perfis do António para escrever as histórias
 
 ### 29/11 (semana 3)
-
+- **Valdniro** — Fiz: revisão e merge do PR #2 (daily do Josemar); merge do PR #1 na main (estrutura do processo, registo da Sprint 1 e planeamento da Sprint 2); etiqueta sprint-1; PR #3 com as tarefas do planeamento da Sprint 2 · Vou fazer: histórias de utilizador com critérios de aceitação e respectivas issues; quadro do GitHub Projects (Actividade 9); Actividade 4 no processo.md · Impedimentos: nenhum
 ### 30/11 (semana 4)
 
 ### 01/12 (semana 4)
