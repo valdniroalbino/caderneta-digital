@@ -18,6 +18,7 @@
 - **Valdniro** — Fiz:criei o repositório, a proteção da main e a estrutura do processo · Vou fazer: o quadro do GitHub Projects e as histórias de utilizador· Impedimentos: preciso dos atores e perfis do António para escrever as histórias
 
 ### 29/11 (semana 3)
+- **Josemar** - Fiz: Hoje elaborei os requisitos funcionais e não funcionais da Caderneta Digital e, como Product Owner, respondi às dúvidas do Valdniro sobre as histórias de utilizador, com a justificação das decisões. Farei: Na próxima actividade vou definir a estrutura da base de dados e as relações entre as entidades. Impedimento: O único impedimento é que ainda aguardo a confirmação do coordenador sobre os tipos de medida e a opinião do António sobre os perfis.
 
 ### 30/11 (semana 4)
 
