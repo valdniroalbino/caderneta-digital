@@ -21,6 +21,9 @@
 ### 29/11 (semana 3)
 **António** — Fiz: acompanhamento da organização das issues feita pelo Albino · Vou fazer: Elaboração do diagrama de casos de uso · Impedimentos: Nenhum.
 - **Valdniro** — Fiz: revisão e merge do PR #2 (daily do Josemar); merge do PR #1 na main (estrutura do processo, registo da Sprint 1 e planeamento da Sprint 2); etiqueta sprint-1; PR #3 com as tarefas do planeamento da Sprint 2 · Vou fazer: histórias de utilizador com critérios de aceitação e respectivas issues; quadro do GitHub Projects (Actividade 9); Actividade 4 no processo.md · Impedimentos: nenhum
+  
+- **Josemar** - Hoje elaborei os requisitos funcionais e não funcionais da Caderneta Digital e, como Product Owner, respondi às dúvidas do Valdniro sobre as histórias de utilizador, com a justificação das decisões. Na próxima actividade vou definir a estrutura da base de dados e as relações entre as entidades. O único impedimento é que ainda aguardo a confirmação do coordenador sobre os tipos de medida e a opinião do António sobre os perfis.
+- 
 ### 30/11 (semana 4)
 
 ### 01/12 (semana 4)
