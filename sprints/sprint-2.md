@@ -21,6 +21,7 @@
 ### 29/11 (semana 3)
 
 ### 30/11 (semana 4)
+-**Josemar** - Fiz: Definir a estrutura da base de dados e as relações entre entidades . Vou fazer: Implementar a estrutura da base de dados e gestão de turmas. Impedimentos: Nenhum.
 
 ### 01/12 (semana 4)
 
