@@ -20,6 +20,7 @@
 ### 29/11 (semana 3)
 - **Valdniro** — Fiz: revisão e merge do PR #2 (daily do Josemar); merge do PR #1 na main (estrutura do processo, registo da Sprint 1 e planeamento da Sprint 2); etiqueta sprint-1; PR #3 com as tarefas do planeamento da Sprint 2 · Vou fazer: histórias de utilizador com critérios de aceitação e respectivas issues; quadro do GitHub Projects (Actividade 9); Actividade 4 no processo.md · Impedimentos: nenhum
 ### 30/11 (semana 4)
+Fiz: 5 issues do produto mínimo (#6 a #10) com sprints atribuídas; ajuste das colunas do quadro; convite ao professor (judsonp) para o quadro; proposta de tecnologia ao grupo · Vou fazer: protótipo das interfaces (Login, Menu, Registar ocorrência); issues dos pedidos posteriores · Impedimentos: nenhum (resolvido o convite ao professor)
 
 ### 01/12 (semana 4)
 
