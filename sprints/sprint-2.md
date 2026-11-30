@@ -22,6 +22,8 @@
 ### 30/11 (semana 4)
 Fiz: 5 issues do produto mínimo (#6 a #10) com sprints atribuídas; ajuste das colunas do quadro; convite ao professor (judsonp) para o quadro; proposta de tecnologia ao grupo · Vou fazer: protótipo das interfaces (Login, Menu, Registar ocorrência); issues dos pedidos posteriores · Impedimentos: nenhum (resolvido o convite ao professor)
 
+- **Josemar** - Fiz: Definir a estrutura da base de dados e as relações entre entidades: Identificar as entidades: utilizadores e perfis, turnos, cursos, classes, turmas, alunos, ocorrências, testemunhas e intervenientes, medidas.Definir os campos de cada entidade e as relações entre elas (por exemplo, uma ocorrência tem vários alunos e um aluno tem várias ocorrências). Farei: Implementar a estrutura de base de dados e gestão de turmas. Impedimentos: Nenhum.
+
 ### 01/12 (semana 4)
 
 ## Revisão da Sprint
