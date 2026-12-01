@@ -35,7 +35,7 @@
 - **Josemar** - Fiz: Definir a estrutura da base de dados e as relações entre entidades: Identificar as entidades: utilizadores e perfis, turnos, cursos, classes, turmas, alunos, ocorrências, testemunhas e intervenientes, medidas.Definir os campos de cada entidade e as relações entre elas (por exemplo, uma ocorrência tem vários alunos e um aluno tem várias ocorrências). Farei: Implementar a estrutura de base de dados e gestão de turmas. Impedimentos: Nenhum.
 
 ### 01/12 (semana 4)
-- **Valdniro** - 
+- **Valdniro** - Fiz: protótipo no Figma dos 6 ecrãs do produto mínimo (01–04 computador e telefone, 05–06 computador) e link partilhado; lista de dúvidas para o refinamento · Vou fazer: Sprint Planning 3 e preparação do ambiente · Impedimentos: nenhum
 - **António** — Fiz: Acompanhamento das documentações feitas para esta sprint 2 ·Vou fazer: Implementar autenticações( por palavra-passe e acesso por perfis ), que está incluso na sprint 3 ·Impedimentos: Nenhum
 ## Revisão da Sprint
 **Demonstrado:** Fiz: protótipo no Figma dos 6 ecrãs do produto mínimo (01–04 computador e telefone, 05–06 computador) e link partilhado; lista de dúvidas para o refinamento · Vou fazer: Sprint Planning 3 e preparação do ambiente · Impedimentos: nenhum
