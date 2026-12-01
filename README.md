@@ -11,3 +11,4 @@ Engenharia de Software I — Lab #02 · ISPTEC 2026/2027 · Turma: M3
 - Quadro GitHub Projects: https://github.com/users/valdniroalbino/projects/2/views/1
 - Processo: [processo.md](processo.md)
 - Sprints: [Sprint 1](sprints/sprint-1.md) · [Sprint 2](sprints/sprint-2.md)
+- Protótipo (Figma): [Caderneta Digital — Protótipo](https://www.figma.com/design/tsI5EslQHSbocWi5M5lh0m/Caderneta-Digital-%E2%80%94-Prot%C3%B3tipo)
