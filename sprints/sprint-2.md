@@ -38,6 +38,7 @@
 - **António** — Fiz: Acompanhamento das documentações feitas para esta sprint 2 ·Vou fazer: Implementar autenticações( por palavra-passe e acesso por perfis ), que está incluso na sprint 3 ·Impedimentos: Nenhum
 ## Revisão da Sprint
 **Demonstrado:**
+- **Josemar** - Fiz: revi o documento que explica o modelo de dados, com o porquê de cada entidade (perfil, utilizador, turma, aluno, ocorrência, medida...) e o que guarda cada campo. Farei: na Semana 5, implementar a estrutura da base de dados e a gestão de turmas. Impedimentos: aguardo a confirmação do coordenador sobre os tipos de medida.
 
 **Retorno do coordenador (ou do PO em sua representação):**
 
