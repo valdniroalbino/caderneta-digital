@@ -38,7 +38,7 @@
 - **Valdniro** - Fiz: protótipo no Figma dos 6 ecrãs do produto mínimo (01–04 computador e telefone, 05–06 computador) e link partilhado; lista de dúvidas para o refinamento · Vou fazer: Sprint Planning 3 e preparação do ambiente · Impedimentos: nenhum
 - **António** — Fiz: Acompanhamento das documentações feitas para esta sprint 2 ·Vou fazer: Implementar autenticações( por palavra-passe e acesso por perfis ), que está incluso na sprint 3 ·Impedimentos: Nenhum
 ## Revisão da Sprint
-**Demonstrado:** Fiz: protótipo no Figma dos 6 ecrãs do produto mínimo (01–04 computador e telefone, 05–06 computador) e link partilhado; lista de dúvidas para o refinamento · Vou fazer: Sprint Planning 3 e preparação do ambiente · Impedimentos: nenhum
+**Demonstrado:**
 - **Josemar** - Fiz: revi o documento que explica o modelo de dados, com o porquê de cada entidade (perfil, utilizador, turma, aluno, ocorrência, medida...) e o que guarda cada campo. Farei: na Semana 5, implementar a estrutura da base de dados e a gestão de turmas. Impedimentos: aguardo a confirmação do coordenador sobre os tipos de medida.
 
 **Retorno do coordenador (ou do PO em sua representação):**
