@@ -1,4 +1,4 @@
-# Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
+7VL,M  # Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
 
 ## Planeamento (28/11)
 **Objectivo da Sprint:** Transformar os pedidos do coordenador de turno em requisitos claros e priorizados (actores, perfis, requisitos funcionais e não funcionais, histórias de utilizador com critérios de aceitação) e iniciar a modelação (diagrama de casos de uso, modelo de dados e protótipo), decidindo a tecnologia a usar.
@@ -18,6 +18,8 @@
 - **Valdniro** — Fiz:criei o repositório, a proteção da main e a estrutura do processo · Vou fazer: o quadro do GitHub Projects e as histórias de utilizador· Impedimentos: preciso dos atores e perfis do António para escrever as histórias
 
 ### 29/11 (semana 3)
+- **Josemar** - Hoje elaborei os requisitos funcionais e não funcionais da Caderneta Digital e, como Product Owner, respondi às dúvidas do Valdniro sobre as histórias de utilizador, com a justificação das decisões. Na próxima actividade vou definir a estrutura da base de dados e as relações entre as entidades. O único impedimento é que ainda aguardo a confirmação do coordenador sobre os tipos de medida e a opinião do António sobre os perfis.
+  
 - **Valdniro** — Fiz: revisão e merge do PR #2 (daily do Josemar); merge do PR #1 na main (estrutura do processo, registo da Sprint 1 e planeamento da Sprint 2); etiqueta sprint-1; PR #3 com as tarefas do planeamento da Sprint 2 · Vou fazer: histórias de utilizador com critérios de aceitação e respectivas issues; quadro do GitHub Projects (Actividade 9); Actividade 4 no processo.md · Impedimentos: nenhum
 ### 30/11 (semana 4)
 Fiz: 5 issues do produto mínimo (#6 a #10) com sprints atribuídas; ajuste das colunas do quadro; convite ao professor (judsonp) para o quadro; proposta de tecnologia ao grupo · Vou fazer: protótipo das interfaces (Login, Menu, Registar ocorrência); issues dos pedidos posteriores · Impedimentos: nenhum (resolvido o convite ao professor)
