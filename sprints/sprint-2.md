@@ -1,4 +1,4 @@
-# Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
+7VL,M  # Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
 
 ## Planeamento (28/11)
 **Objectivo da Sprint:** Transformar os pedidos do coordenador de turno em requisitos claros e priorizados (actores, perfis, requisitos funcionais e não funcionais, histórias de utilizador com critérios de aceitação) e iniciar a modelação (diagrama de casos de uso, modelo de dados e protótipo), decidindo a tecnologia a usar.

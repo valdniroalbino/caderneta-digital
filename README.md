@@ -8,6 +8,6 @@ Engenharia de Software I — Lab #02 · ISPTEC 2026/2027 · Turma: M3
 - Valdniro Albino — 20241757 (Developer)
 ## Links
 - Repositório: https://github.com/valdniroalbino/caderneta-digital
-- Quadro GitHub Projects:
+- Quadro GitHub Projects: https://github.com/users/valdniroalbino/projects/2/views/1
 - Processo: [processo.md](processo.md)
 - Sprints: [Sprint 1](sprints/sprint-1.md) · [Sprint 2](sprints/sprint-2.md)
