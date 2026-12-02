@@ -5,8 +5,9 @@ Ter a Caderneta Digital a funcionar localmente, com entrada por perfil, gestão 
 <!-- Confirmar ou ajustar o texto na Planning -->
 
 ## Sprint Planning (02/12/2026)
-- Duração: … min
+- Duração: 45 min
 - Presentes: António Nangikola, Josemar Da Silva, Valdniro Albino
+- Organizar novas tarefas na lista de produto, validar as prioridades com a equipa e definir as atividades de acordo com a capacidade de execução de cada membro.
 
 ### Itens escolhidos
 
@@ -67,7 +68,7 @@ Confirmado também: testemunhas e intervenientes externos registados como texto;
 <!-- Formato: Fiz · Vou fazer · Impedimentos. Uma linha por pessoa, no próprio dia. -->
 
 ### 02/12
-- **António:** …
+- **António:** Fiz: Analisei as decisões do PO e da equipa para a Sprint 3; Identifiquei as alterações necessárias na issue #8; Analisei as novas tarefas a adicionar à lista de produto. · Vou fazer: Registar as decisões no GitHub e organizar as issues no "Não planeado". · Impedimentos: Nenhum.
 - **Josemar:** …
 - **Valdniro:** Fiz: lista de dúvidas para o PO e propostas da equipa (tecnologia, interface, DoD para código, divisão da Sprint 3); revisão do modelo de dados e das respostas do PO; criação do sprint-3.md com as decisões · Vou fazer: atualizar os critérios das issues #6, #8 e #9 e criar as issues novas (RF05, RF17, gestão de tipos, pedidos posteriores) · Impedimentos: nenhum
 
