@@ -36,6 +36,10 @@
 
 ### 01/12 (semana 4)
 
+### 02/12 (semana 5)
+
+- **Josemar** - Fiz:  Resolvi os 8 pontos da atualização para a Sprint 3 da Caderneta Digital, desde a implementação do novo modelo de dados (com papéis de ocorrência e regras de apoio) e ajustes documentais nos requisitos e respostas do PO até à definição técnica da base de dados, configuração de segurança e Spring Boot, alinhamento da equipa, ordenação das issues no quadro Kanban e submissão do modelo via Pull Request no GitHub — compilando tudo no resumo da sprint. Criei e populei a base caderneta_digital no PostgreSQL 18 (validando os tipos iniciais em tipo_ocorrencia), guardei o script em Base-dados/Base-de-dados.sql, criei o src/main/resources/application.properties (ddl-auto=validate) e fiz o commit inicial no ramo feat/sprint3-bd-turmas. Farei: Avançar amanhã (03/12) na implementação das entidades, camadas e controladores da gestão de turmas e alunos em Java com Spring Boot, mantendo o alinhamento da equipa e o acompanhamento pelo quadro Kanban / Pull Requests.Impedimentos: Nnehum
+
 ## Revisão da Sprint
 **Demonstrado:**
 
