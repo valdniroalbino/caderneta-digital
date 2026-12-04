@@ -7,6 +7,7 @@
 - António: actores, perfis e permissões; diagrama de casos de uso
 - Josemar: requisitos funcionais e não funcionais; modelo de dados
 - Valdniro: histórias de utilizador e critérios de aceitação; quadro do GitHub Projects; protótipo
+
 **Capacidade da equipa:**
 
 ## Reuniões diárias
