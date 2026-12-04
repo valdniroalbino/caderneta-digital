@@ -1,10 +1,12 @@
-7VL,M  # Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
+# Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
 
 ## Planeamento (28/11)
 **Objectivo da Sprint:** Transformar os pedidos do coordenador de turno em requisitos claros e priorizados (actores, perfis, requisitos funcionais e não funcionais, histórias de utilizador com critérios de aceitação) e iniciar a modelação (diagrama de casos de uso, modelo de dados e protótipo), decidindo a tecnologia a usar.
 
-**Issues escolhidas:**
-- 
+**Issues escolhidas** (planeamento confirmado no grupo de WhatsApp a 28/11):
+- António: actores, perfis e permissões; diagrama de casos de uso
+- Josemar: requisitos funcionais e não funcionais; modelo de dados
+- Valdniro: histórias de utilizador e critérios de aceitação; quadro do GitHub Projects; protótipo
 
 **Capacidade da equipa:**
 
@@ -60,4 +62,4 @@
 |---|---|---|
 | António | | revê Valdniro |
 | Josemar | | revê António |
-| Valdniro | | revê Josemar |
+| Valdniro | 5 histórias de utilizador com critérios de aceitação (issues #6 a #10); quadro do GitHub Projects com iterações; protótipo no Figma (6 ecrãs); proposta de tecnologia; lista de dúvidas para o PO | revê Josemar |
