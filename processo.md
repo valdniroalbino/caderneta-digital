@@ -65,13 +65,18 @@ Fonte: The Scrum Guide 2020, secção «Scrum Events»
 -->
 | Evento | Propósito | Quem participa | Duração máx. no Guia (sprint de 1 mês) | Duração escolhida | O que sai do evento |
 |---|---|---|---|---|---|
-| Sprint | | | | | |
-| Planeamento da Sprint (Sprint Planning) | | | | | |
-| Reunião diária (Daily Scrum) | | | | | |
-| Revisão da Sprint (Sprint Review) | | | | | |
-| Retrospectiva da Sprint (Sprint Retrospective) | | | | | |
+| Sprint | Criar um incremento de valor e alcançar o objectivo da Sprint | Scrum Team | 1 mês | 4 dias  | Incremento do produto |
+| Planeamento da Sprint (Sprint Planning) | Definir o que será desenvolvido e como será realizado | Scrum Team | 8 horas | 1 hora | Objectivo da Sprint e Sprint Backlog |
+| Reunião diária (Daily Scrum) | Inspeccionar o progresso e adaptar o plano de trabalho | Developers | 15 minutos | 15 minutos | Plano de trabalho para o próximo dia |
+| Revisão da Sprint (Sprint Review) | Inspeccionar o resultado da Sprint e avaliar adaptações necessárias | Scrum Team e stakeholders convidados | 4 horas | 30 minutos | Feedback e adaptções ao Product Backlog |
+| Retrospectiva da Sprint (Sprint Retrospective) | Analisar o processo de trabalho e identficar melhorias | Scrum Team  | 3 horas | 30 min | Melhorias para a Sprint |
 
 **Justificação das durações e adaptações:**
+Como as nossas Sprints têm a duração de quatro dias reais, optámos por adaptar a duração e o formato dos eventos Scrum à realidade do projeto. Esta adaptação procura garantir que todos os eventos mantêm o seu propósito, sem comprometer o tempo disponível para o desenvolvimento da aplicação.
+
+A Daily Scrum pode ser realizada através de um registo escrito no GitHub, permitindo que cada membro indique o trabalho realizado, o que pretende fazer e os impedimentos encontrados. As restantes reuniões devem ter uma duração adequada ao tempo disponível, mantendo a participação da Scrum Team e os respetivos objetivos.
+
+As adaptações realizadas não eliminam os eventos Scrum, mas procuram adequar a sua execução à duração das nossas Sprints.
 
 **Regra de revisão de código:** cada PR é aprovado pelo revisor da sprint (tabela do plano de acção) em até 3 horas; PRs de eventos são aprovados no próprio dia. Se o revisor não responder no prazo, o terceiro membro aprova.
 
@@ -222,14 +227,27 @@ Fonte: The Kanban Guide for Scrum Teams; The Scrum Guide 2020; The Kanban Guide
 -->
 | Aspecto | Scrum | Kanban |
 |---|---|---|
-| Ritmo das entregas | | |
-| Responsabilidades | | |
-| Mudanças a meio do ciclo | | |
-| Medidas usadas | | |
+| Ritmo das entregas | Trabalho organizado em Sprints de duração fixa | Fluxo contínuo de trabalho e entrega |
+| Responsabilidades | Define Scrum Master, Product Owner e Developers | Não exige responsabilidades específicas |
+| Mudanças a meio do ciclo | As mudanças não devem comprometer o objectivo da Sprint | As tarefas podem ser introduzidas ou alteradas conforme a capacidade e as políticas de fluxo |
+| Medidas usadas | Acompanhamento do progresso em direcção ao objectivo da Sprint | Lead Time, Cycle Time, Throughput e Work in Progess( WIP ) |
 
 **A nossa combinação:**
+No desenvolvimento da Caderneta Digital do Coordenador de Turno, combinamos Scrum e Kanban para organizar e acompanhar o trabalho da equipa.
 
+Do Scrum, utilizamos as Sprints de duração fixa, os eventos, as responsabilidades e os objetivos de cada Sprint. Do Kanban, utilizamos o quadro visual no GitHub Projects para acompanhar o estado das tarefas, desde a sua seleção até à conclusão.
+
+Esta combinação permite que a equipa mantenha um planeamento organizado e, ao mesmo tempo, tenha visibilidade sobre o fluxo de trabalho. As medidas de fluxo ajudam a identificar atrasos, acompanhar o tempo necessário para concluir tarefas e avaliar a produtividade da equipa.
+
+Durante as Dailies, o quadro permite verificar o progresso e identificar impedimentos. Nas Retrospectives, as medidas de fluxo ajudam a identificar dificuldades e propor melhorias para as Sprints seguintes.
 **Fonte:**
+* SCHWABER, Ken; SUTHERLAND, Jeff. The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game. 2020.
+* The Kanban Guide. 2020.
+* The Kanban Guide for Scrum Teams. Scrum.org.
+
+* Scrum Guide: https://scrumguides.org/scrum-guide.html⁠￼
+* Kanban Guide: https://kanbanguides.org/⁠￼
+* Kanban Guide for Scrum Teams: https://www.scrum.org/resources/kanban-guide-scrum-teams⁠￼
 
 ## Ferramentas
 <!--
@@ -240,7 +258,12 @@ Cada ferramenta adicional deve funcionar, ser usada por todos e ter evidência n
 |---|---|---|
 | Git e GitHub | Controlo de versões, ramos, PRs e revisão | Obrigatório |
 | GitHub Projects | Quadro Kanban | Obrigatório |
-| | | |
+| Figma | Criação de protótipos das interfaces | Per mite visualizar e validar o design antes da implementação |
+| Java | Linguagem de progamação | Permite desenvolver a lógica e as funcionalidades da aplicação |
+| Spring Boot | Desenvolvimento de backend | Facilita a criação de serviços, APIs e integração com a base de dados |
+| PostgreSQL |  Gestão da base de dados | Permite armazenar e organizar os dados de forma estruturada e persistente |
+| Render| Hospedagem da aplicação | Permite disponibilizar a aplicação online |
+| Neon | Hospedagem da base de dados PostgreSQL | Permite manter a base de dados acessível através da internet |
 
 ## Regras de uso da IA
 <!--
@@ -251,12 +274,28 @@ a secção do Guia que o comprova. Depois: como o grupo verifica código e texto
 Fonte: The Scrum Guide 2020
 -->
 ### Verificação de uma resposta de IA
-- **Ferramenta:**
-- **Data:**
-- **Pergunta:** Quais são os papéis do Scrum e os seus eventos?
-- **Resposta obtida:**
-- **Análise (com secção do Guia):**
+- **Ferramenta:** - ChatGPT(OpenAI)
+- **Data:** - 05/12
+- **Pergunta:** - Quais são os papéis do Scrum e os seus eventos?
+- **Resposta obtida:** - O Scrum Guide 2020 estabelece três responsabilidades principais na Scrum Team:
+
+* Product Owner: responsável por maximizar o valor do produto e gerir eficazmente o Product Backlog.
+* Scrum Master: responsável por estabelecer o Scrum e melhorar a eficácia da equipa.
+* Developers: responsáveis por criar o incremento do produto em cada Sprint.
+
+Os cinco eventos do Scrum são:
+
+1. Sprint;
+2. Sprint Planning;
+3. Daily Scrum;
+4. Sprint Review;
+5. Sprint Retrospective.
+- **Análise (com secção do Guia):** - Após a comparação da resposta da IA com o Scrum Guide 2020, verificámos que existe uma diferença na utilização da terminologia. A pergunta utiliza a palavra “papéis”, mas o Guia de 2020 utiliza o termo “responsabilidades” (accountabilities), destacando as responsabilidades de Product Owner, Scrum Master e Developers dentro da Scrum Team.
+
+Relativamente aos eventos, a resposta apresenta corretamente os cinco eventos definidos pelo Guia. Assim, concluímos que a IA forneceu uma resposta essencialmente correta, mas que precisava de uma análise terminológica para garantir a utilização dos conceitos atualizados.
+
+Fonte de verificação: The Scrum Guide 2020, secções “Scrum Team” e “Scrum Events”.
 
 ### Como verificamos o que a IA produz
-
+A equipa utiliza a inteligência artificial como ferramenta de apoio à análise, programação e documentação. Contudo, nenhuma resposta produzida pela IA é aceite automaticamente. As informações são verificadas através de fontes oficiais e documentação técnica. O código sugerido é analisado, testado e revisto pelos membros da equipa antes de ser integrado no projeto. Cada membro deve compreender e conseguir explicar as partes do trabalho em que utilizou a IA.
 **Fonte:**
