@@ -46,14 +46,71 @@ Fonte: The Scrum Guide 2020, secção «Scrum Team»
 -->
 | Membro | Responsabilidade | Tarefas concretas no projecto |
 |---|---|---|
-| António Nangikola | Scrum Master | |
-| Josemar Da Silva | Product Owner | |
-| Valdniro Albino | Developer | |
+| António Nangikola | Scrum Master | Facilitar os eventos Scrum, acompanhar o quadro Kanban, organizar as Dailies, acompanhar Sprints, apoiar a equipa na remoção de impedimentos e garantir a atualização da documentação do processo. |
+| Josemar Da Silva | Product Owner | Gerir e priorizar o Product Backlog, esclarecer os requisitos, definir as prioridades do produto e validar se as funcionalidades desenvolvidas correspondem às necessidades do projecto. |
+| Valdniro Albino | Developer | Participar na análise, modelação, desenvolvimento, testes e integração da aplicação, apoiar as decisões técnicas e colaborar na implementação das funcionalidades. |
 
 **Responsabilidades vs papéis:**
+No Scrum, o Scrum Guide 2020 utiliza o termo responsabilidades (accountabilities) em vez de papéis (roles). Esta escolha destaca que cada membro da Scrum Team possui responsabilidades específicas pelas quais deve responder, e não apenas uma posição ou função dentro da equipa. No nosso projeto, António assume a responsabilidade de Scrum Master, Josemar assume a responsabilidade de Product Owner e Valdniro integra os Developers. Apesar desta distribuição, todos os membros colaboram para alcançar os objetivos do produto, partilhando a responsabilidade pelo desenvolvimento e pela qualidade da solução.
+
+**Fonte:**
+Fonte: SCHWABER, Ken; SUTHERLAND, Jeff. The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game. Novembro de 2020, secção “Scrum Team”. 
+## Eventos
+<!--
+Actividade 3 — Responsáveis: António e Valdniro
+Entregar: tabela dos 5 eventos + justificação das durações escolhidas e das
+adaptações (ex.: reunião diária escrita; revisão e retrospectiva na mesma sessão).
+Lembrar: sprints de 4 dias reais (2 semanas simuladas).
+Fonte: The Scrum Guide 2020, secção «Scrum Events»
+-->
+| Evento | Propósito | Quem participa | Duração máx. no Guia (sprint de 1 mês) | Duração escolhida | O que sai do evento |
+|---|---|---|---|---|---|
+| Sprint | | | | | |
+| Planeamento da Sprint (Sprint Planning) | | | | | |
+| Reunião diária (Daily Scrum) | | | | | |
+| Revisão da Sprint (Sprint Review) | | | | | |
+| Retrospectiva da Sprint (Sprint Retrospective) | | | | | |
+
+**Justificação das durações e adaptações:**
+
+**Regra de revisão de código:** cada PR é aprovado pelo revisor da sprint (tabela do plano de acção) em até 3 horas; PRs de eventos são aprovados no próprio dia. Se o revisor não responder no prazo, o terceiro membro aprova.
 
 **Fonte:**
 
+## Objectivo do Produto e Definição de Pronto
+<!--
+Actividade 4 — Responsável: Valdniro
+Entregar: os 3 textos + explicação (com base no Guia) de porque cada artefacto
+tem um compromisso e o que acontece a um item que não cumpre a Definição de Pronto.
+Fonte: The Scrum Guide 2020, secção «Scrum Artifacts»
+-->
+### Objectivo do Produto
+Disponibilizar aos coordenadores de turno de uma escola do ensino médio industrial uma aplicação web responsiva que centralize, num único sítio, os dados dos alunos, das turmas, das ocorrências e das medidas aplicadas, substituindo cadernos e folhas dispersas e permitindo consultar rapidamente o histórico de qualquer aluno.
+
+### Objectivo da Sprint 1
+Estabelecer o acordo de trabalho da equipa (processo.md) e a base de colaboração no GitHub (repositório e quadro públicos, com as cinco sprints), para que, a partir da Sprint 2, o trabalho sobre o produto possa ser planeado, acompanhado e revisto de forma transparente.
+
+### Definição de Pronto
+Um item só está pronto quando:
+1. Cumpre todos os critérios de aceitação da sua issue.
+2. Foi feito num ramo próprio e juntado à main por um pedido de integração que fecha a issue («Closes #n»).
+3. O pedido de integração foi revisto e aprovado por um membro que não é o autor.
+4. Código: a aplicação executa localmente sem erros seguindo o README e os testes da funcionalidade passam.
+5. Interface: funciona no computador e no telemóvel, tem etiquetas nos campos, pode ser usada só com o teclado e tem contraste suficiente.
+6. Usa apenas dados fictícios.
+7. Documentação: indica as fontes e o uso de IA, se houve.
+8. A issue está na coluna «Concluído» do quadro.
+
+### Porque cada artefacto tem um compromisso
+Segundo o Scrum Guide 2020, cada artefacto tem um compromisso que lhe dá transparência e foco e serve de referência para medir o progresso:
+- **Lista do Produto → Objectivo do Produto:** dá a direcção de longo prazo e permite decidir a ordem dos itens.
+- **Lista da Sprint → Objectivo da Sprint:** dá foco à sprint e deixa flexibilidade nas tarefas, desde que o objectivo se mantenha.
+- **Incremento → Definição de Pronto:** define a qualidade mínima de tudo o que é entregue; só o que a cumpre conta como incremento.
+
+### Item que não cumpre a Definição de Pronto
+Não faz parte do incremento: não pode ser apresentado na Revisão da Sprint nem entregue. Volta à Lista do Produto, onde o Product Owner decide de novo a sua posição. Não existe «quase pronto», e a equipa não baixa a Definição de Pronto para o item passar.
+**Fonte:**
+Schwaber, K.; Sutherland, J. *The Scrum Guide*, 2020, secção «Scrum Artifacts». Rascunho redigido com apoio de IA (Claude) e revisto pela equipa.
 ## Eventos
 <!--
 Actividade 3 — Responsáveis: António e Valdniro

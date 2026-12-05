@@ -37,19 +37,20 @@
 ### 01/12 (semana 4)
 - **Valdniro** - Fiz: protótipo no Figma dos 6 ecrãs do produto mínimo (01–04 computador e telefone, 05–06 computador) e link partilhado; lista de dúvidas para o refinamento · Vou fazer: Sprint Planning 3 e preparação do ambiente · Impedimentos: nenhum
 - **António** — Fiz: Acompanhamento das documentações feitas para esta sprint 2 ·Vou fazer: Implementar autenticações( por palavra-passe e acesso por perfis ), que está incluso na sprint 3 ·Impedimentos: Nenhum
+- **Josemar** - Fiz: revi o documento que explica o modelo de dados, com o porquê de cada entidade (perfil, utilizador, turma, aluno, ocorrência, medida...) e o que guarda cada campo. Farei: na Semana 5, implementar a estrutura da base de dados e a gestão de turmas. Impedimentos: aguardo a confirmação do coordenador sobre os tipos de medida.
 ## Revisão da Sprint
 **Demonstrado:**
-- **Josemar** - Fiz: revi o documento que explica o modelo de dados, com o porquê de cada entidade (perfil, utilizador, turma, aluno, ocorrência, medida...) e o que guarda cada campo. Farei: na Semana 5, implementar a estrutura da base de dados e a gestão de turmas. Impedimentos: aguardo a confirmação do coordenador sobre os tipos de medida.
+
 
 **Retorno do coordenador (ou do PO em sua representação):**
 
 ## Retrospectiva
 **Correu bem:**
-
+A sprint 2 correu bem melhor que a sprint 1, houve mais comunicação, mais entrega e mais dinâmica por parte dos membros
 **A melhorar:**
 
 **Acções para a Sprint 3:**
-
+Manter o mesmo fluxo de trabalho.
 ## Medidas de fluxo
 | WIP máximo | Débito | Idade do item mais antigo em curso | Tempo de ciclo (3 issues) |
 |---|---|---|---|
