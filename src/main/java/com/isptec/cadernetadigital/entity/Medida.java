@@ -1,0 +1,76 @@
+package com.isptec.cadernetadigital.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "medida")
+public class Medida {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "ocorrencia_id", nullable = false)
+    private Ocorrencia ocorrencia;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "aluno_id", nullable = false)
+    private Aluno aluno;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "tipo_medida_id", nullable = false)
+    private TipoMedida tipoMedida;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "responsavel_id", nullable = false)
+    private Utilizador responsavel;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "alterado_por")
+    private Utilizador alteradoPor;
+
+    @Column(name = "estado", nullable = false, length = 20)
+    private String estado = "pendente";
+
+    @Column(name = "data_limite")
+    private LocalDate dataLimite;
+
+    @Column(name = "observacoes", columnDefinition = "TEXT")
+    private String observacoes;
+
+    @Column(name = "atualizado_em", nullable = false)
+    private LocalDateTime atualizadoEm;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public Ocorrencia getOcorrencia() { return ocorrencia; }
+    public void setOcorrencia(Ocorrencia ocorrencia) { this.ocorrencia = ocorrencia; }
+
+    public Aluno getAluno() { return aluno; }
+    public void setAluno(Aluno aluno) { this.aluno = aluno; }
+
+    public TipoMedida getTipoMedida() { return tipoMedida; }
+    public void setTipoMedida(TipoMedida tipoMedida) { this.tipoMedida = tipoMedida; }
+
+    public Utilizador getResponsavel() { return responsavel; }
+    public void setResponsavel(Utilizador responsavel) { this.responsavel = responsavel; }
+
+    public Utilizador getAlteradoPor() { return alteradoPor; }
+    public void setAlteradoPor(Utilizador alteradoPor) { this.alteradoPor = alteradoPor; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+
+    public LocalDate getDataLimite() { return dataLimite; }
+    public void setDataLimite(LocalDate dataLimite) { this.dataLimite = dataLimite; }
+
+    public String getObservacoes() { return observacoes; }
+    public void setObservacoes(String observacoes) { this.observacoes = observacoes; }
+
+    public LocalDateTime getAtualizadoEm() { return atualizadoEm; }
+    public void setAtualizadoEm(LocalDateTime atualizadoEm) { this.atualizadoEm = atualizadoEm; }
+}
