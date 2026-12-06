@@ -73,12 +73,12 @@ Confirmado também: testemunhas e intervenientes externos registados como texto;
 - **Valdniro:** Fiz: lista de dúvidas para o PO e propostas da equipa (tecnologia, interface, DoD para código, divisão da Sprint 3); revisão do modelo de dados e das respostas do PO; criação do sprint-3.md com as decisões · Vou fazer: atualizar os critérios das issues #6, #8 e #9 e criar as issues novas (RF05, RF17, gestão de tipos, pedidos posteriores) · Impedimentos: nenhum
 
 ### 03/12
-- **António:** …
+- **António:** Fiz: trabalhei na documentação do projeto, na secção da equipa e dos eventos · Vou fazer: concluir a tabela dos eventos Scrum e justificar e justificar as adaptações feitas pela equipa · Impedimentos: nenhum (registado a 06/12)
 - **Josemar:** …
 - **Valdniro:** Fiz: verifiquei as issues #6, #8 e #9, atualizadas pelo Josemar com as decisões do PO · Vou fazer: criar as issues novas e preparar o ambiente para o código · Impedimentos: nenhum (registado a 04/12)
 
 ### 04/12
-- **António:** …
+- **António:** Fiz: Organizei a documentação sobre a combinação de Scrum e Kanban, ferramentas e utilização de IA · Vou fazer: Rever e concluir as secções atribuídas no processo.md · Impedimentos: Nenhum (registado 06/12)
 - **Josemar:** …
 - **Valdniro:** Fiz: verificação do repositório e levantamento das lacunas das Sprints 1 a 3, com as tarefas distribuídas por membro; criação da issue "Pesquisar e filtrar ocorrências" (RF14) · Vou fazer: correções das Sprints 1 e 2, histórias de utilizador em docs/ e preparação do ambiente Spring Boot · Impedimentos: aguardo o push da branch da base de dados do Josemar
 
