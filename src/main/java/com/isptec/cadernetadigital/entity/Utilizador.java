@@ -1,5 +1,6 @@
 package com.isptec.cadernetadigital.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -22,10 +23,11 @@ public class Utilizador {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "perfil_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Perfil perfil;
 
     @Column(name = "ativo", nullable = false)
-    private Boolean ativo = true;
+    private Boolean ativo;
 
     @Column(name = "atualizado_em", nullable = false)
     private LocalDateTime atualizadoEm;

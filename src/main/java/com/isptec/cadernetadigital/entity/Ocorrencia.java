@@ -1,5 +1,6 @@
 package com.isptec.cadernetadigital.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -13,6 +14,7 @@ public class Ocorrencia {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "tipo_ocorrencia_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private TipoOcorrencia tipoOcorrencia;
 
     @Column(name = "gravidade", nullable = false, length = 20)
@@ -23,10 +25,12 @@ public class Ocorrencia {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "registado_por")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Utilizador registadoPor;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "alterado_por")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Utilizador alteradoPor;
 
     @Column(name = "ocorrido_em", nullable = false)
