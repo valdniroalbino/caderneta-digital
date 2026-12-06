@@ -7,14 +7,14 @@
 | Secção | Actividade | Responsável | Estado |
 |---|---|---|---|
 | Valores do grupo | 1 | Josemar | Por fazer |
-| Equipa | 2 | António | Por fazer |
+| Equipa | 2 | António | Efeito |
 | Eventos | 3 | António e Valdniro | Por fazer |
 | Objectivo do Produto e Definição de Pronto | 4 | Valdniro | feito |
 | Regras do quadro | 5 | Josemar | Por fazer |
 | Desafio a vigiar | 6 | Josemar | Por fazer |
-| Como combinamos o Scrum e o Kanban | 7 | António | Por fazer |
-| Ferramentas | 7 | António | Por fazer |
-| Regras de uso da IA | 8 | António | Por fazer |
+| Como combinamos o Scrum e o Kanban | 7 | António | Feito |
+| Ferramentas | 7 | António | Feito |
+| Regras de uso da IA | 8 | António | Feito |
 
 ---
 
