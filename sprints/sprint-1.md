@@ -48,4 +48,4 @@
 |---|---|---|
 | António | | |
 | Josemar | | |
-| Valdniro | | |
+| Valdniro | Atividade 4 (Objetivo do Produto, Objetivo da Sprint 1 e Definição de Pronto); repositório público com colaboradores e proteção da main; estrutura do processo.md e dos ficheiros das sprints | — |

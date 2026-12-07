@@ -1,10 +1,12 @@
-7VL,M  # Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
+# Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
 
 ## Planeamento (28/11)
 **Objectivo da Sprint:** Transformar os pedidos do coordenador de turno em requisitos claros e priorizados (actores, perfis, requisitos funcionais e não funcionais, histórias de utilizador com critérios de aceitação) e iniciar a modelação (diagrama de casos de uso, modelo de dados e protótipo), decidindo a tecnologia a usar.
 
-**Issues escolhidas:**
-- 
+**Issues escolhidas** (planeamento confirmado no grupo de WhatsApp a 28/11):
+- António: actores, perfis e permissões; diagrama de casos de uso
+- Josemar: requisitos funcionais e não funcionais; modelo de dados
+- Valdniro: histórias de utilizador e critérios de aceitação; quadro do GitHub Projects; protótipo
 
 **Capacidade da equipa:**
 
@@ -35,23 +37,22 @@
 - **Josemar** - Fiz: Definir a estrutura da base de dados e as relações entre entidades: Identificar as entidades: utilizadores e perfis, turnos, cursos, classes, turmas, alunos, ocorrências, testemunhas e intervenientes, medidas.Definir os campos de cada entidade e as relações entre elas (por exemplo, uma ocorrência tem vários alunos e um aluno tem várias ocorrências). Farei: Implementar a estrutura de base de dados e gestão de turmas. Impedimentos: Nenhum.
 
 ### 01/12 (semana 4)
-
-### 02/12 (semana 5)
-
-- **Josemar** - Fiz:  Resolvi os 8 pontos da atualização para a Sprint 3 da Caderneta Digital, desde a implementação do novo modelo de dados (com papéis de ocorrência e regras de apoio) e ajustes documentais nos requisitos e respostas do PO até à definição técnica da base de dados, configuração de segurança e Spring Boot, alinhamento da equipa, ordenação das issues no quadro Kanban e submissão do modelo via Pull Request no GitHub — compilando tudo no resumo da sprint. Criei e populei a base caderneta_digital no PostgreSQL 18 (validando os tipos iniciais em tipo_ocorrencia), guardei o script em Base-dados/Base-de-dados.sql, criei o src/main/resources/application.properties (ddl-auto=validate) e fiz o commit inicial no ramo feat/sprint3-bd-turmas. Farei: Avançar amanhã (03/12) na implementação das entidades, camadas e controladores da gestão de turmas e alunos em Java com Spring Boot, mantendo o alinhamento da equipa e o acompanhamento pelo quadro Kanban / Pull Requests.Impedimentos: Nnehum
-
+- **Valdniro** - Fiz: protótipo no Figma dos 6 ecrãs do produto mínimo (01–04 computador e telefone, 05–06 computador) e link partilhado; lista de dúvidas para o refinamento · Vou fazer: Sprint Planning 3 e preparação do ambiente · Impedimentos: nenhum
+- **António** — Fiz: Acompanhamento das documentações feitas para esta sprint 2 ·Vou fazer: Implementar autenticações( por palavra-passe e acesso por perfis ), que está incluso na sprint 3 ·Impedimentos: Nenhum
+- **Josemar** - Fiz: revi o documento que explica o modelo de dados, com o porquê de cada entidade (perfil, utilizador, turma, aluno, ocorrência, medida...) e o que guarda cada campo. Farei: na Semana 5, implementar a estrutura da base de dados e a gestão de turmas. Impedimentos: aguardo a confirmação do coordenador sobre os tipos de medida.
 ## Revisão da Sprint
 **Demonstrado:**
+
 
 **Retorno do coordenador (ou do PO em sua representação):**
 
 ## Retrospectiva
 **Correu bem:**
-
+Foi bem melhor que a Sprint-1, houve melhor comunicação por parte da equipa, os membros da equipa executaram  as suas atividades 
 **A melhorar:**
-
+-
 **Acções para a Sprint 3:**
-
+Continuar com a mesma dinâmica da Sprint-2
 ## Medidas de fluxo
 | WIP máximo | Débito | Idade do item mais antigo em curso | Tempo de ciclo (3 issues) |
 |---|---|---|---|
@@ -62,4 +63,4 @@
 |---|---|---|
 | António | | revê Valdniro |
 | Josemar | | revê António |
-| Valdniro | | revê Josemar |
+| Valdniro | 5 histórias de utilizador com critérios de aceitação (issues #6 a #10); quadro do GitHub Projects com iterações; protótipo no Figma (6 ecrãs); proposta de tecnologia; lista de dúvidas para o PO | revê Josemar |
