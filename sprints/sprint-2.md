@@ -48,7 +48,7 @@
 
 ## Retrospectiva
 **Correu bem:**
-Foi bem melhor que a Sprint-1, houve melhor comunicação por parte da equipa, os membros da equipa executaram  as suas atividades 
+A sprint 2 correu bem melhor que a sprint 1, houve mais comunicação, mais entrega e mais dinâmica por parte dos membros
 **A melhorar:**
 -
 **Acções para a Sprint 3:**
