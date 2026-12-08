@@ -19,26 +19,28 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public List<Ocorrencia> listar() {
+    public List<Ocorrencia> listarTodas() {
         return ocorrenciaService.listarTodas();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Ocorrencia> buscarPorId(@PathVariable Long id) {
-        try {
-            return ResponseEntity.ok(ocorrenciaService.buscarPorId(id));
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.notFound().build();
-        }
+    public Ocorrencia buscarPorId(@PathVariable Long id) {
+        return ocorrenciaService.buscarPorId(id);
     }
 
     @PostMapping
-    public ResponseEntity<?> criar(@RequestBody Ocorrencia ocorrencia, @RequestParam Long tipoOcorrenciaId) {
-        try {
-            Ocorrencia guardada = ocorrenciaService.criar(ocorrencia, tipoOcorrenciaId);
-            return ResponseEntity.status(HttpStatus.CREATED).body(guardada);
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(ex.getMessage());
-        }
+    public ResponseEntity<Ocorrencia> criar(@RequestBody Ocorrencia ocorrencia,
+                                            @RequestParam Long tipoOcorrenciaId,
+                                            @RequestParam(required = false) Long registadoPorId) {
+        Ocorrencia criada = ocorrenciaService.criar(ocorrencia, tipoOcorrenciaId, registadoPorId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(criada);
+    }
+
+    @PutMapping("/{id}")
+    public Ocorrencia atualizar(@PathVariable Long id,
+                                @RequestBody Ocorrencia dados,
+                                @RequestParam(required = false) Long tipoOcorrenciaId,
+                                @RequestParam(required = false) Long alteradoPorId) {
+        return ocorrenciaService.atualizar(id, dados, tipoOcorrenciaId, alteradoPorId);
     }
 }

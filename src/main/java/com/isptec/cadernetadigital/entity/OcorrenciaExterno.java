@@ -1,5 +1,6 @@
 package com.isptec.cadernetadigital.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity
@@ -12,6 +13,7 @@ public class OcorrenciaExterno {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "ocorrencia_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Ocorrencia ocorrencia;
 
     @Column(name = "nome", nullable = false, length = 120)
@@ -20,8 +22,11 @@ public class OcorrenciaExterno {
     @Column(name = "papel", nullable = false, length = 20)
     private String papel;
 
-    @Column(name = "observacoes", columnDefinition = "TEXT")
+    @Column(name = "observacoes", columnDefinition = "text")
     private String observacoes;
+
+    @Column(name = "contacto", length = 100)
+    private String contacto;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -37,4 +42,7 @@ public class OcorrenciaExterno {
 
     public String getObservacoes() { return observacoes; }
     public void setObservacoes(String observacoes) { this.observacoes = observacoes; }
+
+    public String getContacto() { return contacto; }
+    public void setContacto(String contacto) { this.contacto = contacto; }
 }
