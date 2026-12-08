@@ -84,7 +84,7 @@ Confirmado também: testemunhas e intervenientes externos registados como texto;
 - **Valdniro:** Fiz: verificação do repositório e levantamento das lacunas das Sprints 1 a 3, com as tarefas distribuídas por membro; criação da issue "Pesquisar e filtrar ocorrências" (RF14) · Vou fazer: correções das Sprints 1 e 2, histórias de utilizador em docs/ e preparação do ambiente Spring Boot · Impedimentos: aguardo o push da branch da base de dados do Josemar
 
 ### 05/12
-- **António:** …
+- **António:** Fiz: - · Vou fazer: Autenticação por passwords · Impedimentos: Aguardando o push de Josemar e o PR da base de dados (registado a 08/12)
 - **Josemar:** …
 - **Valdniro:** Fiz: nada no projeto (dia dedicado a outras cadeiras) · Vou fazer: rever os PRs pendentes e preparar o front-end · Impedimentos: aguardo o push e o PR da base de dados do Josemar (registado a 08/12)
 
@@ -132,6 +132,6 @@ Confirmado também: testemunhas e intervenientes externos registados como texto;
 ## Contribuições
 | Membro | Contribuição | Issue / PR |
 |---|---|---|
-| António Nangikola | … | … |
+| António Nangikola | Revisão de lacunas das Sprints 1 a 3; Acompanhamento da documentação | … |
 | Josemar Da Silva | … | … |
 | Valdniro Albino | Registo das decisões do PO e da equipa no sprint-3.md; lista de dúvidas para o PO; verificação das issues #6, #8 e #9; criação da issue RF14; levantamento das lacunas das Sprints 1 a 3; correções das Sprints 1 e 2; histórias de utilizador em docs/; registo da revisão e da retrospetiva | PR #23, #26, #27; issue RF14 | Valdniro Albino | … | … |
