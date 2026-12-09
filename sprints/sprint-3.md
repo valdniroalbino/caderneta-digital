@@ -84,31 +84,54 @@ Confirmado também: testemunhas e intervenientes externos registados como texto;
 - **Valdniro:** Fiz: verificação do repositório e levantamento das lacunas das Sprints 1 a 3, com as tarefas distribuídas por membro; criação da issue "Pesquisar e filtrar ocorrências" (RF14) · Vou fazer: correções das Sprints 1 e 2, histórias de utilizador em docs/ e preparação do ambiente Spring Boot · Impedimentos: aguardo o push da branch da base de dados do Josemar
 
 ### 05/12
-- **António:** …
+- **António:** Fiz: - · Vou fazer: Autenticação por passwords · Impedimentos: Aguardando o push de Josemar e o PR da base de dados (registado a 08/12)
 - **Josemar:** …
-- **Valdniro:** …
+- **Valdniro:** Fiz: nada no projeto (dia dedicado a outras cadeiras) · Vou fazer: rever os PRs pendentes e preparar o front-end · Impedimentos: aguardo o push e o PR da base de dados do Josemar (registado a 08/12)
 
 ## Sprint Review (05/12/2026)
-- O que foi mostrado: …
-- Feedback do Product Owner: …
-- Itens Done: …
-- Itens que voltam ao Product Backlog: …
+> Não houve reunião a 05/12. Revisão registada a 08/12 por Valdniro, com base no estado do repositório e do quadro, e confirmada pela equipa através da aprovação deste PR.
+
+- **Objetivo da Sprint:** não atingido. A aplicação não ficou a funcionar localmente a partir da `main`.
+- **O que foi feito:**
+  - Decisões do PO e da equipa registadas neste ficheiro (02/12)
+  - Critérios das issues #6, #8 e #9 atualizados com as decisões do PO
+  - Novas issues no Product Backlog: RF05, RF17, gestão de tipos, pedidos posteriores e RF14
+  - Modelo de dados atualizado e respostas do PO (Josemar)
+  - Histórias de utilizador em `docs/` e correções das Sprints 1 e 2 (Valdniro)
+  - Documentação das secções Equipa, Eventos, Scrum + Kanban, Ferramentas e IA iniciada (António)
+  - Código da base de dados, turmas, alunos, ocorrências e medidas em branches (`feat/sprint3-bd-turmas-alunos`, `feat/sprint3-ocorrencias-medidas`), sem PR
+- **Itens Done:** nenhum item de produto. O código não entrou na `main` nem cumpre a Definição de Pronto: não há PR revisto, a palavra-passe está no repositório e o script SQL não tem as tabelas.
+- **Itens que voltam ao Product Backlog:** #6, #7 e #8 transitam para a Sprint 4.
+- **Feedback do Product Owner:** …
 
 ## Retrospetiva (05/12/2026)
-- **Correu bem:** …
-- **A melhorar:** …
-- **Ação para a Sprint 4:** …
+> Registada a 08/12 por Valdniro e confirmada pela equipa através da aprovação deste PR.
+
+- **Correu bem:**
+  - Todas as dúvidas foram esclarecidas e registadas antes de começar o código
+  - O PO respondeu às questões e manteve as issues atualizadas
+  - O Product Backlog ficou completo e ordenado
+- **A melhorar:**
+  - Trabalho feito em branches locais e no WhatsApp sem entrar no GitHub por PR
+  - Dois membros trabalharam nas mesmas issues sem avisar
+  - Dailies em falta ou registadas com atraso
+  - O plano de 07/12 mudou as responsabilidades sem atualizar a Planning
+- **Ações para a Sprint 4:**
+  1. Todo o código entra por PR revisto até ao fim do dia em que é feito
+  2. Cada um atribui-se às suas issues no quadro antes de começar
+  3. A daily é registada no próprio dia
 
 ## Medidas de fluxo
 | Medida | Valor |
 |---|---|
-| Throughput (itens concluídos) | … |
-| Cycle time médio | … dias |
-| Item com maior work item age | … |
+| Throughput (itens de produto concluídos) | 0 |
+| Cycle time médio | — (nenhum item concluído) |
+| Work item age no fim da sprint | #6, #7 e #8: 4 dias em curso (02/12 a 05/12) |
+| WIP no fim da sprint | 3 itens em curso, todos transitam para a Sprint 4 |
 
 ## Contribuições
 | Membro | Contribuição | Issue / PR |
 |---|---|---|
-| António Nangikola | … | … |
+| António Nangikola | Revisão de lacunas das Sprints 1 a 3; Acompanhamento da documentação | … |
 | Josemar Da Silva | … | … |
-| Valdniro Albino | … | … |
+| Valdniro Albino | Registo das decisões do PO e da equipa no sprint-3.md; lista de dúvidas para o PO; verificação das issues #6, #8 e #9; criação da issue RF14; levantamento das lacunas das Sprints 1 a 3; correções das Sprints 1 e 2; histórias de utilizador em docs/; registo da revisão e da retrospetiva | PR #23, #26, #27; issue RF14 | Valdniro Albino | … | … |
