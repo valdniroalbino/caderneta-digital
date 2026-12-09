@@ -1,7 +1,9 @@
 package com.isptec.cadernetadigital.controller;
 
+import com.isptec.cadernetadigital.dto.CriarUtilizadorRequest;
 import com.isptec.cadernetadigital.entity.Utilizador;
 import com.isptec.cadernetadigital.service.UtilizadorService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +16,8 @@ public class UtilizadorController {
 
     private final UtilizadorService utilizadorService;
 
-    public UtilizadorController(UtilizadorService utilizadorService) {
+    public UtilizadorController(
+            UtilizadorService utilizadorService) {
         this.utilizadorService = utilizadorService;
     }
 
@@ -23,13 +26,35 @@ public class UtilizadorController {
         return utilizadorService.listarTodos();
     }
 
-    @PostMapping
-    public ResponseEntity<?> criar(@RequestBody Utilizador utilizador, @RequestParam Long perfilId) {
+    @GetMapping("/{id}")
+    public ResponseEntity<Utilizador> buscarPorId(
+            @PathVariable Long id) {
+
         try {
-            Utilizador criado = utilizadorService.criar(utilizador, perfilId);
-            return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+            return ResponseEntity.ok(
+                    utilizadorService.buscarPorId(id)
+            );
+
         } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(ex.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PostMapping
+    public ResponseEntity<?> criar(
+            @RequestBody CriarUtilizadorRequest dados) {
+
+        try {
+
+            Utilizador criado = utilizadorService.criar(dados);
+
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(criado);
+
+        } catch (IllegalArgumentException ex) {
+
+            return ResponseEntity.badRequest()
+                    .body(ex.getMessage());
         }
     }
 }
