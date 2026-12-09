@@ -16,6 +16,15 @@ public class Turma {
     @Column(name = "nome", nullable = false, length = 120)
     private String nome;
 
+    @Column(name = "curso", length = 100)
+    private String curso;
+
+    @Column(name = "classe", length = 40)
+    private String classe;
+
+    @Column(name = "turno", length = 30)
+    private String turno;
+
     @Column(name = "ano_letivo", nullable = false, length = 20)
     private String anoLetivo;
 
@@ -30,6 +39,15 @@ public class Turma {
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
+
+    public String getCurso() { return curso; }
+    public void setCurso(String curso) { this.curso = curso; }
+
+    public String getClasse() { return classe; }
+    public void setClasse(String classe) { this.classe = classe; }
+
+    public String getTurno() { return turno; }
+    public void setTurno(String turno) { this.turno = turno; }
 
     public String getAnoLetivo() { return anoLetivo; }
     public void setAnoLetivo(String anoLetivo) { this.anoLetivo = anoLetivo; }

@@ -18,17 +18,20 @@ public class MedidaService {
     private final AlunoRepository alunoRepository;
     private final TipoMedidaRepository tipoMedidaRepository;
     private final UtilizadorRepository utilizadorRepository;
+    private final OcorrenciaAlunoRepository ocorrenciaAlunoRepository;
 
     public MedidaService(MedidaRepository medidaRepository,
                          OcorrenciaRepository ocorrenciaRepository,
                          AlunoRepository alunoRepository,
                          TipoMedidaRepository tipoMedidaRepository,
-                         UtilizadorRepository utilizadorRepository) {
+                         UtilizadorRepository utilizadorRepository,
+                         OcorrenciaAlunoRepository ocorrenciaAlunoRepository) {
         this.medidaRepository = medidaRepository;
         this.ocorrenciaRepository = ocorrenciaRepository;
         this.alunoRepository = alunoRepository;
         this.tipoMedidaRepository = tipoMedidaRepository;
         this.utilizadorRepository = utilizadorRepository;
+        this.ocorrenciaAlunoRepository = ocorrenciaAlunoRepository;
     }
 
     public List<Medida> listarTodas() {
@@ -45,6 +48,22 @@ public class MedidaService {
         Utilizador responsavel = utilizadorRepository.findById(responsavelId)
                 .orElseThrow(() -> new IllegalArgumentException("Responsavel nao encontrado com id: " + responsavelId));
 
+        OcorrenciaAluno participacao = ocorrenciaAlunoRepository.findByOcorrenciaIdAndAlunoId(ocorrenciaId, alunoId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "O aluno com id " + alunoId + " nao esta associado a ocorrencia com id " + ocorrenciaId));
+
+        String papel = participacao.getPapel() == null ? "" : participacao.getPapel().trim().toLowerCase();
+        boolean isMedidaApoio = Boolean.TRUE.equals(tipoMedida.getApoio());
+        if (!isMedidaApoio && !"autor".equals(papel)) {
+            throw new IllegalArgumentException(
+                    "Medida disciplinar nao permitida para aluno com papel '" + papel + "' na ocorrencia.");
+        }
+
+        if (medida.getDataInicio() != null && medida.getDataLimite() != null
+                && medida.getDataInicio().isAfter(medida.getDataLimite())) {
+            throw new IllegalArgumentException("A data de inicio nao pode ser posterior a data limite.");
+        }
+
         String estado = (medida.getEstado() == null || medida.getEstado().isBlank())
                 ? "pendente"
                 : medida.getEstado().trim().toLowerCase();
@@ -56,6 +75,9 @@ public class MedidaService {
         medida.setAluno(aluno);
         medida.setTipoMedida(tipoMedida);
         medida.setResponsavel(responsavel);
+        medida.setDescricao(medida.getDescricao() != null ? medida.getDescricao().trim() : null);
+        medida.setDataInicio(medida.getDataInicio());
+        medida.setDataLimite(medida.getDataLimite());
         medida.setEstado(estado);
         medida.setAtualizadoEm(LocalDateTime.now());
         return medidaRepository.save(medida);

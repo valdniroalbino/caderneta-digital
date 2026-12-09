@@ -2,6 +2,7 @@ package com.isptec.cadernetadigital.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "aluno")
@@ -16,6 +17,9 @@ public class Aluno {
 
     @Column(name = "nome", nullable = false, length = 120)
     private String nome;
+
+    @Column(name = "data_nascimento")
+    private LocalDate dataNascimento;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "turma_id")
@@ -33,6 +37,9 @@ public class Aluno {
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
+
+    public LocalDate getDataNascimento() { return dataNascimento; }
+    public void setDataNascimento(LocalDate dataNascimento) { this.dataNascimento = dataNascimento; }
 
     public Turma getTurma() { return turma; }
     public void setTurma(Turma turma) { this.turma = turma; }

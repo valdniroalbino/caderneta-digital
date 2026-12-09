@@ -23,6 +23,9 @@ public class Ocorrencia {
     @Column(name = "descricao", nullable = false, columnDefinition = "TEXT")
     private String descricao;
 
+    @Column(name = "local", length = 150)
+    private String local;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "registado_por")
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -50,6 +53,9 @@ public class Ocorrencia {
 
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
+
+    public String getLocal() { return local; }
+    public void setLocal(String local) { this.local = local; }
 
     public Utilizador getRegistadoPor() { return registadoPor; }
     public void setRegistadoPor(Utilizador registadoPor) { this.registadoPor = registadoPor; }
