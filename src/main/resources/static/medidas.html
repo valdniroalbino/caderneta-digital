@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medidas — Caderneta Digital</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilo.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="menu.html">Caderneta Digital</a>
+    <span class="text-white">
+      <span id="saudacao">Olá, Coordenador</span>
+      <a href="/logout" class="text-white ms-3">Sair</a>
+    </span>
+  </nav>
+
+  <main class="container my-4" style="max-width: 1000px;">
+    <h1 class="h3 mb-4">Medidas</h1>
+
+    <!-- PARTE 1: Registar medida -->
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Registar medida</h2>
+        <form id="form-medida" novalidate>
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="ocorrencia" class="form-label">Ocorrência</label>
+              <select id="ocorrencia" class="form-select">
+                <option value="">Escolha a ocorrência</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="aluno" class="form-label">Aluno</label>
+              <select id="aluno" class="form-select" disabled>
+                <option value="">Escolha primeiro a ocorrência</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="tipoMedida" class="form-label">Tipo de medida</label>
+              <select id="tipoMedida" class="form-select" disabled>
+                <option value="">Escolha primeiro o aluno</option>
+              </select>
+              <div id="ajuda-tipo" class="form-text"></div>
+            </div>
+            <div class="col-md-6">
+              <label for="responsavel" class="form-label">Responsável</label>
+              <select id="responsavel" class="form-select">
+                <option value="">Escolha o responsável</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-4">
+              <label for="prazo" class="form-label">Prazo</label>
+              <input id="prazo" type="date" class="form-control">
+            </div>
+            <div class="col-md-8">
+              <label for="descricao" class="form-label">Descrição</label>
+              <input id="descricao" class="form-control" placeholder="Ex.: Apresentar trabalho escrito sobre respeito">
+            </div>
+          </div>
+
+          <p id="mensagem" class="text-danger" role="alert"></p>
+          <button type="submit" class="btn btn-dark">Guardar medida</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PARTE 2: Acompanhar medidas -->
+    <h2 class="h5 mb-3">Medidas registadas</h2>
+    <p id="mensagem-lista" class="text-danger" role="alert"></p>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Aluno</th>
+            <th>Tipo</th>
+            <th class="col-turma">Prazo</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-medidas"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/medidas.js"></script>
+</body>
+</html>
