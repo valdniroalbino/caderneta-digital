@@ -41,4 +41,26 @@ public class AlunoController {
             return ResponseEntity.badRequest().body(ex.getMessage());
         }
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> atualizar(@PathVariable Long id,
+                                       @RequestBody Aluno dados,
+                                       @RequestParam(required = false) Long turmaId) {
+        try {
+            Aluno atualizado = alunoService.atualizar(id, dados, turmaId);
+            return ResponseEntity.ok(atualizado);
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(ex.getMessage());
+        }
+    }
+
+    @PatchMapping("/{id}/desativar")
+    public ResponseEntity<?> desativar(@PathVariable Long id) {
+        try {
+            Aluno desativado = alunoService.desativar(id);
+            return ResponseEntity.ok(desativado);
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(ex.getMessage());
+        }
+    }
 }
