@@ -1,0 +1,15 @@
+/* No telemóvel (ecrãs estreitos), esconde a coluna Turma */
+@media (max-width: 576px) {
+  .col-turma { display: none; }
+}
+
+/* Cartões do menu: parecem botões grandes */
+.cartao-menu {
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s;
+}
+.cartao-menu:hover,
+.cartao-menu:focus {
+  box-shadow: 0 0 0 3px #212529;
+}
