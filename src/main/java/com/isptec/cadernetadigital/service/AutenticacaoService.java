@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Locale;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 public class AutenticacaoService implements UserDetailsService {
 
@@ -22,6 +24,7 @@ public class AutenticacaoService implements UserDetailsService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
