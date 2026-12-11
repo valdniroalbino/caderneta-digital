@@ -1,4 +1,4 @@
-const USAR_DADOS_FICTICIOS = true;
+const USAR_DADOS_FICTICIOS = false;
 
 const ALUNOS_FICTICIOS = [
   { id: 1, numeroProcesso: "1001", nome: "Ana Silva",  turma: { nome: "T3" } },
@@ -148,8 +148,9 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
   }
 
   try {
-    // Passo 1: criar a ocorrência e receber o id
-    const resposta = await fetch(`/api/ocorrencias?tipoOcorrenciaId=${dados.tipoId}`, {
+    // Passo 1: saber quem está autenticado e criar a ocorrência
+    const eu = await (await fetch("/api/auth/me")).json();
+    const resposta = await fetch(`/api/ocorrencias?tipoOcorrenciaId=${dados.tipoId}&registadoPorId=${eu.id}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -160,7 +161,7 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
       }),
     });
     if (resposta.status === 401) { window.location.href = "/login"; return; }
-    if (!resposta.ok) { mostrarErro(await resposta.text() || "Não foi possível guardar a ocorrência."); return; }
+    if (!resposta.ok) { mostrarErro(await lerErro(resposta, "Não foi possível guardar a ocorrência.")); return; }
     const ocorrencia = await resposta.json();
 
     // Passo 2: associar cada aluno com o seu papel
@@ -168,7 +169,7 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
       const r = await fetch(
         `/api/ocorrencia-alunos?ocorrenciaId=${ocorrencia.id}&alunoId=${e.aluno.id}&papel=${e.papel}`,
         { method: "POST" });
-      if (!r.ok) throw new Error(`Falhou ao associar ${e.aluno.nome}: ${await r.text()}`);
+      if (!r.ok) throw new Error(`Falhou ao associar ${e.aluno.nome}: ` + await lerErro(r, "erro no servidor."));
     }
 
     // Passo 3: registar cada pessoa externa
@@ -178,7 +179,7 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome: e.nome, papel: e.papel, observacoes: e.funcao }),
       });
-      if (!r.ok) throw new Error(`Falhou ao registar ${e.nome}: ${await r.text()}`);
+            if (!r.ok) throw new Error(`Falhou ao registar ${e.nome}: ` + await lerErro(r, "erro no servidor."));
     }
 
     window.location.href = "alunos.html";
@@ -187,7 +188,17 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
   }
 });
 
-// ---------- Funções auxiliares ----------
+// ---------- Funções auxiliares ---------
+
+// Lê a mensagem de erro do back-end (JSON) ou devolve uma genérica
+async function lerErro(resposta, generica) {
+  try {
+    const erro = await resposta.json();
+    return erro.message || generica;
+  } catch (e) {
+    return generica;
+  }
+}
 function nomePapel(papel) {
   return { autor: "Autor", vitima: "Vítima", testemunha: "Testemunha", interveniente: "Interveniente" }[papel] || papel;
 }
