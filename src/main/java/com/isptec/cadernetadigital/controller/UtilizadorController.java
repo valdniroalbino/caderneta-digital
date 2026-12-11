@@ -3,6 +3,7 @@ package com.isptec.cadernetadigital.controller;
 import com.isptec.cadernetadigital.dto.CriarUtilizadorRequest;
 import com.isptec.cadernetadigital.entity.Utilizador;
 import com.isptec.cadernetadigital.service.UtilizadorService;
+import com.isptec.cadernetadigital.dto.UtilizadorResponsavelDTO;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -55,6 +56,23 @@ public class UtilizadorController {
 
             return ResponseEntity.badRequest()
                     .body(ex.getMessage());
+        }
+    }
+
+    @GetMapping("/responsaveis")
+    public List<UtilizadorResponsavelDTO> listarResponsaveis() {
+        return utilizadorService.listarResponsaveis();
+    }
+    @PatchMapping("/{id}/desativar")
+    public ResponseEntity<?> desativar(@PathVariable Long id) {
+
+        try {
+            return ResponseEntity.ok(
+                    utilizadorService.desativar(id)
+            );
+
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.notFound().build();
         }
     }
 }
