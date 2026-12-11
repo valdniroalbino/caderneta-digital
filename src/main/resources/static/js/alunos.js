@@ -1,5 +1,5 @@
 // true = usa dados fictícios; false = usa a API do Josemar
-const USAR_DADOS_FICTICIOS = true;
+const USAR_DADOS_FICTICIOS = false;
 
 const ALUNOS_FICTICIOS = [
   { id: 1, numeroProcesso: "1001", nome: "Ana Silva",  turma: { nome: "T3" }, ativo: true },

@@ -8,7 +8,7 @@ async function carregarMenu() {
 
   if (!USAR_DADOS_FICTICIOS) {
     try {
-      const resposta = await fetch("/api/auth/me");   // endpoint a combinar com o António
+      const resposta = await fetch("/api/auth/me");
       if (resposta.status === 401) { window.location.href = "/login"; return; }
       utilizador = await resposta.json();
     } catch (erro) {

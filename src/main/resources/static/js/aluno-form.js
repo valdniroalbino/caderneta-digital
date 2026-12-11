@@ -1,4 +1,4 @@
-const USAR_DADOS_FICTICIOS = true;
+const USAR_DADOS_FICTICIOS = false;
 
 const TURMAS_FICTICIAS = [
   { id: 1, nome: "T3" },
@@ -32,15 +32,31 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
 
   const numeroProcesso = document.querySelector("#numeroProcesso").value.trim();
   const nome = document.querySelector("#nome").value.trim();
+  const dataNascimento = document.querySelector("#dataNascimento").value; // "AAAA-MM-DD"
   const turmaId = document.querySelector("#turma").value;
 
-  // Validação: diz exatamente o que falta
+  // 1. Campos vazios: diz exatamente o que falta
   const emFalta = [];
   if (!numeroProcesso) emFalta.push("N.º de processo");
   if (!nome) emFalta.push("Nome");
+  if (!dataNascimento) emFalta.push("Data de nascimento");
   if (!turmaId) emFalta.push("Turma");
   if (emFalta.length > 0) {
     mostrarErro("Preencha os campos obrigatórios: " + emFalta.join(", ") + ".");
+    return;
+  }
+
+  // 2. Formato de cada campo
+  if (!/^\d+$/.test(numeroProcesso)) {
+    mostrarErro("O n.º de processo só pode ter algarismos.");
+    return;
+  }
+  if (!/^[A-Za-zÀ-ÿ' -]{3,}$/.test(nome)) {
+    mostrarErro("O nome só pode ter letras e espaços (mínimo 3 caracteres).");
+    return;
+  }
+  if (new Date(dataNascimento) > new Date()) {
+    mostrarErro("A data de nascimento não pode ser no futuro.");
     return;
   }
 
@@ -54,12 +70,20 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
     const resposta = await fetch(`/api/alunos?turmaId=${turmaId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ numeroProcesso, nome }),
+      body: JSON.stringify({ numeroProcesso, nome, dataNascimento }),
     });
     if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 409) {
+      mostrarErro("Já existe um aluno com o n.º de processo " + numeroProcesso + ".");
+      return;
+    }
     if (!resposta.ok) {
-      const texto = await resposta.text();   // a mensagem de erro do Josemar
-      mostrarErro(texto || "Não foi possível guardar o aluno.");
+      let texto = "Não foi possível guardar o aluno.";
+      try {
+        const erro = await resposta.json();      // o back-end responde em JSON
+        if (erro.message) texto = erro.message;  // usa só a mensagem, não o JSON todo
+      } catch (e) { /* resposta sem JSON: fica a mensagem genérica */ }
+      mostrarErro(texto);
       return;
     }
     window.location.href = "alunos.html";
