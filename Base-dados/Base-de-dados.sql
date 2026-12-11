@@ -712,6 +712,11 @@ INSERT INTO public.perfil VALUES (3, 'Diretor de Turma') ON CONFLICT DO NOTHING;
 
 INSERT INTO public.tipo_medida VALUES (1, 'Encaminhamento', true, true) ON CONFLICT DO NOTHING;
 INSERT INTO public.tipo_medida VALUES (2, 'Acompanhamento pedagogico', true, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida VALUES (3, 'Advertência verbal', true, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida VALUES (4, 'Advertência escrita', true, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida VALUES (5, 'Tarefa educativa', true, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida VALUES (6, 'Suspensão', true, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida VALUES (7, 'Outra', true, false) ON CONFLICT DO NOTHING;
 
 
 --
@@ -739,7 +744,7 @@ SELECT pg_catalog.setval('public.perfil_id_seq', 3, true);
 -- Name: tipo_medida_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.tipo_medida_id_seq', 2, true);
+SELECT pg_catalog.setval('public.tipo_medida_id_seq', 7, true);
 
 
 --
