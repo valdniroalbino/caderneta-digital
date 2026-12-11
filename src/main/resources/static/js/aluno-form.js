@@ -1,32 +1,47 @@
-const USAR_DADOS_FICTICIOS = false;
+// Esta página serve para criar E para editar:
+//   aluno-form.html        → novo aluno  (POST)
+//   aluno-form.html?id=4   → editar o aluno 4 (PUT)
+const alunoId = new URLSearchParams(window.location.search).get("id");
+const emEdicao = alunoId !== null;
 
-const TURMAS_FICTICIAS = [
-  { id: 1, nome: "T3" },
-  { id: 2, nome: "M3" },
-];
+// ---------- 1. Preparar a página ----------
+async function iniciar() {
+  await carregarTurmas();          // primeiro as turmas, para depois se poder selecionar a do aluno
+  if (emEdicao) await carregarAluno();
+}
 
-// 1. Preenche a lista de turmas
 async function carregarTurmas() {
-  let turmas = TURMAS_FICTICIAS;
-
-  if (!USAR_DADOS_FICTICIOS) {
-    try {
-      const resposta = await fetch("/api/turmas");
-      if (resposta.status === 401) { window.location.href = "/login"; return; }
-      turmas = await resposta.json();
-    } catch (erro) {
-      mostrarErro("Não foi possível carregar as turmas.");
-      return;
+  try {
+    const resposta = await fetch("/api/turmas");
+    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    const turmas = await resposta.json();
+    const select = document.querySelector("#turma");
+    for (const turma of turmas) {
+      select.innerHTML += `<option value="${turma.id}">${esc(turma.nome)}</option>`;
     }
-  }
-
-  const select = document.querySelector("#turma");
-  for (const turma of turmas) {
-    select.innerHTML += `<option value="${turma.id}">${turma.nome}</option>`;
+  } catch (erro) {
+    mostrarErro("Não foi possível carregar as turmas.");
   }
 }
 
-// 2. Ao carregar em Guardar
+// Só em edição: vai buscar o aluno e preenche o formulário
+async function carregarAluno() {
+  document.querySelector("h1").textContent = "Editar aluno";
+  document.title = "Editar aluno — Caderneta Digital";
+  try {
+    const resposta = await fetch(`/api/alunos/${alunoId}`);
+    if (resposta.status === 404) { mostrarErro("Aluno não encontrado."); return; }
+    const aluno = await resposta.json();
+    document.querySelector("#numeroProcesso").value = aluno.numeroProcesso;
+    document.querySelector("#nome").value = aluno.nome;
+    document.querySelector("#dataNascimento").value = aluno.dataNascimento || "";
+    document.querySelector("#turma").value = aluno.turma ? aluno.turma.id : "";
+  } catch (erro) {
+    mostrarErro("Não foi possível carregar o aluno.");
+  }
+}
+
+// ---------- 2. Ao carregar em Guardar ----------
 document.querySelector("#form-aluno").addEventListener("submit", async (evento) => {
   evento.preventDefault();   // impede o browser de recarregar a página
 
@@ -35,7 +50,7 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
   const dataNascimento = document.querySelector("#dataNascimento").value; // "AAAA-MM-DD"
   const turmaId = document.querySelector("#turma").value;
 
-  // 1. Campos vazios: diz exatamente o que falta
+  // Campos vazios: diz exatamente o que falta
   const emFalta = [];
   if (!numeroProcesso) emFalta.push("N.º de processo");
   if (!nome) emFalta.push("Nome");
@@ -46,7 +61,7 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
     return;
   }
 
-  // 2. Formato de cada campo
+  // Formato de cada campo
   if (!/^\d+$/.test(numeroProcesso)) {
     mostrarErro("O n.º de processo só pode ter algarismos.");
     return;
@@ -60,15 +75,13 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
     return;
   }
 
-  if (USAR_DADOS_FICTICIOS) {
-    alert("Aluno guardado (modo de teste).");
-    window.location.href = "alunos.html";
-    return;
-  }
+  // Criar → POST /api/alunos   ·   Editar → PUT /api/alunos/{id}
+  const url = emEdicao ? `/api/alunos/${alunoId}?turmaId=${turmaId}` : `/api/alunos?turmaId=${turmaId}`;
+  const metodo = emEdicao ? "PUT" : "POST";
 
   try {
-    const resposta = await fetch(`/api/alunos?turmaId=${turmaId}`, {
-      method: "POST",
+    const resposta = await fetch(url, {
+      method: metodo,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ numeroProcesso, nome, dataNascimento }),
     });
@@ -78,12 +91,7 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
       return;
     }
     if (!resposta.ok) {
-      let texto = "Não foi possível guardar o aluno.";
-      try {
-        const erro = await resposta.json();      // o back-end responde em JSON
-        if (erro.message) texto = erro.message;  // usa só a mensagem, não o JSON todo
-      } catch (e) { /* resposta sem JSON: fica a mensagem genérica */ }
-      mostrarErro(texto);
+      mostrarErro("Não foi possível guardar o aluno.");
       return;
     }
     window.location.href = "alunos.html";
@@ -92,8 +100,16 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
   }
 });
 
+// ---------- Funções auxiliares ----------
 function mostrarErro(texto) {
   document.querySelector("#mensagem").textContent = texto;
 }
 
-carregarTurmas();
+// Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
+function esc(texto) {
+  const div = document.createElement("div");
+  div.textContent = texto ?? "";
+  return div.innerHTML;
+}
+
+iniciar();

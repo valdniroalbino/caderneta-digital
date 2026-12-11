@@ -1,34 +1,20 @@
-// true = usa dados fictícios; false = usa a API do Josemar
-const USAR_DADOS_FICTICIOS = false;
-
-const ALUNOS_FICTICIOS = [
-  { id: 1, numeroProcesso: "1001", nome: "Ana Silva",  turma: { nome: "T3" }, ativo: true },
-  { id: 2, numeroProcesso: "1002", nome: "Beto Costa", turma: { nome: "M3" }, ativo: true },
-  { id: 3, numeroProcesso: "1003", nome: "Carla Neto", turma: { nome: "T3" }, ativo: false },
-];
-
 let todosOsAlunos = [];   // guarda a lista completa, para a pesquisa filtrar
 
-// 1. Vai buscar os alunos (fictícios ou à API)
+// ---------- 1. Vai buscar os alunos à API ----------
 async function carregarAlunos() {
-  if (USAR_DADOS_FICTICIOS) {
-    todosOsAlunos = ALUNOS_FICTICIOS;
-  } else {
-    try {
-      const resposta = await fetch("/api/alunos");
-      if (resposta.status === 401) { window.location.href = "/login"; return; }
-      if (!resposta.ok) throw new Error("Erro " + resposta.status);
-      todosOsAlunos = await resposta.json();
-    } catch (erro) {
-      document.querySelector("#mensagem").textContent =
-        "Não foi possível carregar os alunos. Tente novamente.";
-      return;
-    }
+  try {
+    const resposta = await fetch("/api/alunos");
+    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (!resposta.ok) throw new Error("Erro " + resposta.status);
+    todosOsAlunos = await resposta.json();
+  } catch (erro) {
+    mostrarMensagem("Não foi possível carregar os alunos. Tente novamente.");
+    return;
   }
-  mostrarAlunos(todosOsAlunos);
+  aplicarPesquisa();
 }
 
-// 2. Desenha as linhas da tabela
+// ---------- 2. Desenha as linhas da tabela ----------
 function mostrarAlunos(alunos) {
   const tabela = document.querySelector("#tabela-alunos");
   tabela.innerHTML = "";
@@ -43,27 +29,75 @@ function mostrarAlunos(alunos) {
       ? `<span class="badge bg-success">Ativo</span>`
       : `<span class="badge bg-secondary">Inativo</span>`;
 
+    // Ativo → pode desativar · Inativo → pode reativar
+    const botaoEstado = aluno.ativo
+      ? `<button class="btn btn-sm btn-outline-danger" onclick="mudarAtivo(${aluno.id}, false)">Desativar</button>`
+      : `<button class="btn btn-sm btn-outline-success" onclick="mudarAtivo(${aluno.id}, true)">Reativar</button>`;
+
     tabela.innerHTML += `
       <tr>
-        <td>${aluno.numeroProcesso}</td>
-        <td>${aluno.nome}</td>
-        <td class="col-turma">${aluno.turma ? aluno.turma.nome : "—"}</td>
+        <td>${esc(aluno.numeroProcesso)}</td>
+        <td>${esc(aluno.nome)}</td>
+        <td class="col-turma">${aluno.turma ? esc(aluno.turma.nome) : "—"}</td>
         <td>${estado}</td>
-        <td class="text-end">
+        <td class="text-end text-nowrap">
           <a href="historico.html?alunoId=${aluno.id}" class="btn btn-sm btn-outline-dark">Ver histórico</a>
+          <a href="aluno-form.html?id=${aluno.id}" class="btn btn-sm btn-outline-dark">Editar</a>
+          ${botaoEstado}
         </td>
       </tr>`;
   }
 }
 
-// 3. Pesquisa: filtra enquanto se escreve
-document.querySelector("#pesquisa").addEventListener("input", (evento) => {
-  const texto = evento.target.value.toLowerCase();
+// ---------- 3. Pesquisa: filtra enquanto se escreve ----------
+function aplicarPesquisa() {
+  const texto = document.querySelector("#pesquisa").value.toLowerCase();
   const filtrados = todosOsAlunos.filter(aluno =>
     aluno.nome.toLowerCase().includes(texto) ||
     aluno.numeroProcesso.includes(texto)
   );
   mostrarAlunos(filtrados);
-});
+}
+
+document.querySelector("#pesquisa").addEventListener("input", aplicarPesquisa);
+
+// ---------- 4. Desativar / reativar ----------
+async function mudarAtivo(id, ativo) {
+  const aluno = todosOsAlunos.find(a => a.id === id);
+  const acao = ativo ? "reativar" : "desativar";
+  if (!confirm(`Quer ${acao} o aluno ${aluno.nome}?`)) return;   // pede confirmação
+
+  try {
+    // Desativar tem endpoint próprio; reativar usa a edição (PUT) com ativo = true
+    const resposta = ativo
+      ? await fetch(`/api/alunos/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ativo: true }),
+        })
+      : await fetch(`/api/alunos/${id}/desativar`, { method: "PATCH" });
+
+    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (!resposta.ok) { mostrarMensagem(`Não foi possível ${acao} o aluno.`); return; }
+
+    aluno.ativo = ativo;      // atualiza a lista em memória
+    mostrarMensagem("");
+    aplicarPesquisa();        // redesenha mantendo o texto da pesquisa
+  } catch (erro) {
+    mostrarMensagem("Não foi possível ligar ao servidor. Tente novamente.");
+  }
+}
+
+// ---------- Funções auxiliares ----------
+function mostrarMensagem(texto) {
+  document.querySelector("#mensagem").textContent = texto;
+}
+
+// Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
+function esc(texto) {
+  const div = document.createElement("div");
+  div.textContent = texto ?? "";
+  return div.innerHTML;
+}
 
 carregarAlunos();
