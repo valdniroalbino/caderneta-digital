@@ -1,4 +1,4 @@
-const USAR_DADOS_FICTICIOS = true;
+const USAR_DADOS_FICTICIOS = false;
 
 // ---------- Dados fictícios ----------
 const OCORRENCIAS_FICTICIAS = [
@@ -24,6 +24,7 @@ let MEDIDAS_FICTICIAS = [
 
 let vinculos = [];
 let tiposMedida = [];
+let eu = null;   // utilizador autenticado
 
 // ---------- 1. Carregar tudo ----------
 async function carregarDados() {
@@ -33,16 +34,24 @@ async function carregarDados() {
   tiposMedida = TIPOS_MEDIDA_FICTICIOS;
 
   if (!USAR_DADOS_FICTICIOS) {
-    try {
+        try {
+      // Quem está autenticado: serve para "alterado por" e como responsável de recurso
+      const respEu = await fetch("/api/auth/me");
+      if (respEu.status === 401) { window.location.href = "/login"; return; }
+      eu = await respEu.json();
+
       const respostas = await Promise.all([
         fetch("/api/ocorrencias"),
         fetch("/api/ocorrencia-alunos"),
         fetch("/api/tipos-medida"),
-        fetch("/api/utilizadores"),
       ]);
-      if (respostas.some(r => r.status === 401)) { window.location.href = "/login"; return; }
-      [ocorrencias, vinculos, tiposMedida, utilizadores] = await Promise.all(respostas.map(r => r.json()));
+      [ocorrencias, vinculos, tiposMedida] = await Promise.all(respostas.map(r => r.json()));
       tiposMedida = tiposMedida.filter(t => t.ativo !== false);
+
+      // Só o admin pode listar utilizadores (o coordenador recebe 403).
+      // Nesse caso, o responsável é quem está autenticado.
+      const respUtil = await fetch("/api/utilizadores");
+      utilizadores = respUtil.ok ? await respUtil.json() : [eu];
     } catch (erro) {
       mostrarErro("#mensagem", "Não foi possível carregar os dados. Tente novamente.");
       return;
@@ -128,6 +137,13 @@ document.querySelector("#form-medida").addEventListener("submit", async (evento)
     return;
   }
 
+
+  const hoje = new Date().toISOString().substring(0, 10);   // "AAAA-MM-DD"
+  if (prazo < hoje) {
+    mostrarErro("#mensagem", "O prazo não pode ser anterior a hoje.");
+    return;
+  }
+
   if (USAR_DADOS_FICTICIOS) {
     const aluno = vinculos.find(v => v.aluno.id === Number(alunoId)).aluno;
     const tipo = tiposMedida.find(t => t.id === Number(tipoMedidaId));
@@ -144,7 +160,7 @@ document.querySelector("#form-medida").addEventListener("submit", async (evento)
     const resposta = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ dataLimite: prazo, observacoes: descricao }),
+      body: JSON.stringify({ descricao, dataInicio: hoje, dataLimite: prazo }),
     });
     if (resposta.status === 401) { window.location.href = "/login"; return; }
     if (!resposta.ok) { mostrarErro("#mensagem", await resposta.text() || "Não foi possível guardar a medida."); return; }
@@ -202,7 +218,7 @@ async function mudarEstado(id, estado) {
     return;
   }
   try {
-    const resposta = await fetch(`/api/medidas/${id}/estado?estado=${estado}`, { method: "PATCH" });
+        const resposta = await fetch(`/api/medidas/${id}/estado?estado=${estado}&alteradoPorId=${eu.id}`, { method: "PATCH" });
     if (!resposta.ok) mostrarErro("#mensagem-lista", await resposta.text());
   } catch (erro) {
     mostrarErro("#mensagem-lista", "Não foi possível mudar o estado. Tente novamente.");
