@@ -712,11 +712,11 @@ INSERT INTO public.perfil VALUES (3, 'Diretor de Turma') ON CONFLICT DO NOTHING;
 
 INSERT INTO public.tipo_medida VALUES (1, 'Encaminhamento', true, true) ON CONFLICT DO NOTHING;
 INSERT INTO public.tipo_medida VALUES (2, 'Acompanhamento pedagogico', true, true) ON CONFLICT DO NOTHING;
-INSERT INTO public.tipo_medida VALUES (3, 'Advertência verbal', true, false) ON CONFLICT DO NOTHING;
-INSERT INTO public.tipo_medida VALUES (4, 'Advertência escrita', true, false) ON CONFLICT DO NOTHING;
-INSERT INTO public.tipo_medida VALUES (5, 'Tarefa educativa', true, false) ON CONFLICT DO NOTHING;
-INSERT INTO public.tipo_medida VALUES (6, 'Suspensão', true, false) ON CONFLICT DO NOTHING;
-INSERT INTO public.tipo_medida VALUES (7, 'Outra', true, false) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (3, 'Advertência verbal', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (4, 'Advertência escrita', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (5, 'Tarefa educativa', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (6, 'Suspensão', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (7, 'Outra', false, true) ON CONFLICT DO NOTHING;
 
 
 --
