@@ -1,2 +1,9 @@
-
 target/
+
+# Sistema operativo e editores
+.DS_Store
+.idea/
+.vscode/
+
+# Segredos locais (nunca no repositório)
+.env
