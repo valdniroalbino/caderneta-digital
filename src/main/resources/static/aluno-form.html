@@ -22,12 +22,18 @@
     <form id="form-aluno" novalidate>
       <div class="mb-3">
         <label for="numeroProcesso" class="form-label">N.º de processo</label>
-        <input id="numeroProcesso" class="form-control" required>
+        <input id="numeroProcesso" class="form-control" inputmode="numeric" required>
+        <div class="form-text">Só algarismos, por exemplo 20241758.</div>
       </div>
 
       <div class="mb-3">
         <label for="nome" class="form-label">Nome completo</label>
         <input id="nome" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="dataNascimento" class="form-label">Data de nascimento</label>
+        <input id="dataNascimento" type="date" class="form-control" required>
       </div>
 
       <div class="mb-3">

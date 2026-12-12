@@ -1,6 +1,3 @@
-const USAR_DADOS_FICTICIOS = true;
-
-// Muda para "ADMIN" para testares o que o administrador vê
 async function carregarMenu() {
     try {
         const resposta = await fetch("/api/auth/me", {
