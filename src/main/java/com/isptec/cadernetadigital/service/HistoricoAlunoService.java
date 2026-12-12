@@ -74,6 +74,7 @@ public class HistoricoAlunoService {
                         .map(medida ->
                             new HistoricoAlunoDTO.MedidaHistorico(
                                     medida.getId(),
+                                    medida.getOcorrencia().getId(),
                                     medida.getTipoMedida().getNome(),
                                     medida.getDescricao(),
                                     medida.getEstado(),
