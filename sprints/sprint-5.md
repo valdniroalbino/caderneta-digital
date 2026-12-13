@@ -39,7 +39,7 @@ Ter a Caderneta Digital completa e integrada: front-end ligado à API real com l
 
 ### 13/12
 - **António:** …
-- **Josemar:** … Fiz: Concluí a validação técnica via Maven (mvn test-compile e mvn test com BUILD SUCCESS — 50 ficheiros .java compilados no JDK 17), revi a documentação e o relatório de testes (CT-03 aprovado em docs/relatorio-testes-sprint-5.md), e fiz commit e push das atualizações no ramo docs/sprint-5-documentacao-testes.Farei: Validar o esquema/dados no PostgreSQL 18 e a execução da aplicação (mvn spring-boot:run) para cobrir CT-04, avançar nas issues pendentes da Sprint 5 e submeter/acompanhar os Pull Requests para a main.Impedimentos: Nenhum.
+- **Josemar:** Fiz: apliquei as c orreções pedidas na revisão (tipos de medida 3 a 7 no script SQL; autoria de ocorrências e medidas pelo utilizador autenticado; validações nos serviços; 8 testes unitários em MedidaServiceTest; README e relatório de testes atualizados); mudei a palavra-passe do Postgres; testei localmente com PostgreSQL 18, com resultados no relatório de testes · Vou fazer: abrir o Pull Request de fix/josemar-correcoes-sprint5 e pedir revisão ao Valdniro · Impedimentos: os tipos de medida 3 a 7 não estavam na main, porque estavam num ramo sem merge; o formulário da página Medidas ainda não foi verificado
 - **Valdniro:** …
 
 ## Sprint Review (13/12/2026)
