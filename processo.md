@@ -165,11 +165,11 @@ Fonte: Ahmad, Markkula e Oivo (2013), SEAA
 **Revisões nas retrospectivas:**
 | Sprint | Ponto de situação |
 |---|---|
-| 1 | |
-| 2 | |
-| 3 | |
-| 4 | |
-| 5 | |
+| 1 | Gestão de tempo e comunicação a melhorar; o primeiro dia sem avanço por questões curriculares. Não registou acções para a Sprint 2 e não menciona o WIP nem o quadro. |
+| 2 | Correu melhor que a S1, com mais comunicação e entregas. Não registou nada a melhorar; a acção foi manter a dinâmica. O WIP e o quadro não foram discutidos. |
+| 3 | Trabalho feito fora do GitHub e dois membros nas mesmas issues sem avisar, o que mostra que o quadro não reflectia o trabalho real. Acções: atribuir-se às issues no quadro antes de começar e registar a daily no próprio dia. |
+| 4 | Gestão de tempo e interferências curriculares impediram cumprir prazos. A acção foi genérica (gerir melhor as atividades) e a retrospectiva não diz se as acções da S3 foram cumpridas. |
+| 5 | Retrospectiva ainda por preencher. Segundo o ponto de situação do Valdniro, o desenvolvimento ficou concentrado nesta Sprint e o quadro foi actualizado tarde. No quadro, os 5 itens da Sprint (#6 a #10) estão em «Concluído», com «Em curso» a 0 / 3. A rever quando a retrospectiva for escrita. |
 
 **Fonte:** Ahmad, M. O., Markkula, J. e Oivo, M. (2013). *Kanban in software development: A systematic literature review*. 39.ª Euromicro SEAA, Santander.
 
