@@ -11,7 +11,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.session.InvalidSessionStrategy;
+
 
 @Configuration
 public class SecurityConfig {
@@ -31,14 +31,6 @@ public class SecurityConfig {
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 .sessionFixation(fixation -> fixation.migrateSession())
-                .invalidSessionStrategy((request, response) -> {
-                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                    response.setContentType("application/json");
-                    response.setCharacterEncoding("UTF-8");
-                    response.getWriter().write(
-                        "{\"message\":\"Sessão expirada. Inicie sessão novamente.\"}"
-                    );
-                })
                 .maximumSessions(1)
                 .maxSessionsPreventsLogin(false)
             )
@@ -71,7 +63,8 @@ public class SecurityConfig {
                     "/api/ocorrencias/**",
                     "/api/ocorrencia-alunos/**",
                     "/api/ocorrencia-externos/**",
-                    "/api/medidas/**"
+                    "/api/medidas/**",
+                    "/api/alunos/*/historico"
                 ).access((authentication, context) ->
                     new org.springframework.security.authorization
                         .AuthorizationDecision(
@@ -91,10 +84,11 @@ public class SecurityConfig {
                     "/api/perfis/**",
                     "/utilizadores.html"
                 ).hasRole("ADMINISTRADOR")
-
+                
                 .requestMatchers(
-                     "/medidas.html",
-                     "/ocorrencia-form.html"
+                    "/medidas.html",
+                    "/ocorrencia-form.html",
+                    "/historico.html"
                 ).access((authentication, context) ->
                     new org.springframework.security.authorization.AuthorizationDecision(
                         authentication.get().isAuthenticated()
