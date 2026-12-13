@@ -6,7 +6,7 @@
 
 | Secção | Actividade | Responsável | Estado |
 |---|---|---|---|
-| Valores do grupo | 1 | Josemar | Por fazer |
+| Valores do grupo | 1 | Josemar | Feito |
 | Equipa | 2 | António | Feito |
 | Eventos | 3 | António e Valdniro | Feito |
 | Objectivo do Produto e Definição de Pronto | 4 | Valdniro | feito |
@@ -27,14 +27,14 @@ Fonte: agilemanifesto.org
 -->
 | Valor do Manifesto Ágil | Decisão concreta do grupo | O que continua a ter valor no lado direito |
 |---|---|---|
-| Indivíduos e interacções mais do que processos e ferramentas | | |
-| Software em funcionamento mais do que documentação abrangente | | |
-| Colaboração com o cliente mais do que negociação contratual | | |
-| Responder à mudança mais do que seguir um plano | | |
+| Indivíduos e interacções mais do que processos e ferramentas | Cada item do Sprint Planning tem um responsável e um revisor diferentes, fazemos dailies no formato «Fiz · Vou fazer · Impedimentos» e os Pull Requests são revistos por outro membro da equipa. | O Git, os Pull Requests e o quadro do GitHub dão-nos uma forma comum de nos organizarmos e de deixar registo do que cada um fez. |
+| Software em funcionamento mais do que documentação abrangente | Publicámos a aplicação online (Render e Neon) para a poder testar e mostrar a funcionar, e o relatório de testes só marca «Aprovado» o que foi mesmo executado. | Mantemos a documentação técnica, o modelo de dados e o relatório de testes na pasta `docs/`, porque explicam o sistema a quem o vai manter ou avaliar. |
+| Colaboração com o cliente mais do que negociação contratual | Registámos as decisões do Product Owner (documento de respostas da Sprint 3) e a Sprint Review da Sprint 5 inclui o feedback do PO sobre o que aceita como Done. | As histórias de utilizador e a Definição de Pronto continuam escritas, para o PO e a equipa terem o mesmo entendimento do que é «pronto». |
+| Responder à mudança mais do que seguir um plano | Na Sprint 5 mudámos o login de HTTP Basic para formulário com sessão, em vez de manter o que estava planeado antes. | O Objectivo da Sprint e o Sprint Planning continuam a dar direcção, e as mudanças entram pelo Product Backlog e pelo PO. |
 
-**«Mais do que» não significa «em vez de»:**
+**«Mais do que» não significa «em vez de»:** Valorizar o software em funcionamento mais do que a documentação não quer dizer deixar de documentar. Um exemplo do nosso projecto: a primeira versão do relatório de testes dava os tipos de medida 3 a 7 como presentes no script SQL, mas só existiam num ramo sem merge. Em vez de deitarmos o relatório fora, corrigimo-lo: passou a marcar «Aprovado» só o que foi corrido e a deixar «Não executado» o que não foi (por exemplo, o CT-02). A documentação ficou, mas ligada ao que está verificado.
 
-**Fonte:**
+**Fonte:** Manifesto para o Desenvolvimento Ágil de Software (2001), agilemanifesto.org.
 
 ## Equipa
 <!--
