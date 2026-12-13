@@ -25,6 +25,12 @@ public class TurmaService {
     }
 
     public Turma criar(Turma turma) {
+        turma.setId(null);   // nunca atualizar uma turma existente a partir do corpo do pedido
+        if (turma.getCodigo() == null || turma.getCodigo().isBlank()
+                || turma.getNome() == null || turma.getNome().isBlank()
+                || turma.getAnoLetivo() == null || turma.getAnoLetivo().isBlank()) {
+            throw new IllegalArgumentException("Codigo, nome e ano letivo da turma sao obrigatorios.");
+        }
         if (turma.getAtiva() == null) {
             turma.setAtiva(true);
         }

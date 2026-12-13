@@ -8,13 +8,27 @@ Validar as alterações da Sprint 5 no **Caderneta Digital**, abrangendo:
 
 ## 2. Casos de Teste e Resultados
 
-| ID | Cenário / Caso de Teste | Alvo | Resultado Esperado | Estado |
-| :--- | :--- | :--- | :--- | :--- |
-| `CT-01` | Inserção idempotente dos tipos de medida (`1` a `7`) e `setval` em `7` | `Base-dados/Base-de-dados.sql` | 7 registos presentes sem erro em reexecução (`ON CONFLICT DO NOTHING`) e próximo ID gerado = `8` | Validado no script SQL |
-| `CT-02` | Integridade referencial em `medida.tipo_medida_id` | `medida_tipo_medida_id_fkey` (`NOT NULL`) | Rejeição de `tipo_medida_id` inexistente e aceitação de tipos válidos (`1`–`7`) | Definido no DDL (`NOT NULL` + `FK`) |
-| `CT-03` | Compilação do código Java e testes (`mvn test-compile` / `mvn test`) | `pom.xml` / `src/main/java` | Compilação sem erros (50 ficheiros compilados em JDK 17 / Maven 3.10.0; 0 testes em `src/test/java`) | Aprovado (`BUILD SUCCESS`) |
-| `CT-04` | Fluxos de alunos, turmas, ocorrências, medidas e histórico | Controllers/Services e `src/main/resources/static/` | Respostas HTTP adequadas (`200`/`201`/`400`/`404`) e persistência consistente | A executar com PostgreSQL ativo |
+Testes executados em 13/12/2026, no ramo `fix/josemar-correcoes-sprint5`, com PostgreSQL 18.6 e a aplicação a correr em `localhost:8081`. Os pedidos à API foram feitos a partir da consola do navegador, com a sessão do coordenador.
 
-## 3. Observações e Próximos Passos
-1. Aplicar `Base-dados/Base-de-dados.sql` no PostgreSQL 18 e executar a aplicação (`mvn spring-boot:run`) para validar os fluxos de `CT-04` ao vivo.
-2. Submeter o Pull Request de `docs/sprint-5-documentacao-testes` (e o PR de `feat/sprint5-tipos-medida-disciplinares`, caso ainda esteja pendente) para revisão e merge na `main`.
+| ID | Cenário / Caso de Teste | Resultado Esperado | Estado e resultado observado |
+| :--- | :--- | :--- | :--- |
+| `CT-01` | Tipos de medida (`1` a `7`) após recriar a base de dados com `Base-dados/Base-de-dados.sql` | 7 registos, tipos `1` e `2` com `apoio = true` e `3` a `7` com `apoio = false` | **Aprovado.** Script executado sem nenhuma linha `ERROR`; `select id, nome, apoio from tipo_medida` devolveu 7 linhas com os valores esperados. A reexecução do script e o próximo ID (`8`) não foram verificados. |
+| `CT-02` | Integridade referencial em `medida.tipo_medida_id` | Rejeição de `tipo_medida_id` inexistente | **Não executado.** Apenas verificado no DDL (`NOT NULL` + `FK`). |
+| `CT-03` | Compilação e testes unitários (`mvn test`) | `BUILD SUCCESS` | **Aprovado.** 8 testes, 0 falhas, 0 erros (`MedidaServiceTest`). |
+| `CT-04` | Registo de ocorrência com um autor e uma vítima | Ocorrência gravada, com `registado_por` igual ao id do utilizador autenticado | **Aprovado.** `registado_por = 2` (coordenador) nas ocorrências gravadas; `ocorrencia_aluno` com os papéis `autor` e `vitima`. |
+| `CT-05` | Medida disciplinar (tipo `3`) ao autor | `201` | **Aprovado.** `201`, `responsavel` = coordenador autenticado. |
+| `CT-06` | Medida disciplinar (tipo `3`) à vítima | `400` com mensagem sobre medida disciplinar | **Aprovado.** `400`: "Medida disciplinar nao permitida para aluno com papel 'vitima' na ocorrencia." |
+| `CT-07` | Medida de apoio (tipo `1`) à vítima | `201` | **Aprovado.** `201`. |
+| `CT-08` | Medida com prazo anterior a hoje | `400` | **Aprovado.** `400`: "O prazo nao pode ser anterior a hoje." |
+| `CT-09` | Autoria das medidas | `responsavel_id` igual ao id do coordenador | **Aprovado.** `select id, aluno_id, tipo_medida_id, estado, responsavel_id from medida` devolveu 2 linhas, ambas com `responsavel_id = 2`. |
+| `CT-10` | Acesso por perfil: coordenador a `/api/utilizadores` | `403` | **Aprovado.** `403` observado na consola do navegador. |
+| `CT-11` | Formulário da página Medidas (interface) | Medida gravada ao submeter | **Não verificado.** Ainda não ficou nenhuma medida gravada pelo formulário. Os casos `CT-05` a `CT-08` foram feitos diretamente à API. |
+
+## 3. Defeitos conhecidos e observações
+1. **Login com cookie antigo (defeito conhecido).** Depois de reiniciar a aplicação, se o navegador mantiver um cookie de sessão antigo, `login.html` devolve o JSON `{"message":"Sessão expirada. Inicie sessão novamente."}` em vez de abrir. Contorno: janela anónima ou apagar o cookie `JSESSIONID`.
+2. **Formulário de ocorrência.** Depois de gravar, a página volta à lista de alunos, sem mensagem de confirmação visível. Para confirmar a gravação foi preciso consultar a base de dados.
+3. **Front-end e autoria.** `medidas.js` ainda envia `responsavelId` e `alteradoPorId`. O servidor ignora-os e usa o utilizador autenticado, por isso não há efeito.
+
+## 4. Próximos passos
+1. Verificar o formulário da página Medidas (`CT-11`) e a rejeição de `tipo_medida_id` inexistente (`CT-02`).
+2. Abrir o Pull Request de `fix/josemar-correcoes-sprint5` e pedir revisão ao Valdniro.

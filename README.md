@@ -69,17 +69,16 @@ export ADMIN_PASSWORD='uma-palavra-passe-forte'
 ```bash
 mvn spring-boot:run
 ```
-Quando aparecer `Started CadernetaDigitalApplication`, abra **http://localhost:8080/menu.html** e entre com o email e a palavra-passe do administrador.
+Quando aparecer `Started CadernetaDigitalApplication`, abra **http://localhost:8080/login.html** e entre com o email e a palavra-passe do administrador. O acesso é por formulário de login, com sessão de 15 minutos.
+
+> Se o navegador mostrar `{"message":"Sessão expirada..."}` em vez da página de login, é um cookie de sessão antigo (por exemplo, depois de reiniciar a aplicação). Use uma janela anónima ou apague o cookie `JSESSIONID`.
 
 ### 6. Criar um coordenador de turno
-O administrador só gere utilizadores; ocorrências, alunos e medidas são do coordenador. Para criar um coordenador (perfil 2) enquanto o ecrã de gestão de utilizadores não está disponível:
+O administrador só gere utilizadores; ocorrências, alunos e medidas são do coordenador. Para criar um coordenador:
 
-```bash
-curl -u 'admin@caderneta.ao:uma-palavra-passe-forte' \
-  -X POST http://localhost:8080/api/utilizadores \
-  -H "Content-Type: application/json" \
-  -d '{"nome":"Coordenador M3","email":"coordenador@caderneta.ao","password":"outra-palavra-passe","perfilId":2}'
-```
+1. Entre em **http://localhost:8080/login.html** como administrador.
+2. Abra **http://localhost:8080/utilizadores.html** e crie um utilizador com o perfil **Coordenador**.
+3. Termine a sessão do administrador e entre com a conta do coordenador.
 
 ## Estrutura do projeto
 ```

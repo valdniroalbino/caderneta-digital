@@ -4,6 +4,7 @@ import com.isptec.cadernetadigital.entity.*;
 import com.isptec.cadernetadigital.repository.*;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -38,15 +39,24 @@ public class MedidaService {
         return medidaRepository.findAll();
     }
 
-    public Medida criar(Medida medida, Long ocorrenciaId, Long alunoId, Long tipoMedidaId, Long responsavelId) {
+    public Medida criar(Medida medida, Long ocorrenciaId, Long alunoId, Long tipoMedidaId, String emailResponsavel) {
+        medida.setId(null);   // nunca atualizar uma medida existente a partir do corpo do pedido
+
         Ocorrencia ocorrencia = ocorrenciaRepository.findById(ocorrenciaId)
                 .orElseThrow(() -> new IllegalArgumentException("Ocorrencia nao encontrada com id: " + ocorrenciaId));
         Aluno aluno = alunoRepository.findById(alunoId)
                 .orElseThrow(() -> new IllegalArgumentException("Aluno nao encontrado com id: " + alunoId));
+        if (!Boolean.TRUE.equals(aluno.getAtivo())) {
+            throw new IllegalArgumentException("O aluno esta inativo e nao pode receber medidas.");
+        }
         TipoMedida tipoMedida = tipoMedidaRepository.findById(tipoMedidaId)
                 .orElseThrow(() -> new IllegalArgumentException("Tipo de medida nao encontrado com id: " + tipoMedidaId));
-        Utilizador responsavel = utilizadorRepository.findById(responsavelId)
-                .orElseThrow(() -> new IllegalArgumentException("Responsavel nao encontrado com id: " + responsavelId));
+        if (Boolean.FALSE.equals(tipoMedida.getAtivo())) {
+            throw new IllegalArgumentException("Este tipo de medida esta inativo.");
+        }
+        // O responsavel e sempre o utilizador autenticado (nao vem do cliente)
+        Utilizador responsavel = utilizadorRepository.findByEmail(emailResponsavel)
+                .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
 
         OcorrenciaAluno participacao = ocorrenciaAlunoRepository.findByOcorrenciaIdAndAlunoId(ocorrenciaId, alunoId)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -62,6 +72,10 @@ public class MedidaService {
         if (medida.getDataInicio() != null && medida.getDataLimite() != null
                 && medida.getDataInicio().isAfter(medida.getDataLimite())) {
             throw new IllegalArgumentException("A data de inicio nao pode ser posterior a data limite.");
+        }
+        // Tolerancia de 1 dia: o frontend calcula "hoje" em UTC e o servidor na hora local
+        if (medida.getDataLimite() != null && medida.getDataLimite().isBefore(LocalDate.now().minusDays(1))) {
+            throw new IllegalArgumentException("O prazo nao pode ser anterior a hoje.");
         }
 
         String estado = (medida.getEstado() == null || medida.getEstado().isBlank())
@@ -83,7 +97,7 @@ public class MedidaService {
         return medidaRepository.save(medida);
     }
 
-    public Medida atualizarEstado(Long id, String novoEstado, String observacoes, Long alteradoPorId) {
+    public Medida atualizarEstado(Long id, String novoEstado, String observacoes, String emailEditor) {
         Medida medida = medidaRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Medida nao encontrada com id: " + id));
 
@@ -92,11 +106,9 @@ public class MedidaService {
             throw new IllegalArgumentException("Estado invalido. Use: pendente, cumprida ou nao_cumprida.");
         }
 
-        if (alteradoPorId != null) {
-            Utilizador editor = utilizadorRepository.findById(alteradoPorId)
-                    .orElseThrow(() -> new IllegalArgumentException("Utilizador nao encontrado com id: " + alteradoPorId));
-            medida.setAlteradoPor(editor);
-        }
+        Utilizador editor = utilizadorRepository.findByEmail(emailEditor)
+                .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
+        medida.setAlteradoPor(editor);
         if (observacoes != null && !observacoes.isBlank()) {
             medida.setObservacoes(observacoes);
         }

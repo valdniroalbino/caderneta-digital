@@ -28,6 +28,7 @@ public record HistoricoAlunoDTO(
 
     public record MedidaHistorico(
             Long id,
+            Long ocorrenciaId,
             String tipoMedida,
             String descricao,
             String estado,
