@@ -1,0 +1,10 @@
+target/
+.git/
+.idea/
+.vscode/
+.DS_Store
+Claude outputs/
+*.pdf
+docs/
+sprints/
+Base-dados/
