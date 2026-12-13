@@ -1,72 +1,39 @@
-const USAR_DADOS_FICTICIOS = false;
-
-// ---------- Dados fictícios ----------
-const OCORRENCIAS_FICTICIAS = [
-  { id: 10, ocorridoEm: "2026-11-30T10:30:00", tipoOcorrencia: { nome: "Agressão física" } },
-];
-const VINCULOS_FICTICIOS = [   // aluno + papel em cada ocorrência
-  { ocorrencia: { id: 10 }, aluno: { id: 1, nome: "Ana Silva" },  papel: "autor" },
-  { ocorrencia: { id: 10 }, aluno: { id: 2, nome: "Beto Costa" }, papel: "vitima" },
-  { ocorrencia: { id: 10 }, aluno: { id: 3, nome: "Carla Neto" }, papel: "testemunha" },
-];
-const TIPOS_MEDIDA_FICTICIOS = [
-  { id: 1, nome: "Advertência verbal",  apoio: false },
-  { id: 2, nome: "Advertência escrita", apoio: false },
-  { id: 3, nome: "Tarefa educativa",    apoio: false },
-  { id: 4, nome: "Suspensão",           apoio: false },
-  { id: 5, nome: "Encaminhamento",      apoio: true },
-];
-const UTILIZADORES_FICTICIOS = [ { id: 1, nome: "Coordenador João" } ];
-let MEDIDAS_FICTICIAS = [
-  { id: 100, aluno: { nome: "Ana Silva" }, tipoMedida: { nome: "Advertência escrita" },
-    dataLimite: "2026-12-07", estado: "pendente" },
-];
-
-let vinculos = [];
+let vinculos = [];      // aluno + papel em cada ocorrência
 let tiposMedida = [];
-let eu = null;   // utilizador autenticado
 
 // ---------- 1. Carregar tudo ----------
 async function carregarDados() {
-  let ocorrencias = OCORRENCIAS_FICTICIAS;
-  let utilizadores = UTILIZADORES_FICTICIOS;
-  vinculos = VINCULOS_FICTICIOS;
-  tiposMedida = TIPOS_MEDIDA_FICTICIOS;
+  let ocorrencias = [];
+  let eu = null;
+  try {
+    const respEu = await fetch("/api/auth/me");
+    if (respEu.status === 401) { window.location.href = "/login.html"; return; }
+    eu = await respEu.json();
 
-  if (!USAR_DADOS_FICTICIOS) {
-        try {
-      // Quem está autenticado: serve para "alterado por" e como responsável de recurso
-      const respEu = await fetch("/api/auth/me");
-      if (respEu.status === 401) { window.location.href = "/login"; return; }
-      eu = await respEu.json();
-
-      const respostas = await Promise.all([
-        fetch("/api/ocorrencias"),
-        fetch("/api/ocorrencia-alunos"),
-        fetch("/api/tipos-medida"),
-      ]);
-      [ocorrencias, vinculos, tiposMedida] = await Promise.all(respostas.map(r => r.json()));
-      tiposMedida = tiposMedida.filter(t => t.ativo !== false);
-
-      // Só o admin pode listar utilizadores (o coordenador recebe 403).
-      // Nesse caso, o responsável é quem está autenticado.
-      const respUtil = await fetch("/api/utilizadores");
-      utilizadores = respUtil.ok ? await respUtil.json() : [eu];
-    } catch (erro) {
-      mostrarErro("#mensagem", "Não foi possível carregar os dados. Tente novamente.");
-      return;
-    }
+    const respostas = await Promise.all([
+      fetch("/api/ocorrencias"),
+      fetch("/api/ocorrencia-alunos"),
+      fetch("/api/tipos-medida"),
+    ]);
+    [ocorrencias, vinculos, tiposMedida] = await Promise.all(respostas.map(r => r.json()));
+    tiposMedida = tiposMedida.filter(t => t.ativo !== false);
+  } catch (erro) {
+    mostrarErro("#mensagem", "Não foi possível carregar os dados. Tente novamente.");
+    return;
   }
 
   const selectOcorrencia = document.querySelector("#ocorrencia");
   for (const o of ocorrencias) {
-    selectOcorrencia.innerHTML += `<option value="${o.id}">${formatarData(o.ocorridoEm)} · ${o.tipoOcorrencia.nome}</option>`;
+    selectOcorrencia.innerHTML += `<option value="${o.id}">${formatarData(o.ocorridoEm)} · ${esc(o.tipoOcorrencia.nome)}</option>`;
   }
 
+  // O responsável é sempre quem regista a medida (decidido no servidor, a partir da sessão).
+  // O campo fica só a mostrar essa informação.
   const selectResponsavel = document.querySelector("#responsavel");
-  for (const u of utilizadores) {
-    selectResponsavel.innerHTML += `<option value="${u.id}">${u.nome}</option>`;
-  }
+  selectResponsavel.innerHTML = `<option>${esc(eu.nome)}</option>`;
+  selectResponsavel.disabled = true;
+  selectResponsavel.insertAdjacentHTML("afterend",
+    `<div class="form-text">A medida fica sob a responsabilidade de quem a regista.</div>`);
 
   carregarMedidas();
 }
@@ -82,7 +49,7 @@ document.querySelector("#ocorrencia").addEventListener("change", (evento) => {
     // A testemunha aparece, mas não se pode escolher (critério 2 da #9)
     const bloqueado = v.papel === "testemunha" ? "disabled" : "";
     const nota = v.papel === "testemunha" ? " — não recebe medida" : "";
-    selectAluno.innerHTML += `<option value="${v.aluno.id}" data-papel="${v.papel}" ${bloqueado}>${v.aluno.nome} (${nomePapel(v.papel)})${nota}</option>`;
+    selectAluno.innerHTML += `<option value="${v.aluno.id}" data-papel="${v.papel}" ${bloqueado}>${esc(v.aluno.nome)} (${nomePapel(v.papel)})${nota}</option>`;
   }
 
   selectAluno.disabled = !ocorrenciaId;
@@ -101,7 +68,7 @@ document.querySelector("#aluno").addEventListener("change", (evento) => {
   const selectTipo = document.querySelector("#tipoMedida");
   selectTipo.innerHTML = `<option value="">Escolha o tipo</option>`;
   for (const t of permitidos) {
-    selectTipo.innerHTML += `<option value="${t.id}">${t.nome}</option>`;
+    selectTipo.innerHTML += `<option value="${t.id}">${esc(t.nome)}</option>`;
   }
   selectTipo.disabled = false;
   document.querySelector("#ajuda-tipo").textContent =
@@ -118,11 +85,12 @@ function limparTipos(texto) {
 // ---------- 4. Guardar a medida ----------
 document.querySelector("#form-medida").addEventListener("submit", async (evento) => {
   evento.preventDefault();
+  mostrarErro("#mensagem", "");
+  mostrarSucesso("");
 
   const ocorrenciaId = document.querySelector("#ocorrencia").value;
   const alunoId = document.querySelector("#aluno").value;
   const tipoMedidaId = document.querySelector("#tipoMedida").value;
-  const responsavelId = document.querySelector("#responsavel").value;
   const prazo = document.querySelector("#prazo").value;
   const descricao = document.querySelector("#descricao").value.trim();
 
@@ -130,61 +98,57 @@ document.querySelector("#form-medida").addEventListener("submit", async (evento)
   if (!ocorrenciaId) emFalta.push("Ocorrência");
   if (!alunoId) emFalta.push("Aluno");
   if (!tipoMedidaId) emFalta.push("Tipo de medida");
-  if (!responsavelId) emFalta.push("Responsável");
   if (!prazo) emFalta.push("Prazo");
   if (emFalta.length > 0) {
     mostrarErro("#mensagem", "Preencha os campos obrigatórios: " + emFalta.join(", ") + ".");
     return;
   }
 
-
-  const hoje = new Date().toISOString().substring(0, 10);   // "AAAA-MM-DD"
+  const hoje = hojeLocal();
   if (prazo < hoje) {
     mostrarErro("#mensagem", "O prazo não pode ser anterior a hoje.");
     return;
   }
 
-  if (USAR_DADOS_FICTICIOS) {
-    const aluno = vinculos.find(v => v.aluno.id === Number(alunoId)).aluno;
-    const tipo = tiposMedida.find(t => t.id === Number(tipoMedidaId));
-    MEDIDAS_FICTICIAS.push({ id: Date.now(), aluno, tipoMedida: tipo, dataLimite: prazo, estado: "pendente" });
-    document.querySelector("#form-medida").reset();
-    limparTipos("Escolha primeiro o aluno");
-    mostrarErro("#mensagem", "");
-    carregarMedidas();
-    return;
-  }
+  const botao = evento.submitter;
+  botao.disabled = true;               // evita gravar duas vezes
+  botao.textContent = "A guardar…";
 
   try {
-    const url = `/api/medidas?ocorrenciaId=${ocorrenciaId}&alunoId=${alunoId}&tipoMedidaId=${tipoMedidaId}&responsavelId=${responsavelId}`;
+    // O responsável é definido pelo servidor (utilizador autenticado)
+    const url = `/api/medidas?ocorrenciaId=${ocorrenciaId}&alunoId=${alunoId}&tipoMedidaId=${tipoMedidaId}`;
     const resposta = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ descricao, dataInicio: hoje, dataLimite: prazo }),
     });
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
-    if (!resposta.ok) { mostrarErro("#mensagem", await resposta.text() || "Não foi possível guardar a medida."); return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
+    if (!resposta.ok) {
+      mostrarErro("#mensagem", await lerErro(resposta, "Não foi possível guardar a medida."));
+      return;
+    }
     document.querySelector("#form-medida").reset();
+    document.querySelector("#aluno").disabled = true;
     limparTipos("Escolha primeiro o aluno");
-    mostrarErro("#mensagem", "");
+    mostrarSucesso("Medida registada.");
     carregarMedidas();
   } catch (erro) {
     mostrarErro("#mensagem", "Não foi possível ligar ao servidor. Tente novamente.");
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Guardar medida";
   }
 });
 
 // ---------- 5. Lista de medidas, com o estado editável ----------
 async function carregarMedidas() {
-  let medidas = MEDIDAS_FICTICIAS;
-
-  if (!USAR_DADOS_FICTICIOS) {
-    try {
-      const resposta = await fetch("/api/medidas");
-      medidas = await resposta.json();
-    } catch (erro) {
-      mostrarErro("#mensagem-lista", "Não foi possível carregar as medidas.");
-      return;
-    }
+  let medidas = [];
+  try {
+    const resposta = await fetch("/api/medidas");
+    medidas = await resposta.json();
+  } catch (erro) {
+    mostrarErro("#mensagem-lista", "Não foi possível carregar as medidas.");
+    return;
   }
 
   const tabela = document.querySelector("#tabela-medidas");
@@ -197,11 +161,11 @@ async function carregarMedidas() {
   for (const m of medidas) {
     tabela.innerHTML += `
       <tr>
-        <td>${m.aluno.nome}</td>
-        <td>${m.tipoMedida.nome}</td>
+        <td>${esc(m.aluno.nome)}</td>
+        <td>${esc(m.tipoMedida.nome)}</td>
         <td class="col-turma">${m.dataLimite ? formatarData(m.dataLimite) : "—"}</td>
         <td>
-          <select class="form-select form-select-sm" aria-label="Estado da medida de ${m.aluno.nome}"
+          <select class="form-select form-select-sm" aria-label="Estado da medida de ${esc(m.aluno.nome)}"
                   onchange="mudarEstado(${m.id}, this.value)">
             <option value="pendente"     ${m.estado === "pendente" ? "selected" : ""}>Pendente</option>
             <option value="cumprida"     ${m.estado === "cumprida" ? "selected" : ""}>Cumprida</option>
@@ -213,19 +177,35 @@ async function carregarMedidas() {
 }
 
 async function mudarEstado(id, estado) {
-  if (USAR_DADOS_FICTICIOS) {
-    MEDIDAS_FICTICIAS.find(m => m.id === id).estado = estado;
-    return;
-  }
+  mostrarErro("#mensagem-lista", "");
   try {
-        const resposta = await fetch(`/api/medidas/${id}/estado?estado=${estado}&alteradoPorId=${eu.id}`, { method: "PATCH" });
-    if (!resposta.ok) mostrarErro("#mensagem-lista", await resposta.text());
+    // Quem altera é definido pelo servidor (utilizador autenticado)
+    const resposta = await fetch(`/api/medidas/${id}/estado?estado=${estado}`, { method: "PATCH" });
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
+    if (!resposta.ok) mostrarErro("#mensagem-lista", await lerErro(resposta, "Não foi possível mudar o estado."));
   } catch (erro) {
     mostrarErro("#mensagem-lista", "Não foi possível mudar o estado. Tente novamente.");
   }
 }
 
 // ---------- Funções auxiliares ----------
+
+// Data de hoje no fuso horário local, no formato AAAA-MM-DD
+function hojeLocal() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// Lê a mensagem de erro do back-end (JSON ou texto) ou devolve uma genérica
+async function lerErro(resposta, generica) {
+  try {
+    const texto = await resposta.text();
+    try { return JSON.parse(texto).message || generica; } catch (e) { return texto || generica; }
+  } catch (e) {
+    return generica;
+  }
+}
+
 function formatarData(texto) {
   const [ano, mes, dia] = texto.substring(0, 10).split("-");
   return `${dia}/${mes}/${ano}`;
@@ -237,6 +217,27 @@ function nomePapel(papel) {
 
 function mostrarErro(seletor, texto) {
   document.querySelector(seletor).textContent = texto;
+}
+
+// Caixa verde de sucesso, criada por cima do botão
+function mostrarSucesso(texto) {
+  let caixa = document.querySelector("#sucesso");
+  if (!caixa) {
+    caixa = document.createElement("div");
+    caixa.id = "sucesso";
+    caixa.className = "alert alert-success";
+    caixa.setAttribute("role", "status");
+    document.querySelector("#mensagem").insertAdjacentElement("afterend", caixa);
+  }
+  caixa.textContent = texto;
+  caixa.hidden = !texto;
+}
+
+// Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
+function esc(texto) {
+  const div = document.createElement("div");
+  div.textContent = texto ?? "";
+  return div.innerHTML;
 }
 
 carregarDados();

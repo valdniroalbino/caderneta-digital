@@ -16,7 +16,7 @@ async function carregarHistorico() {
       fetch(`/api/alunos/${alunoId}/historico`),
       fetch("/api/medidas"),
     ]);
-    if (respHistorico.status === 401) { window.location.href = "/login"; return; }
+    if (respHistorico.status === 401) { window.location.href = "/login.html"; return; }
     if (respHistorico.status === 404) { mostrarMensagem("Aluno não encontrado."); return; }
     if (!respHistorico.ok) throw new Error("Erro " + respHistorico.status);
 

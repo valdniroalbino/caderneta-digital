@@ -4,7 +4,7 @@ let todosOsAlunos = [];   // guarda a lista completa, para a pesquisa filtrar
 async function carregarAlunos() {
   try {
     const resposta = await fetch("/api/alunos");
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (!resposta.ok) throw new Error("Erro " + resposta.status);
     todosOsAlunos = await resposta.json();
   } catch (erro) {
@@ -77,7 +77,7 @@ async function mudarAtivo(id, ativo) {
         })
       : await fetch(`/api/alunos/${id}/desativar`, { method: "PATCH" });
 
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (!resposta.ok) { mostrarMensagem(`Não foi possível ${acao} o aluno.`); return; }
 
     aluno.ativo = ativo;      // atualiza a lista em memória
