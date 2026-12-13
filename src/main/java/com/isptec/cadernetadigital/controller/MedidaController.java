@@ -4,6 +4,7 @@ import com.isptec.cadernetadigital.entity.Medida;
 import com.isptec.cadernetadigital.service.MedidaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,9 +29,9 @@ public class MedidaController {
                                    @RequestParam Long ocorrenciaId,
                                    @RequestParam Long alunoId,
                                    @RequestParam Long tipoMedidaId,
-                                   @RequestParam Long responsavelId) {
+                                   Authentication authentication) {
         try {
-            Medida criada = medidaService.criar(medida, ocorrenciaId, alunoId, tipoMedidaId, responsavelId);
+            Medida criada = medidaService.criar(medida, ocorrenciaId, alunoId, tipoMedidaId, authentication.getName());
             return ResponseEntity.status(HttpStatus.CREATED).body(criada);
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(ex.getMessage());
@@ -41,9 +42,9 @@ public class MedidaController {
     public ResponseEntity<?> atualizarEstado(@PathVariable Long id,
                                              @RequestParam String estado,
                                              @RequestParam(required = false) String observacoes,
-                                             @RequestParam(required = false) Long alteradoPorId) {
+                                             Authentication authentication) {
         try {
-            Medida atualizada = medidaService.atualizarEstado(id, estado, observacoes, alteradoPorId);
+            Medida atualizada = medidaService.atualizarEstado(id, estado, observacoes, authentication.getName());
             return ResponseEntity.ok(atualizada);
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(ex.getMessage());

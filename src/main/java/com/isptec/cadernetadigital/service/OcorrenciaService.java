@@ -38,7 +38,11 @@ public class OcorrenciaService {
                 .orElseThrow(() -> new IllegalArgumentException("Ocorrencia nao encontrada com id: " + id));
     }
 
-    public Ocorrencia criar(Ocorrencia ocorrencia, Long tipoOcorrenciaId, Long registadoPorId) {
+    public Ocorrencia criar(Ocorrencia ocorrencia, Long tipoOcorrenciaId, String emailRegistador) {
+        ocorrencia.setId(null);   // nunca atualizar uma ocorrencia existente a partir do corpo do pedido
+        if (ocorrencia.getDescricao() == null || ocorrencia.getDescricao().isBlank()) {
+            throw new IllegalArgumentException("A descricao da ocorrencia e obrigatoria.");
+        }
         if (ocorrencia.getGravidade() == null || !GRAVIDADES_VALIDAS.contains(ocorrencia.getGravidade().toLowerCase())) {
             throw new IllegalArgumentException("Gravidade invalida. Valores aceites: leve, grave, muito grave");
         }
@@ -48,11 +52,8 @@ public class OcorrenciaService {
                 .orElseThrow(() -> new IllegalArgumentException("Tipo de ocorrencia nao encontrado com id: " + tipoOcorrenciaId));
         ocorrencia.setTipoOcorrencia(tipo);
 
-        if (registadoPorId != null) {
-            Utilizador registadoPor = utilizadorRepository.findById(registadoPorId)
-                    .orElseThrow(() -> new IllegalArgumentException("Utilizador nao encontrado com id: " + registadoPorId));
-            ocorrencia.setRegistadoPor(registadoPor);
-        }
+        // Quem regista e sempre o utilizador autenticado (nao vem do cliente)
+        ocorrencia.setRegistadoPor(utilizadorAutenticado(emailRegistador));
 
         if (ocorrencia.getOcorridoEm() == null) {
             ocorrencia.setOcorridoEm(LocalDateTime.now());
@@ -61,7 +62,7 @@ public class OcorrenciaService {
         return ocorrenciaRepository.save(ocorrencia);
     }
 
-    public Ocorrencia atualizar(Long id, Ocorrencia dados, Long tipoOcorrenciaId, Long alteradoPorId) {
+    public Ocorrencia atualizar(Long id, Ocorrencia dados, Long tipoOcorrenciaId, String emailEditor) {
         Ocorrencia existente = buscarPorId(id);
 
         if (dados.getGravidade() != null && !dados.getGravidade().isBlank()) {
@@ -82,13 +83,14 @@ public class OcorrenciaService {
             existente.setTipoOcorrencia(tipo);
         }
 
-        if (alteradoPorId != null) {
-            Utilizador alteradoPor = utilizadorRepository.findById(alteradoPorId)
-                    .orElseThrow(() -> new IllegalArgumentException("Utilizador nao encontrado com id: " + alteradoPorId));
-            existente.setAlteradoPor(alteradoPor);
-        }
+        existente.setAlteradoPor(utilizadorAutenticado(emailEditor));
 
         existente.setAlteradoEm(LocalDateTime.now());
         return ocorrenciaRepository.save(existente);
+    }
+
+    private Utilizador utilizadorAutenticado(String email) {
+        return utilizadorRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
     }
 }
