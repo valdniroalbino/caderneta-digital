@@ -16,7 +16,7 @@ Sistema web para o coordenador de turno registar ocorrências disciplinares com 
 - Histórias de utilizador: [docs/historias-de-utilizador.md](docs/historias-de-utilizador.md)
 - Sprints: [Sprint 1](sprints/sprint-1.md) · [Sprint 2](sprints/sprint-2.md) · [Sprint 3](sprints/sprint-3.md) · [Sprint 4](sprints/sprint-4.md) · [Sprint 5](sprints/sprint-5.md)
 - Protótipo (Figma): [Caderneta Digital — Protótipo](https://www.figma.com/design/tsI5EslQHSbocWi5M5lh0m/Caderneta-Digital-%E2%80%94-Prot%C3%B3tipo)
-- Versão publicada: *em preparação*
+- Versão publicada: [https://caderneta-digital.onrender.com/login.html](https://caderneta-digital.onrender.com/login.html) (plano gratuito: depois de 15 min sem uso, o primeiro acesso demora cerca de 1 minuto)
 
 ## Tecnologias
 - **Back-end:** Java 17+, Spring Boot 3.4 (Web, Data JPA, Security), Maven
@@ -102,3 +102,10 @@ src/main/resources/static       front-end (páginas HTML, js/, css/)
 | `ocorrencia-form.html` | Registar ocorrência com vários alunos e pessoas externas |
 | `medidas.html` | Aplicar medidas e acompanhar o estado |
 | `historico.html` | Histórico do aluno, com filtro por período |
+
+## Publicação online
+- **Aplicação:** Render (Web Service com Docker, região Frankfurt), a partir do `Dockerfile` na raiz.
+- **Base de dados:** Neon (PostgreSQL gerido, região Frankfurt), criada com `Base-dados/Base-de-dados.sql`.
+- **Configuração:** por variáveis de ambiente definidas no Render, nunca no repositório:
+  `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SPRING_JPA_SHOW_SQL`.
+- **Credenciais de demonstração:** enviadas ao professor por email (não estão no repositório).
