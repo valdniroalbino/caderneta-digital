@@ -1,48 +1,32 @@
-const USAR_DADOS_FICTICIOS = false;
-
-const ALUNOS_FICTICIOS = [
-  { id: 1, numeroProcesso: "1001", nome: "Ana Silva",  turma: { nome: "T3" } },
-  { id: 2, numeroProcesso: "1002", nome: "Beto Costa", turma: { nome: "M3" } },
-];
-const TIPOS_FICTICIOS = [
-  { id: 1, nome: "Agressão física" },
-  { id: 2, nome: "Agressão verbal ou ameaça" },
-  { id: 3, nome: "Indisciplina na sala" },
-];
-
 let todosOsAlunos = [];
 const alunosEnvolvidos = [];   // [{ aluno, papel }]
 const externos = [];           // [{ nome, funcao, papel }]
 
 // ---------- 1. Carregar as listas (alunos e tipos) ----------
 async function carregarListas() {
-  let tipos = TIPOS_FICTICIOS;
-  todosOsAlunos = ALUNOS_FICTICIOS;
-
-  if (!USAR_DADOS_FICTICIOS) {
-    try {
-      const [respAlunos, respTipos] = await Promise.all([
-        fetch("/api/alunos"),
-        fetch("/api/tipos-ocorrencia"),
-      ]);
-      if (respAlunos.status === 401) { window.location.href = "/login"; return; }
-      todosOsAlunos = (await respAlunos.json()).filter(a => a.ativo !== false);
-      tipos = await respTipos.json();
-    } catch (erro) {
-      mostrarErro("Não foi possível carregar os alunos e os tipos de ocorrência.");
-      return;
-    }
+  let tipos = [];
+  try {
+    const [respAlunos, respTipos] = await Promise.all([
+      fetch("/api/alunos"),
+      fetch("/api/tipos-ocorrencia"),
+    ]);
+    if (respAlunos.status === 401) { window.location.href = "/login.html"; return; }
+    todosOsAlunos = (await respAlunos.json()).filter(a => a.ativo !== false);
+    tipos = (await respTipos.json()).filter(t => t.ativo !== false);
+  } catch (erro) {
+    mostrarErro("Não foi possível carregar os alunos e os tipos de ocorrência.");
+    return;
   }
 
   const selectAluno = document.querySelector("#aluno");
   for (const aluno of todosOsAlunos) {
     const turma = aluno.turma ? aluno.turma.nome : "sem turma";
-    selectAluno.innerHTML += `<option value="${aluno.id}">${aluno.nome} (${aluno.numeroProcesso} · ${turma})</option>`;
+    selectAluno.innerHTML += `<option value="${aluno.id}">${esc(aluno.nome)} (${esc(aluno.numeroProcesso)} · ${esc(turma)})</option>`;
   }
 
   const selectTipo = document.querySelector("#tipo");
   for (const tipo of tipos) {
-    selectTipo.innerHTML += `<option value="${tipo.id}">${tipo.nome}</option>`;
+    selectTipo.innerHTML += `<option value="${tipo.id}">${esc(tipo.nome)}</option>`;
   }
 }
 
@@ -69,9 +53,9 @@ function desenharAlunos() {
   alunosEnvolvidos.forEach((e, indice) => {
     lista.innerHTML += `
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>${e.aluno.nome} — <strong>${nomePapel(e.papel)}</strong></span>
+        <span>${esc(e.aluno.nome)} — <strong>${nomePapel(e.papel)}</strong></span>
         <button type="button" class="btn btn-sm btn-outline-danger"
-                aria-label="Remover ${e.aluno.nome}" onclick="removerAluno(${indice})">✕</button>
+                aria-label="Remover ${esc(e.aluno.nome)}" onclick="removerAluno(${indice})">✕</button>
       </li>`;
   });
 }
@@ -102,9 +86,9 @@ function desenharExternos() {
   externos.forEach((e, indice) => {
     lista.innerHTML += `
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>${e.nome}${e.funcao ? " (" + e.funcao + ")" : ""} — <strong>${nomePapel(e.papel)}</strong></span>
+        <span>${esc(e.nome)}${e.funcao ? " (" + esc(e.funcao) + ")" : ""} — <strong>${nomePapel(e.papel)}</strong></span>
         <button type="button" class="btn btn-sm btn-outline-danger"
-                aria-label="Remover ${e.nome}" onclick="removerExterno(${indice})">✕</button>
+                aria-label="Remover ${esc(e.nome)}" onclick="removerExterno(${indice})">✕</button>
       </li>`;
   });
 }
@@ -117,6 +101,7 @@ function removerExterno(indice) {
 // ---------- 4. Guardar ----------
 document.querySelector("#form-ocorrencia").addEventListener("submit", async (evento) => {
   evento.preventDefault();
+  mostrarSucesso("");
 
   const dados = {
     data: document.querySelector("#data").value,
@@ -141,16 +126,14 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
     return;
   }
 
-  if (USAR_DADOS_FICTICIOS) {
-    alert(`Ocorrência guardada (modo de teste) com ${alunosEnvolvidos.length} aluno(s) e ${externos.length} pessoa(s) externa(s).`);
-    window.location.href = "alunos.html";
-    return;
-  }
+  // Evita gravar duas vezes com duplo clique
+  const botao = evento.submitter;
+  botao.disabled = true;
+  botao.textContent = "A guardar…";
 
   try {
-    // Passo 1: saber quem está autenticado e criar a ocorrência
-    const eu = await (await fetch("/api/auth/me")).json();
-    const resposta = await fetch(`/api/ocorrencias?tipoOcorrenciaId=${dados.tipoId}&registadoPorId=${eu.id}`, {
+    // Passo 1: criar a ocorrência (quem regista é definido pelo servidor, a partir da sessão)
+    const resposta = await fetch(`/api/ocorrencias?tipoOcorrenciaId=${dados.tipoId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -160,7 +143,7 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
         ocorridoEm: `${dados.data}T${dados.hora}:00`,
       }),
     });
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (!resposta.ok) { mostrarErro(await lerErro(resposta, "Não foi possível guardar a ocorrência.")); return; }
     const ocorrencia = await resposta.json();
 
@@ -179,32 +162,68 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome: e.nome, papel: e.papel, observacoes: e.funcao }),
       });
-            if (!r.ok) throw new Error(`Falhou ao registar ${e.nome}: ` + await lerErro(r, "erro no servidor."));
+      if (!r.ok) throw new Error(`Falhou ao registar ${e.nome}: ` + await lerErro(r, "erro no servidor."));
     }
 
-    window.location.href = "alunos.html";
+    // Sucesso: mensagem clara e formulário limpo para a próxima ocorrência
+    const n = alunosEnvolvidos.length;
+    mostrarSucesso(`Ocorrência registada com ${n} aluno(s)` +
+      (externos.length ? ` e ${externos.length} pessoa(s) externa(s).` : "."));
+    document.querySelector("#form-ocorrencia").reset();
+    alunosEnvolvidos.length = 0;
+    externos.length = 0;
+    desenharAlunos();
+    desenharExternos();
+    mostrarErro("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (erro) {
     mostrarErro(erro.message || "Não foi possível ligar ao servidor. Tente novamente.");
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Guardar";
   }
 });
 
-// ---------- Funções auxiliares ---------
+// ---------- Funções auxiliares ----------
 
-// Lê a mensagem de erro do back-end (JSON) ou devolve uma genérica
+// Lê a mensagem de erro do back-end (JSON ou texto) ou devolve uma genérica
 async function lerErro(resposta, generica) {
   try {
-    const erro = await resposta.json();
-    return erro.message || generica;
+    const texto = await resposta.text();
+    try { return JSON.parse(texto).message || generica; } catch (e) { return texto || generica; }
   } catch (e) {
     return generica;
   }
 }
+
 function nomePapel(papel) {
   return { autor: "Autor", vitima: "Vítima", testemunha: "Testemunha", interveniente: "Interveniente" }[papel] || papel;
 }
 
 function mostrarErro(texto) {
   document.querySelector("#mensagem").textContent = texto;
+}
+
+// Caixa verde de sucesso, criada por cima do formulário
+function mostrarSucesso(texto) {
+  let caixa = document.querySelector("#sucesso");
+  if (!caixa) {
+    caixa = document.createElement("div");
+    caixa.id = "sucesso";
+    caixa.className = "alert alert-success";
+    caixa.setAttribute("role", "status");
+    const form = document.querySelector("#form-ocorrencia");
+    form.parentNode.insertBefore(caixa, form);
+  }
+  caixa.textContent = texto;
+  caixa.hidden = !texto;
+}
+
+// Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
+function esc(texto) {
+  const div = document.createElement("div");
+  div.textContent = texto ?? "";
+  return div.innerHTML;
 }
 
 carregarListas();

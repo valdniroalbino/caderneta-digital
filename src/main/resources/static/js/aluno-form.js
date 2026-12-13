@@ -13,7 +13,7 @@ async function iniciar() {
 async function carregarTurmas() {
   try {
     const resposta = await fetch("/api/turmas");
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     const turmas = await resposta.json();
     const select = document.querySelector("#turma");
     for (const turma of turmas) {
@@ -85,7 +85,7 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ numeroProcesso, nome, dataNascimento }),
     });
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (resposta.status === 409) {
       mostrarErro("Já existe um aluno com o n.º de processo " + numeroProcesso + ".");
       return;

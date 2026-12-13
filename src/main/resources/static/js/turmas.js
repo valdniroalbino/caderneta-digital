@@ -2,7 +2,7 @@
 async function carregarTurmas() {
   try {
     const resposta = await fetch("/api/turmas");
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (!resposta.ok) throw new Error("Erro " + resposta.status);
     mostrarTurmas(await resposta.json());
   } catch (erro) {
@@ -73,7 +73,7 @@ document.querySelector("#form-turma").addEventListener("submit", async (evento) 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(turma),
     });
-    if (resposta.status === 401) { window.location.href = "/login"; return; }
+    if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (resposta.status === 409) {
       mostrarMensagem("#mensagem", "Já existe uma turma com o código " + turma.codigo + ".");
       return;

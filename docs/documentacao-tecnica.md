@@ -20,10 +20,9 @@ O **Caderneta Digital** é uma aplicação web desenvolvida em **Java** com **Sp
 - **Alunos (`/api/alunos`)**: consulta, registo, edição e gestão de estado/ativação de alunos e respetiva turma.
 - **Turmas (`/api/turmas`)**: consulta e gestão de turmas, suportando a interface `turmas.html` / `js/turmas.js`.
 - **Ocorrências e Intervenientes (`/api/ocorrencias`, `/api/ocorrencia-alunos`, `/api/ocorrencia-externos`)**: registo e consulta de ocorrências e respetivos alunos ou intervenientes externos.
-- **Medidas e Tipos (`/api/medidas`, `/api/tipo-medidas`, `/api/tipo-ocorrencias`)**: registo e consulta de medidas aplicadas e catálogos de tipos de ocorrência e medida (incluindo os tipos disciplinares adicionados na Sprint 5).
-- **Histórico do Aluno (`/api/historico-aluno`)**: consolidação de ocorrências e medidas por aluno, consumida por `historico.html` / `js/historico.js`.
-- **Utilizadores, Perfis e Sessão (`/api/utilizadores`, `/api/perfis`, `/api/sessao`)**: gestão de utilizadores, perfis e controlo de sessão/permissões.
-
+- **Medidas e Tipos (`/api/medidas`, `/api/tipos-medida`, `/api/tipos-ocorrencia`)**: registo e consulta de medidas aplicadas e catálogos de tipos de ocorrência e medida (incluindo os tipos disciplinares adicionados na Sprint 5).
+- **Histórico do Aluno (`/api/alunos/{id}/historico`)**: consolidação de ocorrências e medidas por aluno, consumida por `historico.html` / `js/historico.js`.
+- **Utilizadores, Perfis e Sessão (`/api/utilizadores`, `/api/utilizadores/responsaveis`, `/api/perfis`, `/api/auth/me`, `/api/auth/logout`)**: gestão de utilizadores, perfis e controlo de sessão/permissões.
 ## 3. Configuração, Compilação e Execução
 1. **Base de dados**: restaurar o esquema e dados iniciais em PostgreSQL 18 a partir de `Base-dados/Base-de-dados.sql` e configurar a ligação em `src/main/resources/application.properties`.
 2. **Compilação**: `.\mvnw.cmd test-compile`
