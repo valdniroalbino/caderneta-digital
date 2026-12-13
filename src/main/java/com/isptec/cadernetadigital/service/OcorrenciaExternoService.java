@@ -28,6 +28,7 @@ public class OcorrenciaExternoService {
     }
 
     public OcorrenciaExterno criar(OcorrenciaExterno externo, Long ocorrenciaId) {
+        externo.setId(null);
         if (externo.getNome() == null || externo.getNome().isBlank()) {
             throw new IllegalArgumentException("Nome do interveniente externo e obrigatorio.");
         }

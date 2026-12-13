@@ -38,6 +38,10 @@ public class OcorrenciaAlunoService {
         Aluno aluno = alunoRepository.findById(alunoId)
                 .orElseThrow(() -> new IllegalArgumentException("Aluno nao encontrado com id: " + alunoId));
 
+        if (!Boolean.TRUE.equals(aluno.getAtivo())) {
+            throw new IllegalArgumentException("O aluno " + aluno.getNome() + " esta inativo e nao pode ser associado a uma ocorrencia.");
+        }
+
         String papelNormalizado = papel == null ? "" : papel.trim().toLowerCase();
         if (!PAPEIS_VALIDOS.contains(papelNormalizado)) {
             throw new IllegalArgumentException("Papel invalido. Use: autor, vitima ou testemunha.");

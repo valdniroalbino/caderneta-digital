@@ -29,6 +29,13 @@ public class AlunoService {
     }
 
     public Aluno criar(Aluno aluno, Long turmaId) {
+        aluno.setId(null);   // nunca atualizar um aluno existente a partir do corpo do pedido
+        if (aluno.getNome() == null || aluno.getNome().isBlank()
+                || aluno.getNumeroProcesso() == null || aluno.getNumeroProcesso().isBlank()) {
+            throw new IllegalArgumentException("Nome e numero de processo do aluno sao obrigatorios.");
+        }
+        aluno.setNome(aluno.getNome().trim());
+        aluno.setNumeroProcesso(aluno.getNumeroProcesso().trim());
         if (turmaId != null) {
             Turma turma = turmaRepository.findById(turmaId)
                     .orElseThrow(() -> new IllegalArgumentException("Turma nao encontrada com id: " + turmaId));

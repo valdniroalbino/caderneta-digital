@@ -4,6 +4,7 @@ import com.isptec.cadernetadigital.entity.Ocorrencia;
 import com.isptec.cadernetadigital.service.OcorrenciaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,8 +32,8 @@ public class OcorrenciaController {
     @PostMapping
     public ResponseEntity<Ocorrencia> criar(@RequestBody Ocorrencia ocorrencia,
                                             @RequestParam Long tipoOcorrenciaId,
-                                            @RequestParam(required = false) Long registadoPorId) {
-        Ocorrencia criada = ocorrenciaService.criar(ocorrencia, tipoOcorrenciaId, registadoPorId);
+                                            Authentication authentication) {
+        Ocorrencia criada = ocorrenciaService.criar(ocorrencia, tipoOcorrenciaId, authentication.getName());
         return ResponseEntity.status(HttpStatus.CREATED).body(criada);
     }
 
@@ -40,7 +41,7 @@ public class OcorrenciaController {
     public Ocorrencia atualizar(@PathVariable Long id,
                                 @RequestBody Ocorrencia dados,
                                 @RequestParam(required = false) Long tipoOcorrenciaId,
-                                @RequestParam(required = false) Long alteradoPorId) {
-        return ocorrenciaService.atualizar(id, dados, tipoOcorrenciaId, alteradoPorId);
+                                Authentication authentication) {
+        return ocorrenciaService.atualizar(id, dados, tipoOcorrenciaId, authentication.getName());
     }
 }

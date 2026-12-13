@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict 7whAHQmgleB5Isax5TjQMMlokPJuT9UfGgwJF4ojCcps1lbtIIgOM4NqGAF7Nw0
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -672,7 +671,6 @@ ALTER TABLE ONLY public.utilizador
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 7whAHQmgleB5Isax5TjQMMlokPJuT9UfGgwJF4ojCcps1lbtIIgOM4NqGAF7Nw0
 
 
 -- Dados iniciais de referencia (idempotentes)
@@ -680,7 +678,6 @@ ALTER TABLE ONLY public.utilizador
 -- PostgreSQL database dump
 --
 
-\restrict 0v9iH5K35N3N32Aebda9uVlOGBroj5jphe9jJsOZG3nxOk3oKW3p5xXvJaltc9y
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -712,6 +709,11 @@ INSERT INTO public.perfil VALUES (3, 'Diretor de Turma') ON CONFLICT DO NOTHING;
 
 INSERT INTO public.tipo_medida VALUES (1, 'Encaminhamento', true, true) ON CONFLICT DO NOTHING;
 INSERT INTO public.tipo_medida VALUES (2, 'Acompanhamento pedagogico', true, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (3, 'Advertência verbal', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (4, 'Advertência escrita', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (5, 'Tarefa educativa', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (6, 'Suspensão', false, true) ON CONFLICT DO NOTHING;
+INSERT INTO public.tipo_medida (id, nome, apoio, ativo) VALUES (7, 'Outra', false, true) ON CONFLICT DO NOTHING;
 
 
 --
@@ -739,7 +741,7 @@ SELECT pg_catalog.setval('public.perfil_id_seq', 3, true);
 -- Name: tipo_medida_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.tipo_medida_id_seq', 2, true);
+SELECT pg_catalog.setval('public.tipo_medida_id_seq', 7, true);
 
 
 --
@@ -753,5 +755,4 @@ SELECT pg_catalog.setval('public.tipo_ocorrencia_id_seq', 8, true);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 0v9iH5K35N3N32Aebda9uVlOGBroj5jphe9jJsOZG3nxOk3oKW3p5xXvJaltc9y
 
