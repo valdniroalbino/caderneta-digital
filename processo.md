@@ -10,8 +10,8 @@
 | Equipa | 2 | António | Feito |
 | Eventos | 3 | António e Valdniro | Feito |
 | Objectivo do Produto e Definição de Pronto | 4 | Valdniro | feito |
-| Regras do quadro | 5 | Josemar | Por fazer |
-| Desafio a vigiar | 6 | Josemar | Por fazer |
+| Regras do quadro | 5 | Josemar | Feito |
+| Desafio a vigiar | 6 | Josemar | Feito |
 | Como combinamos o Scrum e o Kanban | 7 | António | Feito |
 | Ferramentas | 7 | António | Feito |
 | Regras de uso da IA | 8 | António | Feito |
@@ -128,16 +128,26 @@ Fonte: The Kanban Guide; GitHub Docs «Customizing the board layout»
 -->
 ### Práticas do Kanban no quadro
 
+![Quadro Kanban da Sprint actual (GitHub Projects)](docs/quadro-kanban.png)
+
+1. **Definir e visualizar o fluxo de trabalho:** o quadro do GitHub Projects («Caderneta Digital — Lab #02», vista «Sprint actual») mostra os itens da Sprint em cinco colunas, de «Não planeado» a «Concluído». Cada coluna tem a sua descrição escrita no cabeçalho, e cada item mostra o responsável.
+2. **Gerir activamente os itens:** limitamos a 3 os itens em «Em curso», e o limite aparece no cabeçalho (`0 / 3`). Só começamos um item novo quando outro sai de «Em curso». A revisão tem coluna própria, por isso um PR à espera de revisão fica visível em «Em revisão» e não escondido em «Em curso». Um item parado é levantado no daily como impedimento.
+3. **Melhorar o fluxo:** em cada retrospectiva revemos o quadro e o limite de WIP e ajustamos as regras.
+
 ### Colunas e significado
 | Coluna | Um item está aqui quando… |
 |---|---|
-| Por fazer | |
-| Em curso | |
-| Concluído | |
+| Não planeado | Está ordenado por prioridade, mas ainda não foi escolhido para a Sprint. |
+| Por fazer | Foi escolhido no planeamento da Sprint actual e está pronto a começar. |
+| Em curso | Já começou: tem responsável e ramo criado (limite: 3). |
+| Em revisão | Tem o PR aberto e está à espera de revisão. |
+| Concluído | O PR foi aprovado e integrado na `main`, e cumpre a Definição de Pronto. |
 
 ### Limite de trabalho em curso
 
-**Fonte:**
+O limite de «Em curso» é 3 itens ao mesmo tempo, porque a equipa tem três membros, o que dá em média um item por pessoa. Evita começar muitas tarefas e não acabar nenhuma, e faz aparecer os problemas: se a coluna enche e nada sai, há algo parado ou bloqueado.
+
+**Fonte:** Vacanti, D. e Coleman, J., *The Kanban Guide* (kanbanguides.org); GitHub Docs, «Customizing the board layout».
 
 ## Desafio a vigiar
 <!--
@@ -146,22 +156,22 @@ Entregar: 2 benefícios e 2 desafios do estudo + o desafio que esperamos
 enfrentar e o que vamos fazer para o reduzir, citando o artigo.
 Fonte: Ahmad, Markkula e Oivo (2013), SEAA
 -->
-**Benefícios relatados:**
+**Benefícios relatados:** (1) melhor comunicação e coordenação na equipa; (2) melhor qualidade do software.
 
-**Desafios relatados:**
+**Desafios relatados:** (1) dificuldade em gerir o limite de WIP; (2) falta de competências e de formação com o método.
 
-**Desafio que vamos vigiar e como o reduzimos:**
+**Desafio que vamos vigiar e como o reduzimos:** o limite de WIP e a disciplina de usar o quadro. Nas primeiras Sprints o quadro foi actualizado tarde e o desenvolvimento ficou concentrado na Sprint 5. Para o reduzir: mover o item de coluna no próprio dia em que muda de estado, olhar para o quadro em cada daily e rever o limite de 3 em cada retrospectiva.
 
 **Revisões nas retrospectivas:**
 | Sprint | Ponto de situação |
 |---|---|
-| 1 | |
-| 2 | |
-| 3 | |
-| 4 | |
-| 5 | |
+| 1 | Gestão de tempo e comunicação a melhorar; o primeiro dia sem avanço por questões curriculares. Não registou acções para a Sprint 2 e não menciona o WIP nem o quadro. |
+| 2 | Correu melhor que a S1, com mais comunicação e entregas. Não registou nada a melhorar; a acção foi manter a dinâmica. O WIP e o quadro não foram discutidos. |
+| 3 | Trabalho feito fora do GitHub e dois membros nas mesmas issues sem avisar, o que mostra que o quadro não reflectia o trabalho real. Acções: atribuir-se às issues no quadro antes de começar e registar a daily no próprio dia. |
+| 4 | Gestão de tempo e interferências curriculares impediram cumprir prazos. A acção foi genérica (gerir melhor as atividades) e a retrospectiva não diz se as acções da S3 foram cumpridas. |
+| 5 | Retrospectiva ainda por preencher. Segundo o ponto de situação do Valdniro, o desenvolvimento ficou concentrado nesta Sprint e o quadro foi actualizado tarde. No quadro, os 5 itens da Sprint (#6 a #10) estão em «Concluído», com «Em curso» a 0 / 3. A rever quando a retrospectiva for escrita. |
 
-**Fonte:**
+**Fonte:** Ahmad, M. O., Markkula, J. e Oivo, M. (2013). *Kanban in software development: A systematic literature review*. 39.ª Euromicro SEAA, Santander.
 
 ## Como combinamos o Scrum e o Kanban
 <!--
