@@ -8,6 +8,8 @@ import com.isptec.cadernetadigital.repository.UtilizadorRepository;
 import com.isptec.cadernetadigital.dto.UtilizadorResponsavelDTO;
 import java.util.Locale;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -87,25 +89,35 @@ public class UtilizadorService {
 
         return utilizadorRepository.save(utilizador);
     }
+
     public List<UtilizadorResponsavelDTO> listarResponsaveis() {
 
-    return utilizadorRepository
-            .findAllByAtivoTrueOrderByNomeAsc()
-            .stream()
-            .filter(u -> u.getPerfil() != null)
-            .filter(u -> !u.getPerfil().getNome()
-                    .trim()
-                    .toUpperCase(Locale.ROOT)
-                    .equals("ADMINISTRADOR"))
-            .map(u -> new UtilizadorResponsavelDTO(
-                    u.getId(),
-                    u.getNome()
-            ))
-            .toList();
+        return utilizadorRepository
+                .findAllByAtivoTrueOrderByNomeAsc()
+                .stream()
+                .filter(u -> u.getPerfil() != null)
+                .filter(u -> !u.getPerfil().getNome()
+                        .trim()
+                        .toUpperCase(Locale.ROOT)
+                        .equals("ADMINISTRADOR"))
+                .map(u -> new UtilizadorResponsavelDTO(
+                        u.getId(),
+                        u.getNome()
+                ))
+                .toList();
     }
+
     public Utilizador desativar(Long id) {
 
         Utilizador utilizador = buscarPorId(id);
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getName() != null
+                && auth.getName().trim().equalsIgnoreCase(utilizador.getEmail())) {
+            throw new IllegalStateException(
+                "Não é possível desativar a própria conta autenticada."
+            );
+        }
 
         utilizador.setAtivo(false);
         utilizador.setAtualizadoEm(LocalDateTime.now());

@@ -63,6 +63,7 @@ public class UtilizadorController {
     public List<UtilizadorResponsavelDTO> listarResponsaveis() {
         return utilizadorService.listarResponsaveis();
     }
+
     @PatchMapping("/{id}/desativar")
     public ResponseEntity<?> desativar(@PathVariable Long id) {
 
@@ -70,6 +71,10 @@ public class UtilizadorController {
             return ResponseEntity.ok(
                     utilizadorService.desativar(id)
             );
+
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(ex.getMessage());
 
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.notFound().build();

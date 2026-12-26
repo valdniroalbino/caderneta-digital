@@ -57,6 +57,7 @@ public class MedidaService {
         // O responsavel e sempre o utilizador autenticado (nao vem do cliente)
         Utilizador responsavel = utilizadorRepository.findByEmail(emailResponsavel)
                 .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
+        if (!Boolean.TRUE.equals(responsavel.getAtivo())) { throw new IllegalStateException("Conta inativa ou revogada."); }
 
         OcorrenciaAluno participacao = ocorrenciaAlunoRepository.findByOcorrenciaIdAndAlunoId(ocorrenciaId, alunoId)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -108,6 +109,7 @@ public class MedidaService {
 
         Utilizador editor = utilizadorRepository.findByEmail(emailEditor)
                 .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
+        if (!Boolean.TRUE.equals(editor.getAtivo())) { throw new IllegalStateException("Conta inativa ou revogada."); }
         medida.setAlteradoPor(editor);
         if (observacoes != null && !observacoes.isBlank()) {
             medida.setObservacoes(observacoes);
