@@ -70,6 +70,7 @@ class MedidaServiceTest {
         Utilizador utilizador = new Utilizador();
         utilizador.setId(4L);
         utilizador.setEmail(EMAIL);
+        utilizador.setAtivo(true);
 
         OcorrenciaAluno participacao = new OcorrenciaAluno();
         participacao.setPapel(papel);
