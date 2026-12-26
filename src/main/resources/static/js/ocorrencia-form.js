@@ -53,7 +53,7 @@ function desenharAlunos() {
   alunosEnvolvidos.forEach((e, indice) => {
     lista.innerHTML += `
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>${esc(e.aluno.nome)} — <strong>${nomePapel(e.papel)}</strong></span>
+        <span>${esc(e.aluno.nome)} — <strong>${esc(nomePapel(e.papel))}</strong></span>
         <button type="button" class="btn btn-sm btn-outline-danger"
                 aria-label="Remover ${esc(e.aluno.nome)}" onclick="removerAluno(${indice})">✕</button>
       </li>`;
@@ -86,7 +86,7 @@ function desenharExternos() {
   externos.forEach((e, indice) => {
     lista.innerHTML += `
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>${esc(e.nome)}${e.funcao ? " (" + esc(e.funcao) + ")" : ""} — <strong>${nomePapel(e.papel)}</strong></span>
+        <span>${esc(e.nome)}${e.funcao ? " (" + esc(e.funcao) + ")" : ""} — <strong>${esc(nomePapel(e.papel))}</strong></span>
         <button type="button" class="btn btn-sm btn-outline-danger"
                 aria-label="Remover ${esc(e.nome)}" onclick="removerExterno(${indice})">✕</button>
       </li>`;
@@ -221,9 +221,12 @@ function mostrarSucesso(texto) {
 
 // Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
 function esc(texto) {
-  const div = document.createElement("div");
-  div.textContent = texto ?? "";
-  return div.innerHTML;
+  return String(texto ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 carregarListas();

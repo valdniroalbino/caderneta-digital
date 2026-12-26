@@ -49,7 +49,7 @@ document.querySelector("#ocorrencia").addEventListener("change", (evento) => {
     // A testemunha aparece, mas não se pode escolher (critério 2 da #9)
     const bloqueado = v.papel === "testemunha" ? "disabled" : "";
     const nota = v.papel === "testemunha" ? " — não recebe medida" : "";
-    selectAluno.innerHTML += `<option value="${v.aluno.id}" data-papel="${v.papel}" ${bloqueado}>${esc(v.aluno.nome)} (${nomePapel(v.papel)})${nota}</option>`;
+    selectAluno.innerHTML += `<option value="${v.aluno.id}" data-papel="${esc(v.papel)}" ${bloqueado}>${esc(v.aluno.nome)} (${esc(nomePapel(v.papel))})${nota}</option>`;
   }
 
   selectAluno.disabled = !ocorrenciaId;
@@ -235,9 +235,12 @@ function mostrarSucesso(texto) {
 
 // Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
 function esc(texto) {
-  const div = document.createElement("div");
-  div.textContent = texto ?? "";
-  return div.innerHTML;
+  return String(texto ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 carregarDados();
