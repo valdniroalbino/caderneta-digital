@@ -1,8 +1,6 @@
 package com.isptec.cadernetadigital.config;
 
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -11,10 +9,16 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
+
+    private final AtivoUserFilter ativoUserFilter;
+
+    public SecurityConfig(AtivoUserFilter ativoUserFilter) {
+        this.ativoUserFilter = ativoUserFilter;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -22,8 +26,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
             .csrf(csrf -> csrf.disable())
@@ -34,6 +37,8 @@ public class SecurityConfig {
                 .maximumSessions(1)
                 .maxSessionsPreventsLogin(false)
             )
+
+            .addFilterBefore(ativoUserFilter, UsernamePasswordAuthenticationFilter.class)
 
             .authorizeHttpRequests(auth -> auth
 
@@ -57,8 +62,7 @@ public class SecurityConfig {
                     "/api/utilizadores/responsaveis"
                 ).authenticated()
 
-                // O administrador não pode consultar nem gerir
-                // ocorrências e medidas
+                // O administrador não pode consultar nem gerir ocorrências e medidas
                 .requestMatchers(
                     "/api/ocorrencias/**",
                     "/api/ocorrencia-alunos/**",
@@ -66,16 +70,11 @@ public class SecurityConfig {
                     "/api/medidas/**",
                     "/api/alunos/*/historico"
                 ).access((authentication, context) ->
-                    new org.springframework.security.authorization
-                        .AuthorizationDecision(
-                            authentication.get().isAuthenticated()
-                            &&
-                            authentication.get().getAuthorities().stream()
-                                .noneMatch(authority ->
-                                    authority.getAuthority()
-                                        .equals("ROLE_ADMINISTRADOR")
-                                )
-                        )
+                    new org.springframework.security.authorization.AuthorizationDecision(
+                        authentication.get().isAuthenticated()
+                        && authentication.get().getAuthorities().stream()
+                            .noneMatch(authority -> authority.getAuthority().equals("ROLE_ADMINISTRADOR"))
+                    )
                 )
 
                 // Gestão de utilizadores e perfis só para administrador
@@ -84,7 +83,7 @@ public class SecurityConfig {
                     "/api/perfis/**",
                     "/utilizadores.html"
                 ).hasRole("ADMINISTRADOR")
-                
+
                 .requestMatchers(
                     "/medidas.html",
                     "/ocorrencia-form.html",
@@ -92,13 +91,11 @@ public class SecurityConfig {
                 ).access((authentication, context) ->
                     new org.springframework.security.authorization.AuthorizationDecision(
                         authentication.get().isAuthenticated()
-                        &&
-                        authentication.get().getAuthorities().stream()
-                            .noneMatch(authority ->
-                                authority.getAuthority().equals("ROLE_ADMINISTRADOR")
-                            )
+                        && authentication.get().getAuthorities().stream()
+                            .noneMatch(authority -> authority.getAuthority().equals("ROLE_ADMINISTRADOR"))
                     )
                 )
+
                 // Restantes recursos necessitam de sessão
                 .anyRequest().authenticated()
             )
@@ -111,16 +108,12 @@ public class SecurityConfig {
                 .successHandler((request, response, authentication) -> {
                     response.setStatus(HttpServletResponse.SC_OK);
                     response.setContentType("application/json");
-                    response.getWriter().write(
-                        "{\"message\":\"Autenticação efetuada com sucesso.\"}"
-                    );
+                    response.getWriter().write("{\"message\":\"Autenticação efetuada com sucesso.\"}");
                 })
                 .failureHandler((request, response, exception) -> {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.setContentType("application/json");
-                    response.getWriter().write(
-                        "{\"message\":\"Email ou palavra-passe inválidos.\"}"
-                    );
+                    response.getWriter().write("{\"message\":\"Email ou palavra-passe inválidos.\"}");
                 })
                 .permitAll()
             )
@@ -133,9 +126,7 @@ public class SecurityConfig {
                 .logoutSuccessHandler((request, response, authentication) -> {
                     response.setStatus(HttpServletResponse.SC_OK);
                     response.setContentType("application/json");
-                    response.getWriter().write(
-                        "{\"message\":\"Sessão terminada com sucesso.\"}"
-                    );
+                    response.getWriter().write("{\"message\":\"Sessão terminada com sucesso.\"}");
                 })
             );
 
