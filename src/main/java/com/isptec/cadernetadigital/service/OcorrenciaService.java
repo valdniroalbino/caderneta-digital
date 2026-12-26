@@ -52,7 +52,7 @@ public class OcorrenciaService {
                 .orElseThrow(() -> new IllegalArgumentException("Tipo de ocorrencia nao encontrado com id: " + tipoOcorrenciaId));
         ocorrencia.setTipoOcorrencia(tipo);
 
-        // Quem regista e sempre o utilizador autenticado (nao vem do cliente)
+        // Quem regista e sempre o utilizador autenticado e ativo (nao vem do cliente)
         ocorrencia.setRegistadoPor(utilizadorAutenticado(emailRegistador));
 
         if (ocorrencia.getOcorridoEm() == null) {
@@ -90,7 +90,11 @@ public class OcorrenciaService {
     }
 
     private Utilizador utilizadorAutenticado(String email) {
-        return utilizadorRepository.findByEmail(email)
+        Utilizador utilizador = utilizadorRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
+        if (!Boolean.TRUE.equals(utilizador.getAtivo())) {
+            throw new IllegalStateException("Conta inativa ou revogada.");
+        }
+        return utilizador;
     }
 }
