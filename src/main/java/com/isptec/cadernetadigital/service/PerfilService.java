@@ -20,6 +20,7 @@ public class PerfilService {
     }
 
     public Perfil criar(Perfil perfil) {
+         perfil.setId(null);
         return perfilRepository.save(perfil);
     }
 }
