@@ -1,5 +1,6 @@
 package com.isptec.cadernetadigital.config;
 
+import com.isptec.cadernetadigital.security.CsrfCookieFilter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,16 +10,12 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfFilter;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration
 public class SecurityConfig {
-
-    private final AtivoUserFilter ativoUserFilter;
-
-    public SecurityConfig(AtivoUserFilter ativoUserFilter) {
-        this.ativoUserFilter = ativoUserFilter;
-    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -27,9 +24,17 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        CookieCsrfTokenRepository csrfRepository =
+                CookieCsrfTokenRepository.withHttpOnlyFalse();
 
         http
-            .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf
+                .csrfTokenRepository(csrfRepository)
+                // O JavaScript lê o cookie XSRF-TOKEN e envia o valor
+                // no cabeçalho X-XSRF-TOKEN.
+                .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+            )
+            .addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class)
 
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
@@ -38,31 +43,19 @@ public class SecurityConfig {
                 .maxSessionsPreventsLogin(false)
             )
 
-            .addFilterBefore(ativoUserFilter, UsernamePasswordAuthenticationFilter.class)
-
             .authorizeHttpRequests(auth -> auth
-
-                // Recursos necessários para apresentar a página de login
                 .requestMatchers(
-                    "/",
-                    "/login.html",
-                    "/js/**",
-                    "/css/**",
-                    "/favicon.ico",
-                    "/error"
+                    "/", "/login.html", "/js/**", "/css/**",
+                    "/favicon.ico", "/error"
                 ).permitAll()
 
-                // Login e sessão
                 .requestMatchers("/login").permitAll()
                 .requestMatchers("/api/auth/me").authenticated()
 
-                // Responsáveis: qualquer utilizador autenticado
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/utilizadores/responsaveis"
-                ).authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/utilizadores/responsaveis")
+                    .authenticated()
 
-                // O administrador não pode consultar nem gerir ocorrências e medidas
+                // Administrador não consulta nem gere ocorrências/medidas.
                 .requestMatchers(
                     "/api/ocorrencias/**",
                     "/api/ocorrencia-alunos/**",
@@ -73,11 +66,10 @@ public class SecurityConfig {
                     new org.springframework.security.authorization.AuthorizationDecision(
                         authentication.get().isAuthenticated()
                         && authentication.get().getAuthorities().stream()
-                            .noneMatch(authority -> authority.getAuthority().equals("ROLE_ADMINISTRADOR"))
+                            .noneMatch(a -> a.getAuthority().equals("ROLE_ADMINISTRADOR"))
                     )
                 )
 
-                // Gestão de utilizadores e perfis só para administrador
                 .requestMatchers(
                     "/api/utilizadores/**",
                     "/api/perfis/**",
@@ -92,11 +84,10 @@ public class SecurityConfig {
                     new org.springframework.security.authorization.AuthorizationDecision(
                         authentication.get().isAuthenticated()
                         && authentication.get().getAuthorities().stream()
-                            .noneMatch(authority -> authority.getAuthority().equals("ROLE_ADMINISTRADOR"))
+                            .noneMatch(a -> a.getAuthority().equals("ROLE_ADMINISTRADOR"))
                     )
                 )
 
-                // Restantes recursos necessitam de sessão
                 .anyRequest().authenticated()
             )
 
@@ -108,12 +99,16 @@ public class SecurityConfig {
                 .successHandler((request, response, authentication) -> {
                     response.setStatus(HttpServletResponse.SC_OK);
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"message\":\"Autenticação efetuada com sucesso.\"}");
+                    response.getWriter().write(
+                        "{\"message\":\"Autenticação efetuada com sucesso.\"}"
+                    );
                 })
                 .failureHandler((request, response, exception) -> {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"message\":\"Email ou palavra-passe inválidos.\"}");
+                    response.getWriter().write(
+                        "{\"message\":\"Email ou palavra-passe inválidos.\"}"
+                    );
                 })
                 .permitAll()
             )
@@ -122,11 +117,13 @@ public class SecurityConfig {
                 .logoutUrl("/api/auth/logout")
                 .invalidateHttpSession(true)
                 .clearAuthentication(true)
-                .deleteCookies("JSESSIONID")
+                .deleteCookies("JSESSIONID", "XSRF-TOKEN")
                 .logoutSuccessHandler((request, response, authentication) -> {
                     response.setStatus(HttpServletResponse.SC_OK);
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"message\":\"Sessão terminada com sucesso.\"}");
+                    response.getWriter().write(
+                        "{\"message\":\"Sessão terminada com sucesso.\"}"
+                    );
                 })
             );
 
