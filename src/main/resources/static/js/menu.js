@@ -48,6 +48,9 @@ async function terminarSessao() {
 
 document.addEventListener("DOMContentLoaded", () => {
     carregarMenu();
+        if (new URLSearchParams(window.location.search).has("semPermissao")) {
+        document.getElementById("avisoPermissao").hidden = false;
+    }
     const botaoLogout = document.getElementById("btnLogout");
     if (botaoLogout) {
         botaoLogout.addEventListener("click", terminarSessao);

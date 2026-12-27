@@ -1,3 +1,5 @@
+let meuId = null;
+
 const mensagem = document.getElementById("mensagem");
 
 function mostrarMensagem(texto, tipo = "success") {
@@ -10,8 +12,12 @@ async function carregarPerfis() {
 
     const resposta = await fetch("/api/perfis");
 
-    if (resposta.status === 401 || resposta.status === 403) {
+        if (resposta.status === 401) {          // sessão expirada
         window.location.href = "/login.html";
+        return;
+    }
+    if (resposta.status === 403) {          // sessão válida, mas sem permissão
+        window.location.href = "/menu.html?semPermissao";
         return;
     }
 
@@ -40,8 +46,12 @@ async function carregarUtilizadores() {
 
     const resposta = await fetch("/api/utilizadores");
 
-    if (resposta.status === 401 || resposta.status === 403) {
+        if (resposta.status === 401) {          // sessão expirada
         window.location.href = "/login.html";
+        return;
+    }
+    if (resposta.status === 403) {          // sessão válida, mas sem permissão
+        window.location.href = "/menu.html?semPermissao";
         return;
     }
 
@@ -75,7 +85,7 @@ async function carregarUtilizadores() {
 
         const acao = document.createElement("td");
 
-        if (utilizador.ativo) {
+        if (utilizador.ativo && utilizador.id !== meuId) {
 
             const botao = document.createElement("button");
 
@@ -89,8 +99,7 @@ async function carregarUtilizadores() {
             acao.appendChild(botao);
 
         } else {
-
-            acao.textContent = "Sem ações";
+            acao.textContent = utilizador.id === meuId ? "A sua conta" : "Sem ações";
         }
 
         linha.appendChild(acao);
@@ -186,6 +195,7 @@ async function iniciar() {
         }
 
         const utilizador = await sessao.json();
+                meuId = utilizador.id;
 
         if (utilizador.perfil !== "ADMINISTRADOR") {
             window.location.href = "/menu.html";
