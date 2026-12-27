@@ -29,7 +29,7 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 
 ### 27/12
 - **António:** Fiz:  · Vou fazer: · Impedimentos:
-- **Josemar:** …
+- **Josemar:** Fiz: fechei tecnicamente a issue #60 com rastreabilidade ao PR #55 (MERGED), validei em localhost:8080 e repus coordenador@caderneta.ao para ativo = true no PostgreSQL 18, fiz a revisão comentada do PR #62 e alinhei o quadro com lembrete no Google Tasks · Vou fazer: confirmar aprovação externa e executar squash merge do PR #62, fechar/verificar a issue #61, validar permissões finais e conduzir a Sprint Review e Retrospective da Sprint 1 (sprints/ciclo-2/sprint-1.md e tag c2-sprint-1) · Impedimentos: proteção de branch na main exige 1 review externo no PR #62; sem status checks automatizados e atenção a XSRF-TOKEN expirado em testes manuais com curl
 - **Valdniro:** …
 
 ### 28/12
