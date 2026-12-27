@@ -1,0 +1,65 @@
+# Sprint 1 (ciclo 2) — 25/12 a 28/12/2026
+
+## Objetivo da Sprint
+Reforçar a segurança e a integridade dos dados: proteger as operações contra CSRF e XSS, bloquear de imediato utilizadores desativados, proteger os identificadores nos pedidos e validar as permissões de cada perfil, com testes de segurança.
+<!-- Retirado do Plano de Ação Scrum Replaneado (25/12/2026 a 10/01/2027). 25/12 é feriado: o arranque efetivo é a 26/12. -->
+
+## Sprint Planning (26/12/2026)
+
+### Itens escolhidos
+
+| Issue | Parte | Responsável | Pontos | Revisor |
+|---|---|---|---|---|
+| — | Bloqueio imediato de utilizadores desativados | Josemar | 3 | Valdniro |
+| — | Validação e proteção de IDs e regras de acesso | Josemar | 2 | Valdniro |
+| — | Proteção CSRF | António | 2 | Josemar |
+| #56 | Corrigir XSS no front-end | Valdniro | 3 | António |
+| — | Testes de segurança e permissões | António | 3 | Josemar |
+| — | Rever permissões e visibilidade de ações na interface | Valdniro | 2 | António |
+
+Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por cada responsável.
+
+## Daily Scrum
+<!-- Formato: Fiz · Vou fazer · Impedimentos. Uma linha por pessoa, no próprio dia. -->
+
+### 26/12
+- **António:** Fiz: implementei a criação do token CSRF e preparei a integração com JavaScript · Vou fazer: integrar e testar a proteção nas páginas da aplicação · Impedimentos: nenhum( registado à 27/12 )
+- **Josemar:** Fiz: publiquei no ramo `fix/sprint1-seguranca-integridade` e abri o PR #55, com o bloqueio imediato de utilizadores desativados (3 pts; `AtivoUserFilter` com 401 e invalidação da sessão), alterações em `SecurityConfig`, bloqueio da auto-desativação e validação de utilizador ativo em `OcorrenciaService` e `MedidaService`; iniciei a proteção de identificadores (2 pts); `MedidaServiceTest` 8/8. Vou fazer: apoiar a integração e os testes de segurança (27–28/12), rever PRs segundo a rotação e apoiar o fecho de `sprints/ciclo-2/sprint-1.md` e a tag `c2-sprint-1`. Impedimentos: nenhum.
+- **Valdniro:** Fiz: corrigi o XSS no front-end — o esc() não escapava aspas, o que permitia injetar atributos HTML através do nome do aluno; passou a escapar & < > " ' nos 6 ficheiros JS e protegi os valores que entravam sem escape; testei com nomes maliciosos inseridos na BD local (issue #56, PR #57) · Vou fazer: rever as permissões e a visibilidade das ações na interface por perfil · Impedimentos: issues do ciclo 2 e sprints no campo de iteração do quadro ainda por criar
+
+### 27/12
+- **António:** Fiz:  · Vou fazer: · Impedimentos:
+- **Josemar:** …
+- **Valdniro:** …
+
+### 28/12
+- **António:** …
+- **Josemar:** …
+- **Valdniro:** …
+
+## Sprint Review (28/12/2026)
+- Objetivo da Sprint: …
+- O que foi feito: …
+- Itens Done: …
+- Itens que voltam ao Product Backlog: …
+- Feedback do Product Owner: …
+
+## Retrospetiva (28/12/2026)
+- **Correu bem:** …
+- **A melhorar:** …
+- **Desafio a vigiar (processo.md):** …
+
+## Medidas de fluxo
+| Medida | Valor |
+|---|---|
+| Throughput (itens de produto concluídos) | … |
+| Cycle time médio | … dias |
+| Work item age no fim da sprint | … |
+| WIP no fim da sprint | … |
+
+## Contribuições
+| Membro | Contribuição | Issue / PR | Revisão feita |
+|---|---|---|---|
+| António Nangikola | … | … | … |
+| Josemar Da Silva | … | … | … |
+| Valdniro Albino | … | … | … |
