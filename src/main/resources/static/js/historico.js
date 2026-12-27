@@ -149,9 +149,12 @@ function mostrarMensagem(texto) {
 
 // Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
 function esc(texto) {
-  const div = document.createElement("div");
-  div.textContent = texto ?? "";
-  return div.innerHTML;
+  return String(texto ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 carregarHistorico();
