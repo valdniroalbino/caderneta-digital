@@ -24,7 +24,7 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 
 ### 26/12
 - **António:** Fiz: implementei a criação do token CSRF e preparei a integração com JavaScript · Vou fazer: integrar e testar a proteção nas páginas da aplicação · Impedimentos: nenhum( registado à 27/12 )
-- **Josemar:** …
+- **Josemar:** Fiz: publiquei no ramo `fix/sprint1-seguranca-integridade` e abri o PR #55, com o bloqueio imediato de utilizadores desativados (3 pts; `AtivoUserFilter` com 401 e invalidação da sessão), alterações em `SecurityConfig`, bloqueio da auto-desativação e validação de utilizador ativo em `OcorrenciaService` e `MedidaService`; iniciei a proteção de identificadores (2 pts); `MedidaServiceTest` 8/8. Vou fazer: apoiar a integração e os testes de segurança (27–28/12), rever PRs segundo a rotação e apoiar o fecho de `sprints/ciclo-2/sprint-1.md` e a tag `c2-sprint-1`. Impedimentos: nenhum.
 - **Valdniro:** Fiz: corrigi o XSS no front-end — o esc() não escapava aspas, o que permitia injetar atributos HTML através do nome do aluno; passou a escapar & < > " ' nos 6 ficheiros JS e protegi os valores que entravam sem escape; testei com nomes maliciosos inseridos na BD local (issue #56, PR #57) · Vou fazer: rever as permissões e a visibilidade das ações na interface por perfil · Impedimentos: issues do ciclo 2 e sprints no campo de iteração do quadro ainda por criar
 
 ### 27/12
