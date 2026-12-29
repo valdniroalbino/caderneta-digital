@@ -43,6 +43,20 @@ public class SecurityConfig {
                 .maxSessionsPreventsLogin(false)
             )
 
+                        // Sem permissão: a API responde 403 em JSON; as páginas voltam ao menu com aviso
+            .exceptionHandling(excecoes -> excecoes
+                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                    if (request.getRequestURI().startsWith("/api/")) {
+                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                        response.setContentType("application/json");
+                        response.setCharacterEncoding("UTF-8");
+                        response.getWriter().write("{\"message\":\"Não tem permissão para esta operação.\"}");
+                    } else {
+                        response.sendRedirect("/menu.html?semPermissao");
+                    }
+                })
+            )
+
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/", "/login.html", "/js/**", "/css/**",
