@@ -28,7 +28,7 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 - **Valdniro:** Fiz: corrigi o XSS no front-end — o esc() não escapava aspas, o que permitia injetar atributos HTML através do nome do aluno; passou a escapar & < > " ' nos 6 ficheiros JS e protegi os valores que entravam sem escape; testei com nomes maliciosos inseridos na BD local (issue #56, PR #57) · Vou fazer: rever as permissões e a visibilidade das ações na interface por perfil · Impedimentos: issues do ciclo 2 e sprints no campo de iteração do quadro ainda por criar
 
 ### 27/12
-- **António:** Fiz:  · Vou fazer: · Impedimentos:
+- **António:** Fiz: preparei testes de segurança e autorização por perfil · Vou fazer: executar os testes, corrigir os erros que encontrar e rever o código · Impedimentos: nenhum
 - **Josemar:** …
 - **Valdniro:** Fiz: recriei o campo Sprint do quadro (tinha sido apagado) com as iterações do ciclo 2 e criei o campo «Sprint (ciclo 1)» para manter o histórico; analisei as permissões por perfil na interface e levei ao PO a dúvida sobre o acesso do admin a alunos e turmas · Vou fazer: implementar a revisão das permissões e da visibilidade na interface · Impedimentos: campo Sprint do quadro apagado; à espera da resposta do PO sobre o acesso do admin.
 
