@@ -40,7 +40,7 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 ## Sprint Review (28/12/2026)
 - Objetivo da Sprint: melhorar a segurança da Caderneta Digital, reduzindo vulnerabilidades e reforçando os mecanismos de autenticação e autorização, de modo a garantir que cada utilizador aceda apenas aos recursos permitidos pelo seu perfil. 
 - O que foi feito: XSS no front-end; permissões e visibilidade; implementação CSRF; bloqueio de utilizadores de imediato.
-- Itens Done: #55, #59, #60, #61, #65, #66
+- Itens Done: #57, #59, #62, #66
 - Itens que voltam ao Product Backlog: nenhum
 - Feedback do Product Owner: …
 
