@@ -25,6 +25,7 @@ public class TipoMedidaService {
     }
 
     public TipoMedida criar(TipoMedida tipo) {
+             tipo.setId(null);
         if (tipo.getApoio() == null) {
             tipo.setApoio(false);
         }

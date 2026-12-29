@@ -25,6 +25,7 @@ public class TipoOcorrenciaService {
     }
 
     public TipoOcorrencia criar(TipoOcorrencia tipo) {
+          tipo.setId(null);
         if (tipo.getAtivo() == null) {
             tipo.setAtivo(true);
         }
