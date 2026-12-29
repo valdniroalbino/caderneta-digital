@@ -38,15 +38,15 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 - **Valdniro:** Fiz: testei a revisão de permissões na interface (páginas sem permissão voltam ao menu com aviso, 401/403 tratados à parte, admin sem "Desativar" na própria conta) e marquei o PR #66 como pronto para revisão; a regra para o admin em alunos e turmas ficou decidida pelo PO (opção A) · Vou fazer: participar na Review e na Retrospetiva da Sprint 1 e criar a tag c2-sprint-1 · Impedimentos:o bloqueio do admin em alunos e turmas no back-end (item do Josemar) ainda não foi iniciado
 
 ## Sprint Review (28/12/2026)
-- Objetivo da Sprint: …
-- O que foi feito: …
-- Itens Done: …
-- Itens que voltam ao Product Backlog: …
+- Objetivo da Sprint: melhorar a segurança da Caderneta Digital, reduzindo vulnerabilidades e reforçando os mecanismos de autenticação e autorização, de modo a garantir que cada utilizador aceda apenas aos recursos permitidos pelo seu perfil. 
+- O que foi feito: XSS no front-end; permissões e visibilidade; implementação CSRF; bloqueio de utilizadores de imediato.
+- Itens Done: #55, #59, #60, #61, #65, #66
+- Itens que voltam ao Product Backlog: nenhum
 - Feedback do Product Owner: …
 
 ## Retrospetiva (28/12/2026)
-- **Correu bem:** …
-- **A melhorar:** …
+- **Correu bem:** PRs ligados às issues, com testes.
+- **A melhorar:** Criar a issue antes de começar cada tarefa.
 - **Desafio a vigiar (processo.md):** …
 
 ## Medidas de fluxo
@@ -60,6 +60,6 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 ## Contribuições
 | Membro | Contribuição | Issue / PR | Revisão feita |
 |---|---|---|---|
-| António Nangikola | … | … | … |
+| António Nangikola | Implementação CSRF | #59 | revisão do #66 |
 | Josemar Da Silva | … | … | … |
-| Valdniro Albino | … | … | … |
+| Valdniro Albino | XSS; Permissões | #56/#57; #65/#66 | revisão do #55 |
