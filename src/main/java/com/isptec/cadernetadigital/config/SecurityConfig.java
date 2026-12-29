@@ -85,6 +85,28 @@ public class SecurityConfig {
                 )
 
                 .requestMatchers(
+                    "/api/alunos/**",
+                    "/api/turmas/**"
+                ).access((authentication, context) ->
+                    new org.springframework.security.authorization.AuthorizationDecision(
+                        authentication.get().isAuthenticated()
+                        && authentication.get().getAuthorities().stream()
+                            .noneMatch(a -> a.getAuthority().equals("ROLE_ADMINISTRADOR"))
+                    )
+                )
+
+                .requestMatchers(
+                    "/alunos.html",
+                    "/aluno-form.html",
+                    "/turmas.html"
+                ).access((authentication, context) ->
+                    new org.springframework.security.authorization.AuthorizationDecision(
+                        authentication.get().isAuthenticated()
+                        && authentication.get().getAuthorities().stream()
+                            .noneMatch(a -> a.getAuthority().equals("ROLE_ADMINISTRADOR"))
+                    )
+                )
+                .requestMatchers(
                     "/api/utilizadores/**",
                     "/api/perfis/**",
                     "/utilizadores.html"
