@@ -61,5 +61,5 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 | Membro | Contribuição | Issue / PR | Revisão feita |
 |---|---|---|---|
 | António Nangikola | Implementação CSRF | #59 | revisão do #66 |
-| Josemar Da Silva | … | … | … |
+| Josemar Da Silva | Bloqueio de utilizadores desativados; Validação de IDs e acesso; Bloqueio ROLE_ADMINISTRADOR | #60; #69; #70 | revisão do #62 |
 | Valdniro Albino | XSS; Permissões | #56/#57; #65/#66 | revisão do #55 |
