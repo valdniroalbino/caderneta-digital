@@ -34,8 +34,9 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 
 ### 28/12
 - **António:** Fiz: testes de segurança, verificação das permissões e revi as alterações da Sprint 1(ciclo 2)  · Vou fazer: concluir os testes e realizar o fecho da Sprint 1 · Impedimentos: preciso da confirmação de que a PR #66 criada pelo Valdniro está pronta para assim aprovar.
-- **Josemar:** …
-- **Valdniro:** Fiz: testei a revisão de permissões na interface (páginas sem permissão voltam ao menu com aviso, 401/403 tratados à parte, admin sem "Desativar" na própria conta) e marquei o PR #66 como pronto para revisão; a regra para o admin em alunos e turmas ficou decidida pelo PO (opção A) · Vou fazer: participar na Review e na Retrospetiva da Sprint 1 e criar a tag c2-sprint-1 · Impedimentos:o bloqueio do admin em alunos e turmas no back-end (item do Josemar) ainda não foi iniciado
+- **Josemar:** (registado a 29/12) Fiz: Trabalhei no bloqueio de ROLE_ADMINISTRADOR (403) para as rotas de alunos e turmas (SecurityConfig.java, branch fix/c2-bloqueio-admin-alunos-turmas), recuperei a branch após o incidente do PR #68 (fechado) e abri o PR #69 (50c2755, MedidaServiceTest verde 8/8) · Vou fazer: Acompanhar a revisão e merge do PR #69 na main (verificando a ordem face a /api/alunos/*/historico), limpar a branch local e fechar o rastreamento do Ciclo 2 · Impedimentos: Nenhum
+- **Valdniro:** Fiz: testei a revisão de permissões na interface (páginas sem permissão voltam ao menu com aviso, 401/403 tratados à parte, admin sem "Desativar" na própria conta) e marquei o PR #66 como pronto para revisão; a regra para o admin em alunos e turmas ficou decidida pelo PO (opção A) · Vou fazer: participar na Review e na Retrospetiva da Sprint 1 e criar a tag c2-sprint-1 · Impedimentos: o bloqueio do admin em alunos e turmas no back-end (item do Josemar) ainda não foi iniciado
+
 
 ## Sprint Review (28/12/2026)
 - Objetivo da Sprint: melhorar a segurança da Caderneta Digital, reduzindo vulnerabilidades e reforçando os mecanismos de autenticação e autorização, de modo a garantir que cada utilizador aceda apenas aos recursos permitidos pelo seu perfil. 
