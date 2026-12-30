@@ -26,7 +26,7 @@
     <!-- Formulário: nova turma -->
     <div class="card mb-4">
       <div class="card-body">
-        <h2 class="h5 mb-3">Nova turma</h2>
+        <h2 id="titulo-form" class="h5 mb-3">Nova turma</h2>
         <form id="form-turma" novalidate>
           <div class="row g-3">
             <div class="col-12 col-md-4">
@@ -63,7 +63,8 @@
           <p id="mensagem" class="text-danger mt-3" role="alert"></p>
           <p id="sucesso" class="text-success mt-3" role="status"></p>
 
-          <button type="submit" class="btn btn-dark">Guardar turma</button>
+          <button id="botao-guardar" type="submit" class="btn btn-dark">Guardar turma</button>
+          <button id="cancelar-edicao" type="button" class="btn btn-outline-secondary ms-2" hidden>Cancelar</button>
         </form>
       </div>
     </div>
@@ -77,6 +78,8 @@
             <th>Nome</th>
             <th>Ano letivo</th>
             <th class="col-turma">Curso · Classe · Turno</th>
+            <th>Estado</th>
+            <th class="text-end">Ações</th>
           </tr>
         </thead>
         <tbody id="tabela-turmas"></tbody>

@@ -37,4 +37,14 @@ public class TurmaController {
         Turma guardada = turmaService.criar(turma);
         return ResponseEntity.status(HttpStatus.CREATED).body(guardada);
     }
+
+        @PutMapping("/{id}")
+    public Turma atualizar(@PathVariable Long id, @RequestBody Turma dados) {
+        return turmaService.atualizar(id, dados);
+    }
+
+    @PatchMapping("/{id}/estado")
+    public Turma alterarEstado(@PathVariable Long id, @RequestParam boolean ativa) {
+        return turmaService.alterarEstado(id, ativa);
+    }
 }

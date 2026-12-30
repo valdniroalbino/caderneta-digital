@@ -36,4 +36,26 @@ public class TurmaService {
         }
         return turmaRepository.save(turma);
     }
+
+        public Turma atualizar(Long id, Turma dados) {
+        Turma existente = buscarPorId(id);
+        if (dados.getCodigo() == null || dados.getCodigo().isBlank()
+                || dados.getNome() == null || dados.getNome().isBlank()
+                || dados.getAnoLetivo() == null || dados.getAnoLetivo().isBlank()) {
+            throw new IllegalArgumentException("Codigo, nome e ano letivo da turma sao obrigatorios.");
+        }
+        existente.setCodigo(dados.getCodigo().trim().toUpperCase());
+        existente.setNome(dados.getNome().trim());
+        existente.setAnoLetivo(dados.getAnoLetivo().trim());
+        existente.setCurso(dados.getCurso());
+        existente.setClasse(dados.getClasse());
+        existente.setTurno(dados.getTurno());
+        return turmaRepository.save(existente);   // o estado (ativa) só muda em alterarEstado
+    }
+
+    public Turma alterarEstado(Long id, boolean ativa) {
+        Turma existente = buscarPorId(id);
+        existente.setAtiva(ativa);
+        return turmaRepository.save(existente);
+    }
 }
