@@ -9,11 +9,15 @@ import com.isptec.cadernetadigital.repository.UtilizadorRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
 
 @Service
 public class OcorrenciaService {
+
+    // Hora de Luanda: o servidor online corre em UTC, por isso "agora" tem de ser calculado neste fuso
+    private static final ZoneId FUSO = ZoneId.of("Africa/Luanda");
 
     private static final Set<String> GRAVIDADES_VALIDAS = Set.of("leve", "grave", "muito grave");
 
@@ -75,6 +79,21 @@ public class OcorrenciaService {
 
         if (dados.getDescricao() != null && !dados.getDescricao().isBlank()) {
             existente.setDescricao(dados.getDescricao());
+        }
+
+
+        if (dados.getLocal() != null) {
+            if (dados.getLocal().isBlank()) {
+                throw new IllegalArgumentException("O local da ocorrencia nao pode ficar vazio.");
+            }
+            existente.setLocal(dados.getLocal().trim());
+        }
+
+        if (dados.getOcorridoEm() != null) {
+            if (dados.getOcorridoEm().isAfter(LocalDateTime.now(FUSO))) {
+                throw new IllegalArgumentException("A data e hora da ocorrencia nao podem ser no futuro.");
+            }
+            existente.setOcorridoEm(dados.getOcorridoEm());
         }
 
         if (tipoOcorrenciaId != null) {
