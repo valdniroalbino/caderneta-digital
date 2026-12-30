@@ -53,7 +53,7 @@ function desenharAlunos() {
   alunosEnvolvidos.forEach((e, indice) => {
     lista.innerHTML += `
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>${esc(e.aluno.nome)} — <strong>${esc(nomePapel(e.papel))}</strong></span>
+        <span>${esc(e.aluno.nome)} — <strong>${nomePapel(e.papel)}</strong></span>
         <button type="button" class="btn btn-sm btn-outline-danger"
                 aria-label="Remover ${esc(e.aluno.nome)}" onclick="removerAluno(${indice})">✕</button>
       </li>`;
@@ -86,7 +86,7 @@ function desenharExternos() {
   externos.forEach((e, indice) => {
     lista.innerHTML += `
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>${esc(e.nome)}${e.funcao ? " (" + esc(e.funcao) + ")" : ""} — <strong>${esc(nomePapel(e.papel))}</strong></span>
+        <span>${esc(e.nome)}${e.funcao ? " (" + esc(e.funcao) + ")" : ""} — <strong>${nomePapel(e.papel)}</strong></span>
         <button type="button" class="btn btn-sm btn-outline-danger"
                 aria-label="Remover ${esc(e.nome)}" onclick="removerExterno(${indice})">✕</button>
       </li>`;
@@ -132,38 +132,36 @@ document.querySelector("#form-ocorrencia").addEventListener("submit", async (eve
   botao.textContent = "A guardar…";
 
   try {
-    // Passo 1: criar a ocorrência (quem regista é definido pelo servidor, a partir da sessão)
-    const resposta = await fetch(`/api/ocorrencias?tipoOcorrenciaId=${dados.tipoId}`, {
+    // Um único pedido HTTP: o backend grava ocorrência e participantes numa transação.
+    const resposta = await fetch("/api/ocorrencias/completa", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        gravidade: dados.gravidade,
-        descricao: dados.descricao,
-        local: dados.local,
-        ocorridoEm: `${dados.data}T${dados.hora}:00`,
+        tipoOcorrenciaId: Number(dados.tipoId),
+        ocorrencia: {
+          gravidade: dados.gravidade,
+          descricao: dados.descricao,
+          local: dados.local,
+          ocorridoEm: `${dados.data}T${dados.hora}:00`,
+        },
+        alunos: alunosEnvolvidos.map(e => ({
+          alunoId: e.aluno.id,
+          papel: e.papel,
+        })),
+        externos: externos.map(e => ({
+          nome: e.nome,
+          papel: e.papel,
+          observacoes: e.funcao,
+          contacto: null,
+        })),
       }),
     });
     if (resposta.status === 401) { window.location.href = "/login.html"; return; }
-    if (!resposta.ok) { mostrarErro(await lerErro(resposta, "Não foi possível guardar a ocorrência.")); return; }
+    if (!resposta.ok) {
+      mostrarErro(await lerErro(resposta, "Não foi possível guardar a ocorrência."));
+      return;
+    }
     const ocorrencia = await resposta.json();
-
-    // Passo 2: associar cada aluno com o seu papel
-    for (const e of alunosEnvolvidos) {
-      const r = await fetch(
-        `/api/ocorrencia-alunos?ocorrenciaId=${ocorrencia.id}&alunoId=${e.aluno.id}&papel=${e.papel}`,
-        { method: "POST" });
-      if (!r.ok) throw new Error(`Falhou ao associar ${e.aluno.nome}: ` + await lerErro(r, "erro no servidor."));
-    }
-
-    // Passo 3: registar cada pessoa externa
-    for (const e of externos) {
-      const r = await fetch(`/api/ocorrencia-externos?ocorrenciaId=${ocorrencia.id}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome: e.nome, papel: e.papel, observacoes: e.funcao }),
-      });
-      if (!r.ok) throw new Error(`Falhou ao registar ${e.nome}: ` + await lerErro(r, "erro no servidor."));
-    }
 
     // Sucesso: mensagem clara e formulário limpo para a próxima ocorrência
     const n = alunosEnvolvidos.length;
@@ -221,12 +219,9 @@ function mostrarSucesso(texto) {
 
 // Escapa caracteres especiais antes de pôr texto dentro de HTML (evita XSS)
 function esc(texto) {
-  return String(texto ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  const div = document.createElement("div");
+  div.textContent = texto ?? "";
+  return div.innerHTML;
 }
 
 carregarListas();

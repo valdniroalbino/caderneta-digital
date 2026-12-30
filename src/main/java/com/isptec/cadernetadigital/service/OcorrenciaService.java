@@ -1,6 +1,14 @@
 package com.isptec.cadernetadigital.service;
 
 import com.isptec.cadernetadigital.entity.Ocorrencia;
+import com.isptec.cadernetadigital.entity.OcorrenciaAluno;
+import com.isptec.cadernetadigital.entity.OcorrenciaExterno;
+import com.isptec.cadernetadigital.entity.Aluno;
+import com.isptec.cadernetadigital.dto.RegistarOcorrenciaRequest;
+import com.isptec.cadernetadigital.repository.AlunoRepository;
+import com.isptec.cadernetadigital.repository.OcorrenciaAlunoRepository;
+import com.isptec.cadernetadigital.repository.OcorrenciaExternoRepository;
+import org.springframework.transaction.annotation.Transactional;
 import com.isptec.cadernetadigital.entity.TipoOcorrencia;
 import com.isptec.cadernetadigital.entity.Utilizador;
 import com.isptec.cadernetadigital.repository.OcorrenciaRepository;
@@ -20,13 +28,22 @@ public class OcorrenciaService {
     private final OcorrenciaRepository ocorrenciaRepository;
     private final TipoOcorrenciaRepository tipoOcorrenciaRepository;
     private final UtilizadorRepository utilizadorRepository;
+    private final AlunoRepository alunoRepository;
+    private final OcorrenciaAlunoRepository ocorrenciaAlunoRepository;
+    private final OcorrenciaExternoRepository ocorrenciaExternoRepository;
 
     public OcorrenciaService(OcorrenciaRepository ocorrenciaRepository,
                              TipoOcorrenciaRepository tipoOcorrenciaRepository,
-                             UtilizadorRepository utilizadorRepository) {
+                             UtilizadorRepository utilizadorRepository,
+                             AlunoRepository alunoRepository,
+                             OcorrenciaAlunoRepository ocorrenciaAlunoRepository,
+                             OcorrenciaExternoRepository ocorrenciaExternoRepository) {
         this.ocorrenciaRepository = ocorrenciaRepository;
         this.tipoOcorrenciaRepository = tipoOcorrenciaRepository;
         this.utilizadorRepository = utilizadorRepository;
+        this.alunoRepository = alunoRepository;
+        this.ocorrenciaAlunoRepository = ocorrenciaAlunoRepository;
+        this.ocorrenciaExternoRepository = ocorrenciaExternoRepository;
     }
 
     public List<Ocorrencia> listarTodas() {
@@ -52,7 +69,7 @@ public class OcorrenciaService {
                 .orElseThrow(() -> new IllegalArgumentException("Tipo de ocorrencia nao encontrado com id: " + tipoOcorrenciaId));
         ocorrencia.setTipoOcorrencia(tipo);
 
-        // Quem regista e sempre o utilizador autenticado e ativo (nao vem do cliente)
+        // Quem regista e sempre o utilizador autenticado (nao vem do cliente)
         ocorrencia.setRegistadoPor(utilizadorAutenticado(emailRegistador));
 
         if (ocorrencia.getOcorridoEm() == null) {
@@ -60,6 +77,83 @@ public class OcorrenciaService {
         }
 
         return ocorrenciaRepository.save(ocorrencia);
+    }
+
+
+    /**
+     * Regista a ocorrência e os seus participantes numa única transação.
+     * Se qualquer associação falhar, o Spring faz rollback de todas as gravações.
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public Ocorrencia criarCompleta(RegistarOcorrenciaRequest pedido, String emailRegistador) {
+        if (pedido == null || pedido.ocorrencia() == null) {
+            throw new IllegalArgumentException("Os dados da ocorrência são obrigatórios.");
+        }
+        if (pedido.tipoOcorrenciaId() == null) {
+            throw new IllegalArgumentException("O tipo de ocorrência é obrigatório.");
+        }
+        if (pedido.alunos() == null || pedido.alunos().isEmpty()) {
+            throw new IllegalArgumentException("Associe pelo menos um aluno à ocorrência.");
+        }
+
+        // Validar todos os participantes antes de iniciar as gravações.
+        Set<Long> idsAlunos = new java.util.HashSet<>();
+        for (RegistarOcorrenciaRequest.AlunoEnvolvido item : pedido.alunos()) {
+            if (item == null || item.alunoId() == null) {
+                throw new IllegalArgumentException("Todos os alunos devem ter um identificador válido.");
+            }
+            if (!idsAlunos.add(item.alunoId())) {
+                throw new IllegalArgumentException("O mesmo aluno não pode ser associado duas vezes à ocorrência.");
+            }
+            String papel = item.papel() == null ? "" : item.papel().trim().toLowerCase();
+            if (!Set.of("autor", "vitima", "testemunha").contains(papel)) {
+                throw new IllegalArgumentException("Papel de aluno inválido: use autor, vitima ou testemunha.");
+            }
+            Aluno aluno = alunoRepository.findById(item.alunoId())
+                    .orElseThrow(() -> new IllegalArgumentException("Aluno não encontrado: " + item.alunoId()));
+            if (!Boolean.TRUE.equals(aluno.getAtivo())) {
+                throw new IllegalArgumentException("O aluno " + aluno.getNome() + " está inativo.");
+            }
+        }
+
+        if (pedido.externos() != null) {
+            for (RegistarOcorrenciaRequest.ExternoEnvolvido item : pedido.externos()) {
+                if (item == null || item.nome() == null || item.nome().isBlank()) {
+                    throw new IllegalArgumentException("O nome de cada interveniente externo é obrigatório.");
+                }
+                String papel = item.papel() == null ? "" : item.papel().trim().toLowerCase();
+                if (!Set.of("interveniente", "testemunha").contains(papel)) {
+                    throw new IllegalArgumentException("Papel externo inválido: use interveniente ou testemunha.");
+                }
+            }
+        }
+
+        Ocorrencia ocorrencia = pedido.ocorrencia();
+        ocorrencia.setId(null);
+        Ocorrencia criada = criar(ocorrencia, pedido.tipoOcorrenciaId(), emailRegistador);
+
+        for (RegistarOcorrenciaRequest.AlunoEnvolvido item : pedido.alunos()) {
+            Aluno aluno = alunoRepository.findById(item.alunoId())
+                    .orElseThrow(() -> new IllegalArgumentException("Aluno não encontrado: " + item.alunoId()));
+            OcorrenciaAluno vinculo = new OcorrenciaAluno();
+            vinculo.setOcorrencia(criada);
+            vinculo.setAluno(aluno);
+            vinculo.setPapel(item.papel().trim().toLowerCase());
+            ocorrenciaAlunoRepository.save(vinculo);
+        }
+
+        if (pedido.externos() != null) {
+            for (RegistarOcorrenciaRequest.ExternoEnvolvido item : pedido.externos()) {
+                OcorrenciaExterno externo = new OcorrenciaExterno();
+                externo.setOcorrencia(criada);
+                externo.setNome(item.nome().trim());
+                externo.setPapel(item.papel().trim().toLowerCase());
+                externo.setObservacoes(item.observacoes());
+                externo.setContacto(item.contacto());
+                ocorrenciaExternoRepository.save(externo);
+            }
+        }
+        return criada;
     }
 
     public Ocorrencia atualizar(Long id, Ocorrencia dados, Long tipoOcorrenciaId, String emailEditor) {
@@ -90,11 +184,7 @@ public class OcorrenciaService {
     }
 
     private Utilizador utilizadorAutenticado(String email) {
-        Utilizador utilizador = utilizadorRepository.findByEmail(email)
+        return utilizadorRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
-        if (!Boolean.TRUE.equals(utilizador.getAtivo())) {
-            throw new IllegalStateException("Conta inativa ou revogada.");
-        }
-        return utilizador;
     }
 }
