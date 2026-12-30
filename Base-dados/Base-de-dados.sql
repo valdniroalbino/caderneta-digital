@@ -456,7 +456,7 @@ ALTER TABLE ONLY public.medida
 --
 
 ALTER TABLE ONLY public.ocorrencia_aluno
-    ADD CONSTRAINT ocorrencia_aluno_ocorrencia_id_aluno_id_papel_key UNIQUE (ocorrencia_id, aluno_id, papel);
+    ADD CONSTRAINT ocorrencia_aluno_ocorrencia_id_aluno_id_papel_key UNIQUE (ocorrencia_id, aluno_id);
 
 
 --

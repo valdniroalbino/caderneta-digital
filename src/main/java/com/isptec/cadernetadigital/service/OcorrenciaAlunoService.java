@@ -47,6 +47,10 @@ public class OcorrenciaAlunoService {
             throw new IllegalArgumentException("Papel invalido. Use: autor, vitima ou testemunha.");
         }
 
+        if (ocorrenciaAlunoRepository.existsByOcorrenciaIdAndAlunoId(ocorrenciaId, alunoId)) {
+            throw new IllegalArgumentException("O aluno ja esta associado a esta ocorrencia.");
+        }
+
         OcorrenciaAluno vinculo = new OcorrenciaAluno();
         vinculo.setOcorrencia(ocorrencia);
         vinculo.setAluno(aluno);
