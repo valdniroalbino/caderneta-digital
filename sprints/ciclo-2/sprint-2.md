@@ -26,12 +26,12 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 
 ### 29/12
 - **António:** Fiz: fecho da Sprint 1(ciclo 2), acompanhei o planeamento da Sprint 2(ciclo 2) · Vou fazer: iniciar a implementação da gravação atómica · Impedimentos: analisar a estrutura atual da base de dados e dos serviços.
-- **Josemar:** …
+- **Josemar:** (registado a 30/12) Fiz: abri o PR #69 (bloqueio do administrador em alunos e turmas), implementei o papel único por aluno (issue #80, PR #81)· Vou fazer: papel único por aluno e normalização de e-mails · Impedimentos: nenhum
 - **Valdniro:** Fiz: revi o estado do repositório no fim da Sprint 1 (PRs #68, #69 e #70 e a tag c2-sprint-1) e criei o sprint-2.md com o planeamento da Sprint 2 · Vou fazer: edição de ocorrências (local, data e hora) e edição/desativação de turmas · Impedimentos: a tag c2-sprint-1 aponta para um commit anterior ao fecho da Sprint 1 (a corrigir com o grupo); issues da Sprint 2 ainda por criar
 
 ### 30/12
+- **Josemar:** Fiz: a normalização do e-mail no login (issue #82), com mvn test 8/8 em ambos, e abri os PRs; exportei os diffs dos PRs #76 e #78 e analisei-os com apoio de IA · Vou fazer: acompanhar as revisões dos meus PRs, testar manualmente as duas alterações e validar as permissões · Impedimentos: nenhum
 - **António:** Fiz: implementei a lógica de transações para o registo de ocorrências, em outras palavras, implementei a gravação atómica de ocorrências · Vou fazer: concluir e testar a gravação atómica · Impedimentos: nenhum
-- **Josemar:** …
 - **Valdniro:** …
 
 ### 31/12
