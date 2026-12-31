@@ -38,7 +38,7 @@ async function carregarHistorico() {
     }
 
     ocorrencias = historico.ocorrencias;
-    mostrarOcorrencias(ocorrencias);
+    mostrarOcorrencias(filtrarPorPeriodo(ocorrencias));
   } catch (erro) {
     mostrarMensagem("Não foi possível carregar o histórico. Tente novamente.");
   }
@@ -93,7 +93,7 @@ function mostrarOcorrencias(lista) {
               </div>
               <div class="col-6 col-md-5">
                 <label for="ed-local-${o.id}" class="form-label">Local</label>
-                <input id="ed-local-${o.id}" class="form-control" value="${esc(o.local || "")}" required>
+                                <input id="ed-local-${o.id}" class="form-control" value="${esc(o.local || "")}" maxlength="150" required>
               </div>
             </div>
             <p class="erro-editar text-danger small mt-2 mb-2" role="alert"></p>
@@ -121,12 +121,7 @@ document.querySelector("#form-filtro").addEventListener("submit", (evento) => {
   }
   mostrarMensagem("");
 
-  // Compara só a parte da data (os 10 primeiros caracteres de "2026-12-11T12:30:00")
-  const filtradas = ocorrencias.filter(o => {
-    const dia = o.ocorridoEm.substring(0, 10);
-    return (!inicio || dia >= inicio) && (!fim || dia <= fim);
-  });
-  mostrarOcorrencias(filtradas);
+  mostrarOcorrencias(filtrarPorPeriodo(ocorrencias));
 });
 
 document.querySelector("#btn-limpar").addEventListener("click", () => {
@@ -190,8 +185,9 @@ contentorOcorrencias.addEventListener("submit", async (evento) => {
     if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (resposta.status === 403) { window.location.href = "/menu.html?semPermissao"; return; }
     if (!resposta.ok) {
-      erro.textContent = resposta.status === 400
-        ? "Não foi possível guardar: verifique a data, a hora e o local."
+      const corpo = await resposta.json().catch(() => ({}));
+      erro.textContent = resposta.status === 400 && corpo.message
+        ? corpo.message
         : "Não foi possível guardar as alterações.";
       return;
     }
@@ -249,6 +245,17 @@ function esc(texto) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+// Aplica o período que está nos campos do filtro (campo vazio = sem limite).
+// Compara só a parte da data (os 10 primeiros caracteres de "2026-12-11T12:30:00")
+function filtrarPorPeriodo(lista) {
+  const inicio = document.querySelector("#dataInicio").value;
+  const fim = document.querySelector("#dataFim").value;
+  return lista.filter(o => {
+    const dia = o.ocorridoEm.substring(0, 10);
+    return (!inicio || dia >= inicio) && (!fim || dia <= fim);
+  });
 }
 
 carregarHistorico();
