@@ -5,11 +5,14 @@ import com.isptec.cadernetadigital.repository.TurmaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Service
 public class TurmaService {
 
     private final TurmaRepository turmaRepository;
+    private static final Pattern ANO_LETIVO = Pattern.compile("^(\\d{4})/(\\d{4})$");
 
     public TurmaService(TurmaRepository turmaRepository) {
         this.turmaRepository = turmaRepository;
@@ -26,31 +29,40 @@ public class TurmaService {
 
     public Turma criar(Turma turma) {
         turma.setId(null);   // nunca atualizar uma turma existente a partir do corpo do pedido
-        if (turma.getCodigo() == null || turma.getCodigo().isBlank()
-                || turma.getNome() == null || turma.getNome().isBlank()
-                || turma.getAnoLetivo() == null || turma.getAnoLetivo().isBlank()) {
-            throw new IllegalArgumentException("Codigo, nome e ano letivo da turma sao obrigatorios.");
-        }
+        validarENormalizar(turma);
         if (turma.getAtiva() == null) {
             turma.setAtiva(true);
         }
         return turmaRepository.save(turma);
     }
 
-        public Turma atualizar(Long id, Turma dados) {
+    public Turma atualizar(Long id, Turma dados) {
         Turma existente = buscarPorId(id);
-        if (dados.getCodigo() == null || dados.getCodigo().isBlank()
-                || dados.getNome() == null || dados.getNome().isBlank()
-                || dados.getAnoLetivo() == null || dados.getAnoLetivo().isBlank()) {
-            throw new IllegalArgumentException("Codigo, nome e ano letivo da turma sao obrigatorios.");
-        }
-        existente.setCodigo(dados.getCodigo().trim().toUpperCase());
-        existente.setNome(dados.getNome().trim());
-        existente.setAnoLetivo(dados.getAnoLetivo().trim());
+        validarENormalizar(dados);
+        existente.setCodigo(dados.getCodigo());
+        existente.setNome(dados.getNome());
+        existente.setAnoLetivo(dados.getAnoLetivo());
         existente.setCurso(dados.getCurso());
         existente.setClasse(dados.getClasse());
         existente.setTurno(dados.getTurno());
         return turmaRepository.save(existente);   // o estado (ativa) só muda em alterarEstado
+    }
+
+    // Regras comuns a criar e editar: campos obrigatórios, normalização e formato do ano letivo
+    private void validarENormalizar(Turma t) {
+        if (t.getCodigo() == null || t.getCodigo().isBlank()
+                || t.getNome() == null || t.getNome().isBlank()
+                || t.getAnoLetivo() == null || t.getAnoLetivo().isBlank()) {
+            throw new IllegalArgumentException("Codigo, nome e ano letivo da turma sao obrigatorios.");
+        }
+        t.setCodigo(t.getCodigo().trim().toUpperCase());
+        t.setNome(t.getNome().trim());
+        t.setAnoLetivo(t.getAnoLetivo().trim());
+
+        Matcher ano = ANO_LETIVO.matcher(t.getAnoLetivo());
+        if (!ano.matches() || Integer.parseInt(ano.group(2)) != Integer.parseInt(ano.group(1)) + 1) {
+            throw new IllegalArgumentException("O ano letivo deve ter o formato 2026/2027.");
+        }
     }
 
     public Turma alterarEstado(Long id, boolean ativa) {
