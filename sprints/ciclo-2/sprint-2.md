@@ -1,4 +1,4 @@
-# Sprint 2 (ciclo 2) — 29/12 a 31/12/2026
+# Sprint 2 (ciclo 2) — 29/12/2026 a 01/01/2027
 
 ## Objetivo da Sprint
 Assegurar registos consistentes e permitir as edições necessárias: ocorrências gravadas de forma atómica, um único papel por aluno em cada ocorrência, e-mails normalizados, edição de ocorrências e edição/desativação de turmas.
@@ -24,30 +24,35 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 ## Daily Scrum
 <!-- Formato: Fiz · Vou fazer · Impedimentos. Uma linha por pessoa, no próprio dia. -->
 
-### 29/12
+### 29/12/2026
 - **António:** Fiz: fecho da Sprint 1(ciclo 2), acompanhei o planeamento da Sprint 2(ciclo 2) · Vou fazer: iniciar a implementação da gravação atómica · Impedimentos: analisar a estrutura atual da base de dados e dos serviços.
 - **Josemar:** (registado a 30/12) Fiz: abri o PR #69 (bloqueio do administrador em alunos e turmas), implementei o papel único por aluno (issue #80, PR #81)· Vou fazer: papel único por aluno e normalização de e-mails · Impedimentos: nenhum
 - **Valdniro:** Fiz: revi o estado do repositório no fim da Sprint 1 (PRs #68, #69 e #70 e a tag c2-sprint-1) e criei o sprint-2.md com o planeamento da Sprint 2 · Vou fazer: edição de ocorrências (local, data e hora) e edição/desativação de turmas · Impedimentos: a tag c2-sprint-1 aponta para um commit anterior ao fecho da Sprint 1 (a corrigir com o grupo); issues da Sprint 2 ainda por criar
 
-### 30/12
+### 30/12/2026
 - **Josemar:** Fiz: a normalização do e-mail no login (issue #82), com mvn test 8/8 em ambos, e abri os PRs; exportei os diffs dos PRs #76 e #78 e analisei-os com apoio de IA · Vou fazer: acompanhar as revisões dos meus PRs, testar manualmente as duas alterações e validar as permissões · Impedimentos: nenhum
 - **António:** Fiz: implementei a lógica de transações para o registo de ocorrências, em outras palavras, implementei a gravação atómica de ocorrências · Vou fazer: concluir e testar a gravação atómica · Impedimentos: nenhum
 - **Valdniro:** Fiz: edição e desativação/reativação de turmas (PUT e PATCH /api/turmas, PR #76) e edição do local, data e hora das ocorrências no histórico, com a regra de não aceitar datas no f
 
-### 31/12
-- **António:** …
+### 31/12/2026
+- **António:** Fiz: testei e analisei a implementação da gravação atómica · Vou fazer: voltar a implementar a validação que verifica se a conta continua ativa(visto por Valdniro) · Impedimentos: nenhum
 - **Josemar:** …
 - **Valdniro:** Fiz: corrigi os pontos da revisão do Josemar nos PRs #76 e #78 — turmas desativadas deixam de aceitar alunos (integração com a API), validação comum ao criar e editar turmas, ano letivo validado no servidor, filtro do histórico mantido ao guardar, data futura recusada também na criação, limite de 150 caracteres no local e hora de Luanda · Vou fazer: rever o PR #75 do António e preparar o fecho da Sprint 2 (tag c2-sprint-2 depois dos merges) · Impedimentos: nenhum
 
-## Sprint Review (31/12/2026)
-- Objetivo da Sprint: …
-- O que foi feito: …
-- Itens Done: …
-- Itens que voltam ao Product Backlog: …
+### 01/01/2027
+- **António:** Fiz: implementei a validação de verificação de atividade de contas; fecho da Sprint 2(ciclo 2) · Vou fazer: implementar filtragem de medidas atrasadas · Impedimentos: validação do Valdniro quanto à implementação da verificação de atividade de contas; os outros membros complementarem as suas atividades
+- **Josemar:** …
+- **Valdniro:** …
+
+## Sprint Review (01/01/2027)
+- Objetivo da Sprint: 
+- O que foi feito: gravação atómica; edição e desativação de turmas; edição de ocorrências; normalização de e-mails no login; um papel por aluno em ocorrências
+- Itens Done: #72, #73, #74, #80, #82
+- Itens que voltam ao Product Backlog: nenhum
 - Feedback do Product Owner: …
 
-## Retrospetiva (31/12/2026)
-- **Correu bem:** …
+## Retrospetiva (01/01/2027)
+- **Correu bem:** melhorar a gestão de ocorrências e turmas na Caderneta Digital, garantindo que o registo das ocorrências seja realizado de forma consistente e segura, onde também existe a possibilidade de edição em ocorrências. Pretendeu-se também, por parte do grupo, assegurar a integração correta entre o backend e o frontend.
 - **A melhorar:** …
 - **Desafio a vigiar (processo.md):** …
 
@@ -62,6 +67,6 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 ## Contribuições
 | Membro | Contribuição | Issue / PR | Revisão feita |
 |---|---|---|---|
-| António Nangikola | … | … | … |
+| António Nangikola | Gravação atómica de ocorrência | #72/#75 | #81 e #83 |
 | Josemar Da Silva | … | … | … |
 | Valdniro Albino | … | … | … |
