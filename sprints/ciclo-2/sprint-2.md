@@ -41,7 +41,7 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 
 ### 01/01/2027
 - **António:** Fiz: implementei a validação de verificação de atividade de contas; fecho da Sprint 2(ciclo 2) · Vou fazer: implementar filtragem de medidas atrasadas · Impedimentos: validação do Valdniro quanto à implementação da verificação de atividade de contas; os outros membros complementarem as suas atividades
-- **Josemar:** …
+- **Josemar:** Fiz: continuação com relação a validação das regras, sobre o contexto de papel único por aluno o · Vou fazer: testes adicionais à normalização do e-mail (#82) e pesquisa no backend, filtros por período e gravidade na API  · Impedimentos: Nenhum 
 - **Valdniro:** …
 
 ## Sprint Review (01/01/2027)
@@ -49,12 +49,12 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 - O que foi feito: gravação atómica; edição e desativação de turmas; edição de ocorrências; normalização de e-mails no login; um papel por aluno em ocorrências
 - Itens Done: #72, #73, #74, #80, #82
 - Itens que voltam ao Product Backlog: nenhum
-- Feedback do Product Owner: …
+- Feedback do Product Owner: Objetivo atingido. As funcionalidades previstas foram integradas na main: gravação atómica, edição de ocorrências, edição e desativação de turmas, um papel por aluno e normalização de e-mails. Para a próxima sprint, testar manualmente os critérios de aceitação antes do fecho e pedir as revisões mais cedo.
 
 ## Retrospetiva (01/01/2027)
 - **Correu bem:** melhorar a gestão de ocorrências e turmas na Caderneta Digital, garantindo que o registo das ocorrências seja realizado de forma consistente e segura, onde também existe a possibilidade de edição em ocorrências. Pretendeu-se também, por parte do grupo, assegurar a integração correta entre o backend e o frontend.
-- **A melhorar:** …
-- **Desafio a vigiar (processo.md):** …
+- **A melhorar:** Definir um prazo para as revisões, por exemplo 24 horas, para os PRs não ficarem parados, testar os critérios de aceitação antes de aprovar um PR,acrescentar testes às permissões, ao login e às associações de alunos, porque os testes que vi só cobriam as medidas.
+- **Desafio a vigiar (processo.md):** limite de WIP e uso do quadro. Alguns registos foram feitos com atraso. Na próxima sprint, atualizamos o quadro no próprio dia e mantemos no máximo 3 itens em curso.
 
 ## Medidas de fluxo
 | Medida | Valor |
@@ -68,5 +68,5 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 | Membro | Contribuição | Issue / PR | Revisão feita |
 |---|---|---|---|
 | António Nangikola | Gravação atómica de ocorrência | #72/#75 | #81 e #83 |
-| Josemar Da Silva | … | … | … |
+| Josemar Da Silva | Um papel por aluno em cada ocorrência; normalização de e-mails no login | #80/#81, #82/#83 | #76 e #78 |
 | Valdniro Albino | … | … | … |
