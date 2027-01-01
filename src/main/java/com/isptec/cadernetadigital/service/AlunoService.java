@@ -37,9 +37,7 @@ public class AlunoService {
         aluno.setNome(aluno.getNome().trim());
         aluno.setNumeroProcesso(aluno.getNumeroProcesso().trim());
         if (turmaId != null) {
-            Turma turma = turmaRepository.findById(turmaId)
-                    .orElseThrow(() -> new IllegalArgumentException("Turma nao encontrada com id: " + turmaId));
-            aluno.setTurma(turma);
+            aluno.setTurma(obterTurmaAtiva(turmaId, null));
         }
         if (aluno.getAtivo() == null) {
             aluno.setAtivo(true);
@@ -63,9 +61,7 @@ public class AlunoService {
             existente.setAtivo(dados.getAtivo());
         }
         if (turmaId != null) {
-            Turma turma = turmaRepository.findById(turmaId)
-                    .orElseThrow(() -> new IllegalArgumentException("Turma nao encontrada com id: " + turmaId));
-            existente.setTurma(turma);
+            existente.setTurma(obterTurmaAtiva(turmaId, existente.getTurma()));
         }
 
         return alunoRepository.save(existente);
@@ -75,5 +71,17 @@ public class AlunoService {
         Aluno existente = buscarPorId(id);
         existente.setAtivo(false);
         return alunoRepository.save(existente);
+    }
+
+    // Devolve a turma pedida, recusando turmas desativadas.
+    // Exceção: em edição, o aluno pode manter a turma onde já está, mesmo que tenha sido desativada.
+    private Turma obterTurmaAtiva(Long turmaId, Turma turmaAtual) {
+        Turma turma = turmaRepository.findById(turmaId)
+                .orElseThrow(() -> new IllegalArgumentException("Turma nao encontrada com id: " + turmaId));
+        boolean mantemAtual = turmaAtual != null && turmaAtual.getId().equals(turma.getId());
+        if (!Boolean.TRUE.equals(turma.getAtiva()) && !mantemAtual) {
+            throw new IllegalArgumentException("A turma " + turma.getCodigo() + " esta desativada.");
+        }
+        return turma;
     }
 }

@@ -17,6 +17,7 @@ async function carregarTurmas() {
     const turmas = await resposta.json();
     const select = document.querySelector("#turma");
     for (const turma of turmas) {
+      if (!turma.ativa) continue; 
       select.innerHTML += `<option value="${turma.id}">${esc(turma.nome)}</option>`;
     }
   } catch (erro) {
@@ -35,6 +36,7 @@ async function carregarAluno() {
     document.querySelector("#numeroProcesso").value = aluno.numeroProcesso;
     document.querySelector("#nome").value = aluno.nome;
     document.querySelector("#dataNascimento").value = aluno.dataNascimento || "";
+    if (aluno.turma) garantirOpcaoTurma(aluno.turma);
     document.querySelector("#turma").value = aluno.turma ? aluno.turma.id : "";
   } catch (erro) {
     mostrarErro("Não foi possível carregar o aluno.");
@@ -90,6 +92,13 @@ document.querySelector("#form-aluno").addEventListener("submit", async (evento) 
       mostrarErro("Já existe um aluno com o n.º de processo " + numeroProcesso + ".");
       return;
     }
+
+    if (resposta.status === 400) {
+      const erro = await resposta.json().catch(() => ({}));
+      mostrarErro(erro.message || "Dados inválidos.");
+      return;
+    }
+    
     if (!resposta.ok) {
       mostrarErro("Não foi possível guardar o aluno.");
       return;
@@ -116,3 +125,10 @@ function esc(texto) {
 }
 
 iniciar();
+
+// Em edição, se o aluno está numa turma desativada, ela não veio na lista: junta-a só para este aluno
+function garantirOpcaoTurma(turma) {
+  const select = document.querySelector("#turma");
+  if (select.querySelector(`option[value="${turma.id}"]`)) return;   // já existe: não duplica
+  select.innerHTML += `<option value="${turma.id}">${esc(turma.nome)} (desativada)</option>`;
+}
