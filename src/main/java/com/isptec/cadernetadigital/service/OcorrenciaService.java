@@ -184,7 +184,13 @@ public class OcorrenciaService {
     }
 
     private Utilizador utilizadorAutenticado(String email) {
-        return utilizadorRepository.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado."));
+           Utilizador utilizador = utilizadorRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilizador autenticado nao encontrado: " + email));
+                
+            //verifica se a conta continua ativa
+            if (!Boolean.TRUE.equals(utilizador.getAtivo())) {
+                throw new IllegalArgumentException("Conta inativa ou revogada.");
+            }
+            return utilizador;
     }
 }
