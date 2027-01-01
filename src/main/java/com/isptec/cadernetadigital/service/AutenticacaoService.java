@@ -28,8 +28,12 @@ public class AutenticacaoService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
+        String emailNormalizado = email == null
+                ? ""
+                : email.trim().toLowerCase(Locale.ROOT);
+
         Utilizador utilizador = utilizadorRepository
-                .findByEmail(email)
+                .findByEmail(emailNormalizado)
                 .orElseThrow(() ->
                     new UsernameNotFoundException(
                         "Utilizador não encontrado."
