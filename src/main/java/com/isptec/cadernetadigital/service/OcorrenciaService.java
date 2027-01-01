@@ -9,11 +9,15 @@ import com.isptec.cadernetadigital.repository.UtilizadorRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
 
 @Service
 public class OcorrenciaService {
+
+    // Hora de Luanda: o servidor online corre em UTC, por isso "agora" tem de ser calculado neste fuso
+    private static final ZoneId FUSO = ZoneId.of("Africa/Luanda");
 
     private static final Set<String> GRAVIDADES_VALIDAS = Set.of("leve", "grave", "muito grave");
 
@@ -56,7 +60,12 @@ public class OcorrenciaService {
         ocorrencia.setRegistadoPor(utilizadorAutenticado(emailRegistador));
 
         if (ocorrencia.getOcorridoEm() == null) {
-            ocorrencia.setOcorridoEm(LocalDateTime.now());
+            ocorrencia.setOcorridoEm(LocalDateTime.now(FUSO));   // hora de Luanda, não a do servidor
+        } else if (ocorrencia.getOcorridoEm().isAfter(LocalDateTime.now(FUSO))) {
+            throw new IllegalArgumentException("A data e hora da ocorrencia nao podem ser no futuro.");
+        }
+        if (ocorrencia.getLocal() != null && ocorrencia.getLocal().trim().length() > 150) {
+            throw new IllegalArgumentException("O local nao pode ter mais de 150 caracteres.");
         }
 
         return ocorrenciaRepository.save(ocorrencia);
@@ -77,6 +86,25 @@ public class OcorrenciaService {
             existente.setDescricao(dados.getDescricao());
         }
 
+
+        if (dados.getLocal() != null) {
+            if (dados.getLocal().isBlank()) {
+                throw new IllegalArgumentException("O local da ocorrencia nao pode ficar vazio.");
+            }
+            String local = dados.getLocal().trim();
+            if (local.length() > 150) {
+                throw new IllegalArgumentException("O local nao pode ter mais de 150 caracteres.");
+            }
+            existente.setLocal(local);
+        }
+
+        if (dados.getOcorridoEm() != null) {
+            if (dados.getOcorridoEm().isAfter(LocalDateTime.now(FUSO))) {
+                throw new IllegalArgumentException("A data e hora da ocorrencia nao podem ser no futuro.");
+            }
+            existente.setOcorridoEm(dados.getOcorridoEm());
+        }
+
         if (tipoOcorrenciaId != null) {
             TipoOcorrencia tipo = tipoOcorrenciaRepository.findById(tipoOcorrenciaId)
                     .orElseThrow(() -> new IllegalArgumentException("Tipo de ocorrencia nao encontrado com id: " + tipoOcorrenciaId));
@@ -85,7 +113,7 @@ public class OcorrenciaService {
 
         existente.setAlteradoPor(utilizadorAutenticado(emailEditor));
 
-        existente.setAlteradoEm(LocalDateTime.now());
+        existente.setAlteradoEm(LocalDateTime.now(FUSO));
         return ocorrenciaRepository.save(existente);
     }
 
