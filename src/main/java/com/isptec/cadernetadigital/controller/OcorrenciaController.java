@@ -1,6 +1,7 @@
 package com.isptec.cadernetadigital.controller;
 
 import com.isptec.cadernetadigital.entity.Ocorrencia;
+import com.isptec.cadernetadigital.dto.RegistarOcorrenciaRequest;
 import com.isptec.cadernetadigital.service.OcorrenciaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,6 +28,14 @@ public class OcorrenciaController {
     @GetMapping("/{id}")
     public Ocorrencia buscarPorId(@PathVariable Long id) {
         return ocorrenciaService.buscarPorId(id);
+    }
+
+    @PostMapping("/completa")
+    public ResponseEntity<Ocorrencia> criarCompleta(
+            @RequestBody RegistarOcorrenciaRequest pedido,
+            Authentication authentication) {
+        Ocorrencia criada = ocorrenciaService.criarCompleta(pedido, authentication.getName());
+        return ResponseEntity.status(HttpStatus.CREATED).body(criada);
     }
 
     @PostMapping

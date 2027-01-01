@@ -32,17 +32,17 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 ### 30/12/2026
 - **Josemar:** Fiz: a normalização do e-mail no login (issue #82), com mvn test 8/8 em ambos, e abri os PRs; exportei os diffs dos PRs #76 e #78 e analisei-os com apoio de IA · Vou fazer: acompanhar as revisões dos meus PRs, testar manualmente as duas alterações e validar as permissões · Impedimentos: nenhum
 - **António:** Fiz: implementei a lógica de transações para o registo de ocorrências, em outras palavras, implementei a gravação atómica de ocorrências · Vou fazer: concluir e testar a gravação atómica · Impedimentos: nenhum
-- **Valdniro:** Fiz: edição e desativação/reativação de turmas (PUT e PATCH /api/turmas, PR #76) e edição do local, data e hora das ocorrências no histórico, com a regra de não aceitar datas no f
+- **Valdniro:** Fiz: edição e desativação/reativação de turmas (PUT e PATCH /api/turmas, PR #76) e edição do local, data e hora das ocorrências no histórico, com a regra de não aceitar datas no futuro (PR #78), ambos testados; corrigi a tag c2-sprint-1 para o fim real da Sprint 1 · Vou fazer: integração com a API e preparação do fecho da Sprint 2 (sprint-2.md e tag) · Impedimentos: nenhum
 
 ### 31/12/2026
 - **António:** Fiz: testei e analisei a implementação da gravação atómica · Vou fazer: voltar a implementar a validação que verifica se a conta continua ativa(visto por Valdniro) · Impedimentos: nenhum
-- **Josemar:** …
+- **Josemar:** (registado a 01/01) Fiz: a validação das regras, prevista para 31/12 e concluída só a 01/01: papel único por aluno (aluno com um papel aceite; segundo papel recusado), login com e-mail em maiúsculas aceite e administrador bloqueado (403) em alunos, turmas e ocorrências; mvn test 8/8. Detetei que as bases já criadas precisam de atualizar a restrição do papel único · Vou fazer: pedir ao António a revisão da validação e dos meus PRs · Impedimentos: os meus PRs aguardam a aprovação do António
 - **Valdniro:** Fiz: corrigi os pontos da revisão do Josemar nos PRs #76 e #78 — turmas desativadas deixam de aceitar alunos (integração com a API), validação comum ao criar e editar turmas, ano letivo validado no servidor, filtro do histórico mantido ao guardar, data futura recusada também na criação, limite de 150 caracteres no local e hora de Luanda · Vou fazer: rever o PR #75 do António e preparar o fecho da Sprint 2 (tag c2-sprint-2 depois dos merges) · Impedimentos: nenhum
 
 ### 01/01/2027
 - **António:** Fiz: implementei a validação de verificação de atividade de contas; fecho da Sprint 2(ciclo 2) · Vou fazer: implementar filtragem de medidas atrasadas · Impedimentos: validação do Valdniro quanto à implementação da verificação de atividade de contas; os outros membros complementarem as suas atividades
 - **Josemar:** Fiz: continuação com relação a validação das regras, sobre o contexto de papel único por aluno o · Vou fazer: testes adicionais à normalização do e-mail (#82) e pesquisa no backend, filtros por período e gravidade na API  · Impedimentos: Nenhum 
-- **Valdniro:** …
+- **Valdniro:** Fiz: revi os PRs #75 e #87 e resolvi os conflitos do fecho · Vou fazer: criar a tag c2-sprint-2 depois dos merges e o sprint-3.md · Impedimentos: nenhum
 
 ## Sprint Review (01/01/2027)
 - Objetivo da Sprint: 
@@ -69,4 +69,4 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 |---|---|---|---|
 | António Nangikola | Gravação atómica de ocorrência | #72/#75 | #81 e #83 |
 | Josemar Da Silva | Um papel por aluno em cada ocorrência; normalização de e-mails no login | #80/#81, #82/#83 | #76 e #78 |
-| Valdniro Albino | … | … | … |
+| Valdniro Albino | Edição e desativação de turmas; edição de ocorrências (local, data e hora); integração com a API | #76, #78 | #75, #77, #84, #85 |
