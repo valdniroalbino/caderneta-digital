@@ -36,7 +36,7 @@ Revisores segundo a rotação da Sprint 2 do plano. Issues: a criar por cada res
 
 ### 31/12
 - **António:** …
-- **Josemar:** …
+- **Josemar:** (registado a 01/01) Fiz: a validação das regras, prevista para 31/12 e concluída só a 01/01: papel único por aluno (aluno com um papel aceite; segundo papel recusado), login com e-mail em maiúsculas aceite e administrador bloqueado (403) em alunos, turmas e ocorrências; mvn test 8/8. Detetei que as bases já criadas precisam de atualizar a restrição do papel único · Vou fazer: pedir ao António a revisão da validação e dos meus PRs · Impedimentos: os meus PRs aguardam a aprovação do António
 - **Valdniro:** Fiz: corrigi os pontos da revisão do Josemar nos PRs #76 e #78 — turmas desativadas deixam de aceitar alunos (integração com a API), validação comum ao criar e editar turmas, ano letivo validado no servidor, filtro do histórico mantido ao guardar, data futura recusada também na criação, limite de 150 caracteres no local e hora de Luanda · Vou fazer: rever o PR #75 do António e preparar o fecho da Sprint 2 (tag c2-sprint-2 depois dos merges) · Impedimentos: nenhum
 
 ## Sprint Review (31/12/2026)
