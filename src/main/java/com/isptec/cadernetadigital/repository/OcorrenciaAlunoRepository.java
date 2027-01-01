@@ -9,6 +9,8 @@ import java.util.Optional;
 public interface OcorrenciaAlunoRepository
         extends JpaRepository<OcorrenciaAluno, Long> {
 
+    boolean existsByOcorrenciaIdAndAlunoId(Long ocorrenciaId, Long alunoId);
+
     Optional<OcorrenciaAluno> findByOcorrenciaIdAndAlunoId(
             Long ocorrenciaId,
             Long alunoId
