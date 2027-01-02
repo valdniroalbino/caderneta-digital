@@ -69,7 +69,10 @@ function mostrarOcorrencias(lista) {
               ${m.descricao ? " — " + esc(m.descricao) : ""}
               <br><small class="text-muted">Prazo: ${m.dataLimite ? formatarData(m.dataLimite) : "—"}</small>
             </span>
-            ${badgeEstado(m.estado)}
+            <span>
+              ${badgeEstado(m.estado)}
+              ${emAtraso(m) ? `<span class="badge text-bg-danger">Em atraso</span>` : ""}
+            </span>
           </li>`).join("")}
         </ul>`;
 
@@ -218,6 +221,17 @@ function badgeEstado(e) {
 
 function nomePapel(papel) {
   return { autor: "Autor", vitima: "Vítima", testemunha: "Testemunha" }[papel] || papel;
+}
+
+// Data de hoje no fuso horário local, no formato AAAA-MM-DD
+function hojeLocal() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// Em atraso = ainda pendente e a data limite já passou (mesma regra da página das medidas)
+function emAtraso(m) {
+  return m.estado === "pendente" && m.dataLimite && m.dataLimite < hojeLocal();
 }
 
 function formatarData(texto) {
