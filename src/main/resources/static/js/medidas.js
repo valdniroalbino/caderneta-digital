@@ -160,7 +160,7 @@ async function carregarMedidas() {
 
   for (const m of medidas) {
     tabela.innerHTML += `
-      <tr>
+      <tr class="${emAtraso(m) ? "table-danger" : ""}">
         <td>${esc(m.aluno.nome)}</td>
         <td>${esc(m.tipoMedida.nome)}</td>
         <td class="col-turma">${m.dataLimite ? formatarData(m.dataLimite) : "—"}</td>
@@ -171,6 +171,7 @@ async function carregarMedidas() {
             <option value="cumprida"     ${m.estado === "cumprida" ? "selected" : ""}>Cumprida</option>
             <option value="nao_cumprida" ${m.estado === "nao_cumprida" ? "selected" : ""}>Não cumprida</option>
           </select>
+          ${emAtraso(m) ? `<span class="badge text-bg-danger mt-1">Em atraso</span>` : ""}
         </td>
       </tr>`;
   }
@@ -183,6 +184,7 @@ async function mudarEstado(id, estado) {
     const resposta = await fetch(`/api/medidas/${id}/estado?estado=${estado}`, { method: "PATCH" });
     if (resposta.status === 401) { window.location.href = "/login.html"; return; }
     if (!resposta.ok) mostrarErro("#mensagem-lista", await lerErro(resposta, "Não foi possível mudar o estado."));
+    else await carregarMedidas();   // atualiza a etiqueta "Em atraso"
   } catch (erro) {
     mostrarErro("#mensagem-lista", "Não foi possível mudar o estado. Tente novamente.");
   }
@@ -194,6 +196,11 @@ async function mudarEstado(id, estado) {
 function hojeLocal() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// Em atraso = ainda pendente e a data limite já passou (o próprio dia ainda conta como dentro do prazo)
+function emAtraso(m) {
+  return m.estado === "pendente" && m.dataLimite && m.dataLimite < hojeLocal();
 }
 
 // Lê a mensagem de erro do back-end (JSON ou texto) ou devolve uma genérica
