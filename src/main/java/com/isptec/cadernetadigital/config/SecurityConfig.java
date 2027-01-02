@@ -115,6 +115,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/medidas.html",
                     "/ocorrencia-form.html",
+                    "/ocorrencias.html",
                     "/historico.html"
                 ).access((authentication, context) ->
                     new org.springframework.security.authorization.AuthorizationDecision(
