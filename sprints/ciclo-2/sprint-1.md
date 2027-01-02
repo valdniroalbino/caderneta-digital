@@ -61,14 +61,6 @@ Revisores segundo a rotação da Sprint 1 do plano. Issues em falta: a criar por
 ## Contribuições
 | Membro | Contribuição | Issue / PR | Revisão feita |
 |---|---|---|---|
-<<<<<<< HEAD
 | António Nangikola | Implementação CSRF | #59 | revisão do #66 |
 | Josemar Da Silva | Bloqueio de utilizadores desativados; Validação de IDs e acesso; Bloqueio ROLE_ADMINISTRADOR | #60; #69; #70 | revisão do #62 |
 | Valdniro Albino | XSS; Permissões | #56/#57; #65/#66 | revisão do #55 |
-=======
-| António Nangikola | … | … | … |
-| Josemar Da Silva | … | … | … |
-| Valdniro Albino | … | … | … |
-
-Josemar: Fiz: Trabalhei no bloqueio de ROLE_ADMINISTRADOR (403) para as rotas de alunos e turmas (SecurityConfig.java, branch fix/c2-bloqueio-admin-alunos-turmas), recuperei a branch apos o incidente do PR #68 (fechado) e abri o PR #69 (50c2755, MedidaServiceTest verde 8/8) · Vou fazer: Acompanhar a revisao e merge do PR #69 na main (verificando a ordem face a /api/alunos/*/historico), limpar a branch local e fechar o rastreamento do Ciclo 2 · Impedimentos: Nenhum
->>>>>>> cc5359c (docs(sprint-1): registar daily de 28/12 para Josemar)
