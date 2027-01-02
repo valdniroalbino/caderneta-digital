@@ -19,7 +19,7 @@ Facilitar a consulta de ocorrências e identificar medidas fora do prazo: pesqui
 | — (parte de #25) | Interface de pesquisa e filtros | Valdniro | 2 | António |
 | — (parte de #20) | Indicação visual de atraso | Valdniro | 1 | António |
 
-Revisores segundo a rotação da Sprint 3 do plano. Prioridades (#25 e #20) a confirmar pelo PO. Issues: a criar por cada responsável antes de começar a tarefa.
+Revisores segundo a rotação da Sprint 3 do plano. Prioridades (#25 e #20) confirmadas pelo PO a 02/01. Issues: a criar por cada responsável antes de começar a tarefa.
 
 ## Daily Scrum
 <!-- Formato: Fiz · Vou fazer · Impedimentos. Uma linha por pessoa, no próprio dia. -->
